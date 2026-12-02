@@ -29,7 +29,7 @@
             <div class="hb-container">
                 <div class="hb-projects">
                     <article class="hb-project">
-                        <a href="https://job-scout.verbeek.ug/" target="_blank" rel="noopener" class="hb-project-media" :aria-label="$t('portfolio.items.job_scout.title')">
+                        <a href="https://job-scout.cv/" target="_blank" rel="noopener" class="hb-project-media" :aria-label="$t('portfolio.items.job_scout.title')">
                             <JobVisual />
                         </a>
                         <div class="hb-project-body">
@@ -42,7 +42,7 @@
                             <div class="hb-portfolio-tags">
                                 <span v-for="n in 3" :key="n" class="hb-tag">{{ $t('portfolio.items.job_scout.tags.' + (n - 1)) }}</span>
                             </div>
-                            <a href="https://job-scout.verbeek.ug/" target="_blank" rel="noopener" class="hb-btn hb-btn-primary hb-portfolio-btn">
+                            <a href="https://job-scout.cv/" target="_blank" rel="noopener" class="hb-btn hb-btn-primary hb-portfolio-btn">
                                 {{ $t('common.visit_site') }}
                             </a>
                         </div>
