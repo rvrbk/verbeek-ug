@@ -227,8 +227,8 @@ export default {
             },
             lore: {
                 title: 'Lore',
-                tagline: 'Uma ferramenta de monitorização à medida do seu negócio',
-                description: 'O Lore vigia os processos de que um negócio depende e avisa-o assim que um falha. É modular e à medida: a nossa própria configuração monitoriza sites e servidores, acompanha a expiração de certificados e domínios, envia alertas por Telegram e mantém ao lado tarefas, implementações e uma base de conhecimento. Uma loja, uma escola ou uma quinta teria uma combinação diferente, construída em torno do que lhe importa.',
+                tagline: 'Uma ferramenta para gerir e ver os processos próprios da sua empresa',
+                description: 'O Lore é uma ferramenta para gerir e ver os processos próprios de uma empresa. Reúne procedimentos, tarefas e prazos num só lugar, vigia aquilo de que esses processos dependem e avisa-o assim que um falha. É modular e à medida: a nossa própria configuração monitoriza sites e servidores, acompanha a expiração de certificados e domínios, envia alertas por Telegram e mantém ao lado tarefas, implementações e uma base de conhecimento. Uma loja, uma escola ou uma quinta teria uma combinação diferente, construída em torno do que lhe importa.',
                 features: [
                     'Verificações, alertas e ferramentas escolhidos para cada negócio, não um produto fixo',
                     'Incidentes, análises posteriores e páginas de estado públicas opcionais',

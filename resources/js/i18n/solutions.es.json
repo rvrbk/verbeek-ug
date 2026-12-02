@@ -394,14 +394,14 @@
             ]
         },
         "business-process-monitoring": {
-            "card_title": "Supervise los procesos de su negocio",
-            "summary": "Un panel de supervisión y operaciones construido en torno a su negocio: elegimos y construimos las comprobaciones, alertas y herramientas que sus procesos necesitan, y dejamos fuera el resto.",
+            "card_title": "Gestione y supervise los procesos de su negocio",
+            "summary": "Una herramienta para gestionar y ver los procesos propios de su empresa: procedimientos, tareas y plazos en un solo lugar, con comprobaciones y alertas sobre aquello de lo que dependen. Construimos solo lo que su negocio necesita.",
             "seo": {
-                "title": "Panel de supervisión de procesos de negocio, Lore | verbeek.ug",
-                "description": "Lore es una herramienta de supervisión a medida: comprobaciones, alertas, páginas de estado, tareas y base de conocimiento para sus sitios, servidores y pagos."
+                "title": "Software de gestión de procesos de negocio, Lore | verbeek.ug",
+                "description": "Lore es un software para gestionar y ver los procesos de su empresa: procedimientos, tareas, plazos, alertas y páginas de estado, a medida de su negocio."
             },
-            "h1": "Sepa lo que ocurre en su negocio antes que sus clientes",
-            "lead": "La mayoría de las pequeñas empresas descubren que algo está roto cuando un cliente se queja. Lore es una herramienta de supervisión y operaciones que adaptamos a su negocio: vigila aquello de lo que dependen sus procesos, le avisa en cuanto uno falla y mantiene en un solo lugar las tareas, notas y plazos que los rodean.",
+            "h1": "Gestione y vea cómo funciona su negocio, en un solo lugar",
+            "lead": "La mayoría de las pequeñas empresas funcionan con procesos repartidos entre distintas herramientas, bandejas de entrada y cabezas. Lore es una herramienta para gestionar y ver los procesos propios de su empresa: reúne procedimientos, tareas y plazos en un solo lugar, vigila aquello de lo que dependen y le avisa en cuanto uno falla. Lo adaptamos a su negocio.",
             "problem": {
                 "paragraphs": [
                     "Un negocio funciona con muchos procesos pequeños: el sitio web que recibe los pedidos, el servidor que lo sostiene, el certificado y el dominio que hay que renovar, la publicación del viernes, el seguimiento prometido a un cliente. Cada uno vive en una herramienta distinta, en una bandeja de entrada distinta o en la cabeza de alguien.",
@@ -457,6 +457,10 @@
                 ]
             },
             "faq": [
+                {
+                    "q": "¿Qué significa gestionar y ver los procesos de su empresa?",
+                    "a": "Lore da un lugar a cada proceso: un procedimiento escrito en la base de conocimiento, las tareas y plazos que le corresponden y las comprobaciones que muestran si está sano. Lo ve todo en un solo panel, en lugar de reconstruirlo a partir de chats, hojas de cálculo y memoria."
+                },
                 {
                     "q": "¿Qué puede supervisar Lore?",
                     "a": "Depende de su negocio, y ese es el sentido. Ejemplos típicos son sitios web y aplicaciones web, servidores, la caducidad de certificados y dominios, pero también podemos vigilar cosas de sus propios sistemas, como facturas impagadas, inventario bajo o pagos fallidos. Todo lo que pueda comprobarse de forma programada puede añadirse."

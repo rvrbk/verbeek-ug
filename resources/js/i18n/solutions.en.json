@@ -394,14 +394,14 @@
             ]
         },
         "business-process-monitoring": {
-            "card_title": "Monitor your business processes",
-            "summary": "A monitoring and operations dashboard built around your business: we choose and build the checks, alerts and tools your processes need, and leave out the rest.",
+            "card_title": "Manage and monitor your business processes",
+            "summary": "A tool to manage and view your company's own processes: procedures, tasks and deadlines in one place, with checks and alerts on what they depend on. We build only what your business needs.",
             "seo": {
-                "title": "Business Process Monitoring Dashboard, Lore | verbeek.ug",
-                "description": "Lore is a monitoring tool tailored to your business: checks, alerts, status pages, tasks and a knowledge base for your websites, servers, stock and payments."
+                "title": "Business Process Management Software, Lore | verbeek.ug",
+                "description": "Lore is software to manage and view your company's own processes: procedures, tasks, deadlines, checks, alerts and status pages, tailored to your business."
             },
-            "h1": "Know what is happening in your business before your customers do",
-            "lead": "Most small businesses find out something is broken when a customer complains. Lore is a monitoring and operations tool that we tailor to your business: it watches the things your processes depend on, alerts you the moment one fails, and keeps the tasks, notes and deadlines around them in one place.",
+            "h1": "Manage and see how your business runs, in one place",
+            "lead": "Most small businesses run on processes that live in different tools, inboxes and heads. Lore is a tool to manage and view your company's own processes: it keeps procedures, tasks and deadlines in one place, watches the things those processes depend on, and alerts you the moment one fails. We tailor it to your business.",
             "problem": {
                 "paragraphs": [
                     "A business runs on many small processes: the website that takes orders, the server behind it, the certificate and domain that must be renewed, the release that goes out on Friday, the follow-up someone promised a customer. Each one lives in a different tool, a different inbox or somebody's head.",
@@ -457,6 +457,10 @@
                 ]
             },
             "faq": [
+                {
+                    "q": "What does it mean to manage and view your company's processes?",
+                    "a": "Lore gives every process a home: a written procedure in the knowledge base, the tasks and deadlines that belong to it, and the checks that show whether it is healthy. You see all of it on one dashboard instead of piecing it together from chats, spreadsheets and memory."
+                },
                 {
                     "q": "What can Lore monitor?",
                     "a": "That depends on your business, and that is the point. Typical examples are websites and web applications, servers, certificate and domain expiry, but we can also watch things in your own systems, such as unpaid invoices, low stock or failed payments. Anything that can be checked on a schedule can be added."

@@ -394,14 +394,14 @@
             ]
         },
         "business-process-monitoring": {
-            "card_title": "Surveillez vos processus d'entreprise",
-            "summary": "Un tableau de bord de suivi et d'exploitation construit autour de votre entreprise : nous choisissons et construisons les vérifications, alertes et outils dont vos processus ont besoin, et laissons le reste de côté.",
+            "card_title": "Gérez et surveillez vos processus d'entreprise",
+            "summary": "Un outil pour gérer et visualiser les processus propres à votre entreprise : procédures, tâches et échéances au même endroit, avec vérifications et alertes sur ce dont ils dépendent. Nous ne construisons que ce dont votre entreprise a besoin.",
             "seo": {
-                "title": "Tableau de bord de suivi des processus d'entreprise, Lore | verbeek.ug",
-                "description": "Lore est un outil de suivi sur mesure : vérifications, alertes, pages de statut, tâches et base de connaissances pour vos sites, serveurs, stocks et paiements."
+                "title": "Logiciel de gestion des processus d'entreprise, Lore | verbeek.ug",
+                "description": "Lore est un logiciel pour gérer et visualiser les processus de votre entreprise : procédures, tâches, échéances, alertes et pages de statut, sur mesure."
             },
-            "h1": "Sachez ce qui se passe dans votre entreprise avant vos clients",
-            "lead": "La plupart des petites entreprises découvrent qu'une chose est cassée quand un client se plaint. Lore est un outil de suivi et d'exploitation que nous adaptons à votre entreprise : il surveille ce dont vos processus dépendent, vous alerte dès que l'un d'eux échoue, et garde les tâches, notes et échéances qui les entourent au même endroit.",
+            "h1": "Gérez et visualisez le fonctionnement de votre entreprise, au même endroit",
+            "lead": "La plupart des petites entreprises fonctionnent avec des processus dispersés entre plusieurs outils, boîtes mail et têtes. Lore est un outil pour gérer et visualiser les processus propres à votre entreprise : il réunit procédures, tâches et échéances au même endroit, surveille ce dont ils dépendent et vous alerte dès que l'un d'eux échoue. Nous l'adaptons à votre entreprise.",
             "problem": {
                 "paragraphs": [
                     "Une entreprise fonctionne grâce à de nombreux petits processus : le site web qui prend les commandes, le serveur qui le fait tourner, le certificat et le domaine à renouveler, la mise en production de vendredi, le suivi promis à un client. Chacun vit dans un outil différent, une boîte mail différente ou dans la tête de quelqu'un.",
@@ -457,6 +457,10 @@
                 ]
             },
             "faq": [
+                {
+                    "q": "Que signifie gérer et visualiser les processus de votre entreprise ?",
+                    "a": "Lore donne une place à chaque processus : une procédure écrite dans la base de connaissances, les tâches et échéances qui s'y rattachent, et les vérifications qui montrent s'il est en bonne santé. Vous voyez tout sur un seul tableau de bord, au lieu de recoller les morceaux entre messageries, tableurs et mémoire."
+                },
                 {
                     "q": "Que peut surveiller Lore ?",
                     "a": "Cela dépend de votre entreprise, et c'est tout l'intérêt. Des exemples typiques sont les sites web et applications web, les serveurs, l'expiration des certificats et des domaines, mais nous pouvons aussi surveiller des éléments de vos propres systèmes, comme des factures impayées, un stock bas ou des paiements échoués. Tout ce qui peut être vérifié selon un calendrier peut être ajouté."

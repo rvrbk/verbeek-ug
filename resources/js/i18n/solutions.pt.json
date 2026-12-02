@@ -394,14 +394,14 @@
             ]
         },
         "business-process-monitoring": {
-            "card_title": "Monitorize os processos do seu negócio",
-            "summary": "Um painel de monitorização e operações construído em torno do seu negócio: escolhemos e construímos as verificações, alertas e ferramentas de que os seus processos precisam, e deixamos o resto de fora.",
+            "card_title": "Gira e monitorize os processos do seu negócio",
+            "summary": "Uma ferramenta para gerir e ver os processos próprios da sua empresa: procedimentos, tarefas e prazos num só lugar, com verificações e alertas sobre aquilo de que dependem. Construímos apenas o que o seu negócio precisa.",
             "seo": {
-                "title": "Painel de monitorização de processos de negócio, Lore | verbeek.ug",
-                "description": "O Lore é uma ferramenta de monitorização à medida: verificações, alertas, páginas de estado, tarefas e base de conhecimento para sites, servidores e pagamentos."
+                "title": "Software de gestão de processos de negócio, Lore | verbeek.ug",
+                "description": "O Lore é um software para gerir e ver os processos da sua empresa: procedimentos, tarefas, prazos, alertas e páginas de estado, à medida do seu negócio."
             },
-            "h1": "Saiba o que se passa no seu negócio antes dos seus clientes",
-            "lead": "A maioria das pequenas empresas descobre que algo está avariado quando um cliente se queixa. O Lore é uma ferramenta de monitorização e operações que adaptamos ao seu negócio: vigia aquilo de que os seus processos dependem, avisa-o assim que um falha e mantém num só lugar as tarefas, notas e prazos à volta deles.",
+            "h1": "Gira e veja como funciona o seu negócio, num só lugar",
+            "lead": "A maioria das pequenas empresas funciona com processos espalhados por várias ferramentas, caixas de correio e cabeças. O Lore é uma ferramenta para gerir e ver os processos próprios da sua empresa: reúne procedimentos, tarefas e prazos num só lugar, vigia aquilo de que dependem e avisa-o assim que um falha. Adaptamo-lo ao seu negócio.",
             "problem": {
                 "paragraphs": [
                     "Um negócio funciona com muitos pequenos processos: o site que recebe as encomendas, o servidor que o suporta, o certificado e o domínio que têm de ser renovados, o lançamento de sexta-feira, o seguimento prometido a um cliente. Cada um vive numa ferramenta diferente, numa caixa de correio diferente ou na cabeça de alguém.",
@@ -457,6 +457,10 @@
                 ]
             },
             "faq": [
+                {
+                    "q": "O que significa gerir e ver os processos da sua empresa?",
+                    "a": "O Lore dá um lugar a cada processo: um procedimento escrito na base de conhecimento, as tarefas e prazos que lhe pertencem e as verificações que mostram se está saudável. Vê tudo num só painel, em vez de juntar as peças a partir de chats, folhas de cálculo e memória."
+                },
                 {
                     "q": "O que pode o Lore monitorizar?",
                     "a": "Depende do seu negócio, e é isso mesmo o objetivo. Exemplos típicos são sites e aplicações web, servidores, a expiração de certificados e domínios, mas também podemos vigiar coisas nos seus próprios sistemas, como faturas por pagar, stock baixo ou pagamentos falhados. Tudo o que possa ser verificado de forma agendada pode ser acrescentado."

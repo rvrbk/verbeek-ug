@@ -227,8 +227,8 @@ export default {
             },
             lore: {
                 title: 'Lore',
-                tagline: 'Una herramienta de supervisión a medida de su negocio',
-                description: 'Lore vigila los procesos de los que depende un negocio y le avisa en cuanto uno falla. Es modular y a medida: nuestra propia configuración supervisa sitios web y servidores, controla la caducidad de certificados y dominios, envía alertas por Telegram y mantiene al lado tareas, despliegues y una base de conocimiento. Una tienda, una escuela o una granja tendría una combinación distinta, construida en torno a lo que le importa.',
+                tagline: 'Una herramienta para gestionar y ver los procesos propios de su empresa',
+                description: 'Lore es una herramienta para gestionar y ver los procesos propios de una empresa. Reúne procedimientos, tareas y plazos en un solo lugar, vigila aquello de lo que dependen esos procesos y le avisa en cuanto uno falla. Es modular y a medida: nuestra propia configuración supervisa sitios web y servidores, controla la caducidad de certificados y dominios, envía alertas por Telegram y mantiene al lado tareas, despliegues y una base de conocimiento. Una tienda, una escuela o una granja tendría una combinación distinta, construida en torno a lo que le importa.',
                 features: [
                     'Comprobaciones, alertas y herramientas elegidas para cada negocio, no un producto fijo',
                     'Incidencias, análisis posteriores y páginas de estado públicas opcionales',

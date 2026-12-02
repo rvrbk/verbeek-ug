@@ -240,8 +240,8 @@ export default {
             },
             lore: {
                 title: 'Lore',
-                tagline: 'A monitoring tool tailored to your business',
-                description: 'Lore watches the processes a business depends on and tells you the moment one of them fails. It is modular and tailored: our own setup monitors websites and servers, tracks certificate and domain expiry, sends Telegram alerts and keeps tasks, deploys and a knowledge base alongside. A shop, a school or a farm would get a different mix, built around what matters to them.',
+                tagline: 'A tool to manage and view your company\'s own processes',
+                description: 'Lore is a tool to manage and view a company\'s own processes. It keeps procedures, tasks and deadlines in one place, watches what those processes depend on and tells you the moment one of them fails. It is modular and tailored: our own setup monitors websites and servers, tracks certificate and domain expiry, sends Telegram alerts and keeps tasks, deploys and a knowledge base alongside. A shop, a school or a farm would get a different mix, built around what matters to them.',
                 features: [
                     'Checks, alerts and tools chosen per business, not a fixed product',
                     'Incidents, post-mortems and optional public status pages',
