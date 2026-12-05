@@ -1,8 +1,8 @@
 {
   "hero": {
     "subtitle": "Logiciels pour les entreprises du monde entier, surtout en Afrique",
-    "title": "Encaissez, tenez vos registres et joignez vos clients sans paperasse",
-    "description": "Nous créons des logiciels sur mesure qui intègrent le mobile money, remplacent les cahiers et Excel, et envoient reçus et rappels par WhatsApp ou SMS.",
+    "title": "Laissez l'IA vous débarrasser des tâches répétitives",
+    "description": "Nous connectons des assistants IA à vos propres systèmes (avec MCP) : votre équipe obtient des réponses et avance simplement en demandant. Et nous réglons ce qui vous freine : données éparpillées, relances manuelles, paiements et processus que personne ne surveille.",
     "steps_label": "Notre méthode",
     "steps": [
       "Nous vous écoutons",
@@ -11,14 +11,35 @@
       "Nous vous accompagnons, avec 3 mois de corrections de bugs gratuites"
     ]
   },
-  "flow": {
-    "title": "Exemple : un client paie une commande",
-    "paid": "Votre client paie par mobile money",
-    "paid_sub": "Commande n° 1042, depuis son téléphone",
-    "matched": "La commande est marquée comme payée",
-    "matched_sub": "Stock et comptes à jour, sans rien saisir",
-    "sent": "Votre client reçoit un reçu",
-    "sent_sub": "Envoyé automatiquement par WhatsApp ou SMS"
+  "work_intro": "Découvrez quelques plateformes que nous avons créées et que nous exploitons : un générateur de prompts d'IA pour entrepreneurs, un assistant de recherche d'emploi et un guide d'orientation dans les aéroports.",
+  "chat": {
+    "title": "Exemple : interrogez votre entreprise",
+    "items": [
+      {
+        "q": "Qui nous doit encore de l'argent ?",
+        "a": "Trois clients. J'ai préparé leurs relances, à vérifier."
+      },
+      {
+        "q": "Qu'est-ce qui va bientôt manquer ?",
+        "a": "Deux produits, cette semaine. Je prépare la commande ?"
+      },
+      {
+        "q": "Note la visite client d'aujourd'hui.",
+        "a": "C'est fait. Un suivi est prévu vendredi."
+      }
+    ],
+    "note": "Vous gardez la main : vous validez ce qui compte."
   },
-  "work_intro": "Découvrez quelques plateformes que nous avons créées et que nous exploitons : un générateur de prompts d'IA pour entrepreneurs, un assistant de recherche d'emploi et un guide d'orientation dans les aéroports."
+  "gains": [
+    {
+      "to": "/services/ai",
+      "title": "Une IA qui travaille avec vos systèmes",
+      "text": "Demandez en langage courant au lieu de fouiller écrans et tableurs. Avec MCP, votre assistant IA cherche l'information et prépare le travail, et vous validez."
+    },
+    {
+      "to": "/services",
+      "title": "Moins de travail manuel",
+      "text": "Fini les copies d'un système à l'autre et les relances à la main. Les étapes de routine se font seules et votre équipe se consacre aux clients."
+    }
+  ]
 }

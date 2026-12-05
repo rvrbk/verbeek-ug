@@ -8,7 +8,7 @@
         <!-- SEO Meta Tags (rendered per page by App\Support\Seo) -->
         <title>{{ $seo['title'] }}</title>
         <meta name="description" content="{{ $seo['description'] }}">
-        <meta name="keywords" content="software development, custom software, business automation, AI solutions, community platforms, software consultancy, web applications, mobile money integration, WhatsApp automation, Africa">
+        <meta name="keywords" content="software development, custom software, business automation, AI solutions, AI assistants, MCP, Model Context Protocol, community platforms, software consultancy, web applications, mobile money integration, WhatsApp automation, Africa">
         <meta name="author" content="verbeek.ug software solutions">
 
         <!-- Open Graph / Social Media Meta Tags -->
@@ -21,7 +21,7 @@
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta property="og:image:type" content="image/jpeg">
-        <meta property="og:image:alt" content="verbeek.ug: get paid, keep records and reach your customers without the paperwork. Software for businesses worldwide, with a focus on Africa.">
+        <meta property="og:image:alt" content="verbeek.ug: let AI take the busywork out of your business. Software for businesses worldwide, with a focus on Africa.">
         <meta property="og:locale" content="{{ $seo['ogLocale'] }}">
         @foreach ($seo['ogAlternates'] as $alt)
         <meta property="og:locale:alternate" content="{{ $alt }}">

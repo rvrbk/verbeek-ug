@@ -1,8 +1,8 @@
 {
   "hero": {
     "subtitle": "Software para empresas de todo o mundo, com foco em África",
-    "title": "Receba pagamentos, organize os registos e chegue aos clientes sem papelada",
-    "description": "Criamos software à medida que integra o dinheiro móvel, substitui os cadernos e o Excel, e envia recibos e lembretes por WhatsApp ou SMS.",
+    "title": "Deixe a IA tirar-lhe o trabalho repetitivo",
+    "description": "Ligamos assistentes de IA aos seus próprios sistemas (com MCP), para que a sua equipa obtenha respostas e avance bastando perguntar. E resolvemos o que o atrasa: dados dispersos, seguimentos à mão, pagamentos e processos que ninguém vigia.",
     "steps_label": "Como trabalhamos",
     "steps": [
       "Ouvimos as suas necessidades",
@@ -11,14 +11,35 @@
       "Damos apoio, com 3 meses de correção de erros grátis"
     ]
   },
-  "flow": {
-    "title": "Exemplo: um cliente paga uma encomenda",
-    "paid": "O seu cliente paga com dinheiro móvel",
-    "paid_sub": "Encomenda n.º 1042, do próprio telemóvel",
-    "matched": "A encomenda fica marcada como paga",
-    "matched_sub": "Stock e contas atualizados, sem escrever nada",
-    "sent": "O seu cliente recebe um recibo",
-    "sent_sub": "Enviado automaticamente por WhatsApp ou SMS"
+  "work_intro": "Conheça algumas plataformas que criámos e gerimos: um gerador de prompts de IA para empreendedores, um assistente de procura de emprego e um guia para se orientar nos aeroportos.",
+  "chat": {
+    "title": "Exemplo: pergunte à sua empresa",
+    "items": [
+      {
+        "q": "Quem ainda nos deve dinheiro?",
+        "a": "Três clientes. Preparei os lembretes para rever."
+      },
+      {
+        "q": "O que está quase a esgotar?",
+        "a": "Dois produtos, esta semana. Preparo a encomenda?"
+      },
+      {
+        "q": "Regista a visita de hoje ao cliente.",
+        "a": "Feito. Fica um seguimento para sexta-feira."
+      }
+    ],
+    "note": "Quem manda é você: aprova o que importa."
   },
-  "work_intro": "Conheça algumas plataformas que criámos e gerimos: um gerador de prompts de IA para empreendedores, um assistente de procura de emprego e um guia para se orientar nos aeroportos."
+  "gains": [
+    {
+      "to": "/services/ai",
+      "title": "IA que trabalha com os seus sistemas",
+      "text": "Pergunte em linguagem simples em vez de procurar em ecrãs e folhas de cálculo. Com MCP, o seu assistente de IA consulta os dados e prepara o trabalho, e você aprova."
+    },
+    {
+      "to": "/services",
+      "title": "Menos trabalho manual",
+      "text": "Deixe de copiar entre sistemas e de fazer seguimentos à mão. Os passos de rotina correm sozinhos e a equipa ganha tempo para os clientes."
+    }
+  ]
 }

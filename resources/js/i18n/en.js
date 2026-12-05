@@ -15,7 +15,7 @@ export default {
     
     // SEO (page titles and descriptions)
     seo: {
-        home: { title: 'verbeek.ug | Custom Business Software, Focused on Africa', description: 'Custom software for businesses worldwide, with a focus on Africa: mobile money, records, WhatsApp and SMS automation, AI solutions and consultancy.' },
+        home: { title: 'verbeek.ug | AI and Custom Software for Your Business', description: 'AI that works with your own systems (MCP), less manual work and reliable records. Custom software for businesses worldwide, with a focus on Africa.' },
         services: { title: 'Services | verbeek.ug software solutions', description: 'Business automation, AI solutions, community crowd sourced platforms and independent software consultancy, tailored to your business.' },
         services_ai: { title: "AI Scan & Implementation | verbeek.ug software solutions", description: "Find out where AI pays off in your business with an AI Scan, prove it in a pilot, then have it built and run. See how we work, step by step." },
         portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, currently in development.' },
@@ -45,7 +45,7 @@ export default {
     
     // Hero Section (Home)
     hero: home.hero,
-    home: { flow: home.flow, work_intro: home.work_intro },
+    home: { chat: home.chat, gains: home.gains, work_intro: home.work_intro },
     
     // Stats strip (Home)
     stats: {

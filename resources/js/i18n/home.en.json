@@ -1,8 +1,8 @@
 {
   "hero": {
     "subtitle": "Software for businesses worldwide, with a focus on Africa",
-    "title": "Get paid, keep records and reach your customers without the paperwork",
-    "description": "We build custom software that connects mobile money, replaces paper books and Excel, and sends receipts and reminders by WhatsApp or SMS.",
+    "title": "Let AI take the busywork out of your business",
+    "description": "We connect AI assistants to your own systems (using MCP), so your team gets answers and gets work done by simply asking. And we fix what slows you down: scattered records, manual follow-ups, payments and processes nobody is watching.",
     "steps_label": "How we work",
     "steps": [
       "We listen",
@@ -11,14 +11,35 @@
       "We support you, with 3 months of free bug fixes"
     ]
   },
-  "flow": {
-    "title": "Example: a customer pays for an order",
-    "paid": "Your customer pays with mobile money",
-    "paid_sub": "Order #1042, from their own phone",
-    "matched": "The order is marked as paid",
-    "matched_sub": "Your stock and books update, with no typing",
-    "sent": "Your customer gets a receipt",
-    "sent_sub": "Sent automatically by WhatsApp or SMS"
+  "work_intro": "See some of the platforms we have built and run: an AI prompt generator for entrepreneurs, a job search assistant and an airport wayfinder.",
+  "chat": {
+    "title": "Example: just ask your business",
+    "items": [
+      {
+        "q": "Who still owes us money?",
+        "a": "Three customers. I have drafted their reminders for you to check."
+      },
+      {
+        "q": "What is about to run out?",
+        "a": "Two products, this week. Shall I prepare the order?"
+      },
+      {
+        "q": "Note today's client visit.",
+        "a": "Done. A follow-up is set for Friday."
+      }
+    ],
+    "note": "You stay in charge: you approve what matters."
   },
-  "work_intro": "See some of the platforms we have built and run: an AI prompt generator for entrepreneurs, a job search assistant and an airport wayfinder."
+  "gains": [
+    {
+      "to": "/services/ai",
+      "title": "AI that works with your systems",
+      "text": "Ask in plain language instead of digging through screens and spreadsheets. With MCP, your AI assistant can look things up and prepare the work, and you approve it."
+    },
+    {
+      "to": "/services",
+      "title": "Less manual work",
+      "text": "Stop copying between systems and chasing follow-ups by hand. Routine steps run by themselves, so your team has time for customers."
+    }
+  ]
 }

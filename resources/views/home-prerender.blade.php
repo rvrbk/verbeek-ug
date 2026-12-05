@@ -1,12 +1,18 @@
 <h1>{{ $home['hero']['title'] }}</h1>
 <p>{{ $home['hero']['subtitle'] }}</p>
 <p>{{ $home['hero']['description'] }}</p>
-<h2>{{ $home['flow']['title'] }}</h2>
-<ol>
-@foreach (['paid', 'matched', 'sent'] as $step)
-    <li>{{ $home['flow'][$step] }}: {{ $home['flow'][$step . '_sub'] }}</li>
+<h2>{{ $home['chat']['title'] }}</h2>
+<dl>
+@foreach ($home['chat']['items'] as $item)
+    <dt>{{ $item['q'] }}</dt>
+    <dd>{{ $item['a'] }}</dd>
 @endforeach
-</ol>
+</dl>
+<p>{{ $home['chat']['note'] }}</p>
+@foreach ($home['gains'] as $gain)
+<h2>{{ $gain['title'] }}</h2>
+<p>{{ $gain['text'] }}</p>
+@endforeach
 <h2>{{ $home['hero']['steps_label'] }}</h2>
 <ol>
 @foreach ($home['hero']['steps'] as $step)

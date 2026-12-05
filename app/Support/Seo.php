@@ -19,7 +19,7 @@ class Seo
     /** Titles and descriptions of the plain pages in the other languages (mirrors the seo block of resources/js/i18n/*.js). */
     private const PAGES_TRANSLATED = [
         'fr' => [
-            '' => ['title' => 'verbeek.ug | Logiciels d\'entreprise sur mesure, axés sur l\'Afrique', 'description' => 'Logiciels sur mesure pour les entreprises du monde entier, surtout en Afrique : mobile money, registres, WhatsApp et SMS, solutions d\'IA et conseil.'],
+            '' => ['title' => 'verbeek.ug | IA et logiciels sur mesure pour votre entreprise', 'description' => 'Une IA qui travaille avec vos systèmes (MCP), moins de tâches manuelles, des données fiables. Pour les entreprises du monde entier, surtout en Afrique.'],
             'services' => ['title' => 'Services | verbeek.ug software solutions', 'description' => 'Automatisation des processus, solutions d\'IA, plateformes communautaires participatives et conseil logiciel indépendant, adaptés à votre entreprise.'],
             'services/ai' => ['title' => 'Scan et mise en œuvre de l\'IA | verbeek.ug software solutions', 'description' => 'Découvrez où l\'IA est rentable dans votre entreprise grâce à un scan, validez-la en pilote, puis mettez-la en œuvre et exploitez-la. Notre méthode.'],
             'portfolio' => ['title' => 'Réalisations | verbeek.ug software solutions', 'description' => 'Les plateformes que nous avons créées et que nous exploitons : Prompt a Tool, Crowded Airport, Job Scout et Lore, ainsi que MyCanopy, des annonces immobilières pour l\'Ouganda, en cours de développement.'],
@@ -28,7 +28,7 @@ class Seo
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Articles et actualités de verbeek.ug software solutions.'],
         ],
         'es' => [
-            '' => ['title' => 'verbeek.ug | Software empresarial a medida, con foco en África', 'description' => 'Software a medida para empresas de todo el mundo, con foco en África: dinero móvil, registros, WhatsApp y SMS, soluciones de IA y consultoría.'],
+            '' => ['title' => 'verbeek.ug | IA y software a medida para su empresa', 'description' => 'IA que trabaja con sus sistemas (MCP), menos trabajo manual y datos fiables. Software para empresas de todo el mundo, con foco en África.'],
             'services' => ['title' => 'Servicios | verbeek.ug software solutions', 'description' => 'Automatización de procesos, soluciones de IA, plataformas comunitarias colaborativas y consultoría de software independiente, adaptadas a su negocio.'],
             'services/ai' => ['title' => 'Escaneo e implementación de IA | verbeek.ug software solutions', 'description' => 'Descubra dónde rinde la IA en su negocio con un escaneo, compruébelo en un piloto y luego impleméntelo y opérelo. Así trabajamos, paso a paso.'],
             'portfolio' => ['title' => 'Portafolio | verbeek.ug software solutions', 'description' => 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, en desarrollo.'],
@@ -37,7 +37,7 @@ class Seo
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Artículos y novedades de verbeek.ug software solutions.'],
         ],
         'pt' => [
-            '' => ['title' => 'verbeek.ug | Software empresarial à medida, com foco em África', 'description' => 'Software à medida para empresas de todo o mundo, com foco em África: dinheiro móvel, registos, WhatsApp e SMS, soluções de IA e consultoria.'],
+            '' => ['title' => 'verbeek.ug | IA e software à medida para a sua empresa', 'description' => 'IA que trabalha com os seus sistemas (MCP), menos trabalho manual e dados fiáveis. Software para empresas de todo o mundo, com foco em África.'],
             'services' => ['title' => 'Serviços | verbeek.ug software solutions', 'description' => 'Automação de processos, soluções de IA, plataformas comunitárias colaborativas e consultoria de software independente, adaptadas ao seu negócio.'],
             'services/ai' => ['title' => 'Scan e implementação de IA | verbeek.ug software solutions', 'description' => 'Descubra onde a IA compensa no seu negócio com um scan, comprove-a num piloto e depois implemente-a e opere-a. Veja como trabalhamos, passo a passo.'],
             'portfolio' => ['title' => 'Portefólio | verbeek.ug software solutions', 'description' => 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, em desenvolvimento.'],
@@ -49,8 +49,8 @@ class Seo
 
     private const PAGES = [
         '' => [
-            'title' => 'verbeek.ug | Custom Business Software, Focused on Africa',
-            'description' => 'Custom software for businesses worldwide, with a focus on Africa: mobile money, records, WhatsApp and SMS automation, AI solutions and consultancy.',
+            'title' => 'verbeek.ug | AI and Custom Software for Your Business',
+            'description' => 'AI that works with your own systems (MCP), less manual work and reliable records. Custom software for businesses worldwide, with a focus on Africa.',
         ],
         'services' => [
             'title' => 'Services | verbeek.ug software solutions',
@@ -167,7 +167,7 @@ class Seo
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $canonical,
-            'image' => self::SITE . '/images/og-image.jpg?v=3',
+            'image' => self::SITE . '/images/og-image.jpg?v=4',
             'robots' => $robots,
             'status' => $status,
             'lang' => $lang,
@@ -269,7 +269,7 @@ class Seo
             '@id' => self::SITE . '/#organization',
             'name' => self::NAME,
             'alternateName' => 'verbeek.ug',
-            'description' => 'Custom software, business automation, AI solutions, community platforms and consultancy for businesses worldwide, with a focus on Africa.',
+            'description' => 'AI connected to your own systems with MCP, custom software, business automation, community platforms and consultancy for businesses worldwide, with a focus on Africa.',
             'url' => self::SITE,
             'logo' => self::SITE . '/logo.png',
             'email' => 'info@verbeek.ug',

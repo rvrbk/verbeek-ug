@@ -593,3 +593,8 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 .hb-hero-steps ol { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: step; color: #fff; font-size: 0.95rem; }
 .hb-hero-steps li { counter-increment: step; }
 .hb-hero-steps li::before { content: counter(step) '. '; color: var(--orange); font-weight: 700; }
+
+/* Home solutions: six cards in three columns */
+.hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: minmax(0, 1fr); } }

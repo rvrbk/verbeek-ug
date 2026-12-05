@@ -42,7 +42,7 @@
                     <router-link to="/portfolio" class="hb-btn hb-btn-ghost">{{ $t('common.view_portfolio') }}</router-link>
                 </div>
             </div>
-            <div class="hb-collage"><FlowVisual /></div>
+            <div class="hb-collage"><ChatVisual /></div>
         </section>
 
         <!-- Solutions -->
@@ -53,7 +53,12 @@
                     <h2 class="hb-section-title">{{ $t('solutions.index.hero_title') }}</h2>
                     <p class="hb-section-subtitle">{{ $t('solutions.index.hero_description') }}</p>
                 </div>
-                <div class="hb-overview-grid">
+                <div class="hb-overview-grid hb-overview-grid-3">
+                    <router-link v-for="n in 2" :key="'gain' + n" :to="$t('home.gains.' + (n - 1) + '.to')" class="hb-service-card hb-overview-card">
+                        <h3 class="hb-service-title">{{ $t('home.gains.' + (n - 1) + '.title') }}</h3>
+                        <p class="hb-service-description">{{ $t('home.gains.' + (n - 1) + '.text') }}</p>
+                        <span class="hb-overview-more">{{ $t('common.learn_more') }} &rarr;</span>
+                    </router-link>
                     <router-link v-for="slug in solutionSlugs" :key="slug" :to="'/solutions/' + slug" class="hb-service-card hb-overview-card">
                         <h3 class="hb-service-title">{{ $t('solutions.pages.' + slug + '.card_title') }}</h3>
                         <p class="hb-service-description">{{ $t('solutions.pages.' + slug + '.summary') }}</p>
@@ -185,7 +190,7 @@
 </template>
 
 <script>
-import FlowVisual from '../components/FlowVisual.vue'
+import ChatVisual from '../components/ChatVisual.vue'
 import PromptVisual from '../components/PromptVisual.vue'
 import AirportVisual from '../components/AirportVisual.vue'
 import JobVisual from '../components/JobVisual.vue'
@@ -193,7 +198,7 @@ import solutions from '../i18n/solutions.en.json'
 
 export default {
     name: 'Home',
-    components: { FlowVisual, PromptVisual, AirportVisual, JobVisual },
+    components: { ChatVisual, PromptVisual, AirportVisual, JobVisual },
     data() {
         // The job search assistant is for job seekers, not businesses; it stays in the portfolio and on /solutions
         return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant') }
