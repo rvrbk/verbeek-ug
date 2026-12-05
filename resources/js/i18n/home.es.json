@@ -12,12 +12,13 @@
     ]
   },
   "flow": {
-    "paid": "Pago recibido",
-    "paid_sub": "Dinero móvil",
-    "matched": "Pedido asociado",
-    "matched_sub": "Registros al día",
-    "sent": "Recibo enviado",
-    "sent_sub": "WhatsApp o SMS"
+    "title": "Ejemplo: un cliente paga un pedido",
+    "paid": "Su cliente paga con dinero móvil",
+    "paid_sub": "Pedido n.º 1042, desde su propio teléfono",
+    "matched": "El pedido queda marcado como pagado",
+    "matched_sub": "Existencias y cuentas al día, sin teclear nada",
+    "sent": "Su cliente recibe un recibo",
+    "sent_sub": "Enviado automáticamente por WhatsApp o SMS"
   },
   "work_intro": "Conozca algunas plataformas que hemos creado y que gestionamos: un generador de prompts de IA para emprendedores, un asistente de búsqueda de empleo y una guía para orientarse en los aeropuertos."
 }

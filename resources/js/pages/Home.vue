@@ -42,7 +42,7 @@
                     <router-link to="/portfolio" class="hb-btn hb-btn-ghost">{{ $t('common.view_portfolio') }}</router-link>
                 </div>
             </div>
-            <div class="hb-collage" aria-hidden="true"><FlowVisual /></div>
+            <div class="hb-collage"><FlowVisual /></div>
         </section>
 
         <!-- Solutions -->

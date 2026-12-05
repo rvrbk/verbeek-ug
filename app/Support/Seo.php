@@ -167,7 +167,7 @@ class Seo
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $canonical,
-            'image' => self::SITE . '/images/og-image.jpg?v=2',
+            'image' => self::SITE . '/images/og-image.jpg?v=3',
             'robots' => $robots,
             'status' => $status,
             'lang' => $lang,

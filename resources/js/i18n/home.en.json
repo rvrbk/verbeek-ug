@@ -12,12 +12,13 @@
     ]
   },
   "flow": {
-    "paid": "Payment received",
-    "paid_sub": "Mobile money",
-    "matched": "Order matched",
-    "matched_sub": "Records updated",
-    "sent": "Receipt sent",
-    "sent_sub": "WhatsApp or SMS"
+    "title": "Example: a customer pays for an order",
+    "paid": "Your customer pays with mobile money",
+    "paid_sub": "Order #1042, from their own phone",
+    "matched": "The order is marked as paid",
+    "matched_sub": "Your stock and books update, with no typing",
+    "sent": "Your customer gets a receipt",
+    "sent_sub": "Sent automatically by WhatsApp or SMS"
   },
   "work_intro": "See some of the platforms we have built and run: an AI prompt generator for entrepreneurs, a job search assistant and an airport wayfinder."
 }
