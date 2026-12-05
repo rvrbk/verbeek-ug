@@ -42,7 +42,7 @@
                     <router-link to="/portfolio" class="hb-btn hb-btn-ghost">{{ $t('common.view_portfolio') }}</router-link>
                 </div>
             </div>
-            <div class="hb-collage"><ChatVisual /></div>
+            <div class="hb-collage"><HeroSlides /></div>
         </section>
 
         <!-- Solutions -->
@@ -190,7 +190,7 @@
 </template>
 
 <script>
-import ChatVisual from '../components/ChatVisual.vue'
+import HeroSlides from '../components/HeroSlides.vue'
 import PromptVisual from '../components/PromptVisual.vue'
 import AirportVisual from '../components/AirportVisual.vue'
 import JobVisual from '../components/JobVisual.vue'
@@ -198,7 +198,7 @@ import solutions from '../i18n/solutions.en.json'
 
 export default {
     name: 'Home',
-    components: { ChatVisual, PromptVisual, AirportVisual, JobVisual },
+    components: { HeroSlides, PromptVisual, AirportVisual, JobVisual },
     data() {
         // The job search assistant is for job seekers, not businesses; it stays in the portfolio and on /solutions
         return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant') }

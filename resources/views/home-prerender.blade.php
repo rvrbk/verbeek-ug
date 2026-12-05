@@ -9,6 +9,15 @@
 @endforeach
 </dl>
 <p>{{ $home['chat']['note'] }}</p>
+@foreach ($home['slides']['items'] as $slide)
+<h2>{{ $slide['title'] }}</h2>
+<ul>
+@foreach ($slide['lines'] as $line)
+    <li>{{ $line }}</li>
+@endforeach
+</ul>
+<p>{{ $slide['gain'] }}</p>
+@endforeach
 @foreach ($home['gains'] as $gain)
 <h2>{{ $gain['title'] }}</h2>
 <p>{{ $gain['text'] }}</p>

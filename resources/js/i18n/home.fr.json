@@ -41,5 +41,38 @@
       "title": "Moins de travail manuel",
       "text": "Fini les copies d'un système à l'autre et les relances à la main. Les étapes de routine se font seules et votre équipe se consacre aux clients."
     }
-  ]
+  ],
+  "slides": {
+    "label": "Exemples",
+    "show": "Voir l'exemple",
+    "items": [
+      {
+        "title": "Le mobile money, rapproché pour vous",
+        "lines": [
+          "Paiement reçu pour la commande n° 1042",
+          "Commande marquée comme payée",
+          "Reçu envoyé au client"
+        ],
+        "gain": "Fini de comparer les messages avec vos comptes."
+      },
+      {
+        "title": "Mauvaise connexion ? Continuez",
+        "lines": [
+          "Hors ligne : vente enregistrée",
+          "Hors ligne : stock mis à jour",
+          "De retour en ligne : tout est synchronisé"
+        ],
+        "gain": "Aucune vente perdue, rien à ressaisir."
+      },
+      {
+        "title": "Des menus SMS pour tout téléphone",
+        "lines": [
+          "1. Consulter mon solde",
+          "2. Payer les frais de scolarité",
+          "3. Commander à nouveau"
+        ],
+        "gain": "Vos clients n'ont besoin ni de smartphone ni de données."
+      }
+    ]
+  }
 }

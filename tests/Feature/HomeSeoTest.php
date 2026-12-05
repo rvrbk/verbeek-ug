@@ -17,12 +17,13 @@ class HomeSeoTest extends TestCase
             $response->assertSee('<noscript>', false);
             $response->assertSee('<h1>'.e($home['hero']['title']).'</h1>', false);
             $response->assertSee(e($home['chat']['items'][0]['q']), false);
+            $response->assertSee($home['slides']['items'][2]['title']);
         }
     }
 
     public function test_share_image_is_versioned_so_social_networks_fetch_the_new_one(): void
     {
-        $this->get('/')->assertSee('content="https://verbeek.ug/images/og-image.jpg?v=4"', false);
+        $this->get('/')->assertSee('content="https://verbeek.ug/images/og-image.jpg?v=5"', false);
     }
 
     public function test_structured_data_says_worldwide_with_africa(): void

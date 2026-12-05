@@ -41,5 +41,38 @@
       "title": "Menos trabajo manual",
       "text": "Deje de copiar entre sistemas y de perseguir seguimientos a mano. Los pasos rutinarios se hacen solos y su equipo gana tiempo para los clientes."
     }
-  ]
+  ],
+  "slides": {
+    "label": "Ejemplos",
+    "show": "Ver ejemplo",
+    "items": [
+      {
+        "title": "Dinero móvil, conciliado solo",
+        "lines": [
+          "Pago recibido del pedido n.º 1042",
+          "Pedido marcado como pagado",
+          "Recibo enviado al cliente"
+        ],
+        "gain": "Se acabó cotejar mensajes con sus cuentas."
+      },
+      {
+        "title": "¿Mala conexión? Siga trabajando",
+        "lines": [
+          "Sin conexión: venta registrada",
+          "Sin conexión: existencias al día",
+          "De nuevo en línea: todo sincronizado"
+        ],
+        "gain": "Sin ventas perdidas y sin volver a teclear."
+      },
+      {
+        "title": "Menús SMS para cualquier teléfono",
+        "lines": [
+          "1. Consultar mi saldo",
+          "2. Pagar la matrícula",
+          "3. Repetir pedido"
+        ],
+        "gain": "Sus clientes no necesitan smartphone ni datos."
+      }
+    ]
+  }
 }

@@ -41,5 +41,38 @@
       "title": "Less manual work",
       "text": "Stop copying between systems and chasing follow-ups by hand. Routine steps run by themselves, so your team has time for customers."
     }
-  ]
+  ],
+  "slides": {
+    "label": "Examples",
+    "show": "Show example",
+    "items": [
+      {
+        "title": "Mobile money, matched for you",
+        "lines": [
+          "Payment received for order #1042",
+          "Order marked as paid",
+          "Receipt sent to the customer"
+        ],
+        "gain": "No more checking messages against your books."
+      },
+      {
+        "title": "Bad internet? Keep working",
+        "lines": [
+          "Offline: sale recorded",
+          "Offline: stock updated",
+          "Back online: everything synced"
+        ],
+        "gain": "No lost sales and no retyping afterwards."
+      },
+      {
+        "title": "SMS menus for any phone",
+        "lines": [
+          "1. Check my balance",
+          "2. Pay school fees",
+          "3. Order again"
+        ],
+        "gain": "Customers need no smartphone and no data."
+      }
+    ]
+  }
 }

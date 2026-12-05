@@ -41,5 +41,38 @@
       "title": "Menos trabalho manual",
       "text": "Deixe de copiar entre sistemas e de fazer seguimentos à mão. Os passos de rotina correm sozinhos e a equipa ganha tempo para os clientes."
     }
-  ]
+  ],
+  "slides": {
+    "label": "Exemplos",
+    "show": "Ver exemplo",
+    "items": [
+      {
+        "title": "Dinheiro móvel, conferido por si",
+        "lines": [
+          "Pagamento recebido da encomenda n.º 1042",
+          "Encomenda marcada como paga",
+          "Recibo enviado ao cliente"
+        ],
+        "gain": "Acabou-se comparar mensagens com as contas."
+      },
+      {
+        "title": "Internet fraca? Continue a trabalhar",
+        "lines": [
+          "Offline: venda registada",
+          "Offline: stock atualizado",
+          "De volta online: tudo sincronizado"
+        ],
+        "gain": "Sem vendas perdidas e sem voltar a escrever."
+      },
+      {
+        "title": "Menus SMS para qualquer telemóvel",
+        "lines": [
+          "1. Consultar o meu saldo",
+          "2. Pagar as propinas",
+          "3. Encomendar de novo"
+        ],
+        "gain": "Os clientes não precisam de smartphone nem de dados."
+      }
+    ]
+  }
 }

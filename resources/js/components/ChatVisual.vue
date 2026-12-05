@@ -16,7 +16,7 @@ export default {
 </script>
 
 <style scoped>
-.cv { display: flex; flex-direction: column; gap: 0.7rem; width: 100%; max-width: 29rem; padding: 1.5rem; background: #26384a; border: 1px solid rgba(169, 183, 198, 0.25); border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.cv { display: flex; flex-direction: column; gap: 0.7rem; width: 100%; padding: 1.5rem; background: #26384a; border: 1px solid rgba(169, 183, 198, 0.25); border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
 .cv p { margin: 0; line-height: 1.45; }
 .cv-title { color: #fff; font-weight: 700; margin-bottom: 0.4rem !important; }
 .cv-q, .cv-a { max-width: 85%; padding: 0.65rem 0.9rem; border-radius: 12px; font-size: 0.95rem; }
