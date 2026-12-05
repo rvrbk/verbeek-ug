@@ -1,20 +1,20 @@
 {
   "hero": {
-    "subtitle": "Software para empresas de todo el mundo, con foco en África",
-    "title": "Cobre, lleve sus registros y llegue a sus clientes sin papeleo",
+    "subtitle": "Software para empresas de todo el mundo, especialmente de África",
+    "title": "Cobre sus ventas, lleve sus registros y llegue a sus clientes sin papeleo",
     "description": "Creamos software a medida que integra el dinero móvil, sustituye los cuadernos y Excel, y envía recibos y recordatorios por WhatsApp o SMS.",
     "steps_label": "Cómo trabajamos",
     "steps": [
       "Le escuchamos",
-      "Usted ve un prototipo",
-      "Construimos en pequeños pasos",
-      "Le damos soporte, con 3 meses de corrección de errores gratis"
+      "Le mostramos un prototipo",
+      "Construimos paso a paso",
+      "Le damos soporte, con 3 meses de corrección de errores sin coste"
     ]
   },
   "flow": {
     "paid": "Pago recibido",
     "paid_sub": "Dinero móvil",
-    "matched": "Pedido conciliado",
+    "matched": "Pedido asociado",
     "matched_sub": "Registros al día",
     "sent": "Recibo enviado",
     "sent_sub": "WhatsApp o SMS"

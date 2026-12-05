@@ -8,13 +8,13 @@
       "Nous vous écoutons",
       "Vous voyez un prototype",
       "Nous construisons par petites étapes",
-      "Nous vous accompagnons, avec 3 mois de corrections gratuites"
+      "Nous vous accompagnons, avec 3 mois de corrections de bugs gratuites"
     ]
   },
   "flow": {
     "paid": "Paiement reçu",
     "paid_sub": "Mobile money",
-    "matched": "Commande rapprochée",
+    "matched": "Commande associée",
     "matched_sub": "Registres à jour",
     "sent": "Reçu envoyé",
     "sent_sub": "WhatsApp ou SMS"

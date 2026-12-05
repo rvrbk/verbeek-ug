@@ -8,6 +8,8 @@ The site is available in English (https://verbeek.ug/), French (https://verbeek.
 
 We listen, you see a prototype, we build in small steps, and we support you, with 3 months of free bug fixes.
 
+We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport.
+
 ## Pages
 
 - [Home](https://verbeek.ug/): overview of what we do

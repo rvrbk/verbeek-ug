@@ -21,7 +21,7 @@
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta property="og:image:type" content="image/jpeg">
-        <meta property="og:image:alt" content="verbeek.ug: smart software for smart businesses">
+        <meta property="og:image:alt" content="verbeek.ug: get paid, keep records and reach your customers without the paperwork. Software for businesses worldwide, with a focus on Africa.">
         <meta property="og:locale" content="{{ $seo['ogLocale'] }}">
         @foreach ($seo['ogAlternates'] as $alt)
         <meta property="og:locale:alternate" content="{{ $alt }}">

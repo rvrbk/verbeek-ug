@@ -66,8 +66,8 @@ export default {
         section_subtitle: 'Descubra lo que distingue nuestro enfoque para las empresas',
 
         expertise: {
-            title: 'Experiencia de mercado demostrada',
-            text: 'Un conocimiento profundo de los retos empresariales y de la dinámica del mercado. Construimos soluciones que dan resultados reales.'
+            title: 'Gestionamos lo que creamos',
+            text: 'Prompt a Tool, Job Scout y Crowded Airport son plataformas en funcionamiento que hemos creado y que gestionamos nosotros mismos.'
         },
         experience: {
             title: 'Más de 20 años de experiencia',
@@ -92,7 +92,7 @@ export default {
 
         story_title: 'Nuestra historia',
         story_text1: 'Con varios años de experiencia en desarrollo web, hemos trabajado con empresas para crear soluciones de software inteligentes. Nuestro camino empezó con la pasión por resolver problemas con tecnología, y desde entonces hemos ayudado a numerosos clientes a transformar sus operaciones con aplicaciones web a medida.',
-        story_text2: 'Nos especializamos en crear soluciones empresariales inteligentes, entre ellas automatización de procesos, soluciones de IA y soluciones comunitarias colaborativas. Ya necesite un sitio web sencillo o una aplicación empresarial compleja, podemos ayudarle a hacer realidad su visión',
+        story_text2: 'Nos especializamos en crear soluciones empresariales inteligentes, entre ellas automatización de procesos, soluciones de IA y soluciones comunitarias colaborativas. Ya necesite un sitio web sencillo o una aplicación empresarial compleja, podemos ayudarle a hacer realidad su visión.',
 
         expertise_title: 'Nuestra experiencia',
         expertise_items: {

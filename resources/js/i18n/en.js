@@ -74,8 +74,8 @@ export default {
         section_subtitle: 'Discover what sets our approach apart for businesses',
         
         expertise: {
-            title: 'Proven Market Expertise',
-            text: 'Deep understanding of business challenges and market dynamics. We build solutions that deliver real results.'
+            title: 'We Run What We Build',
+            text: 'Prompt a Tool, Job Scout and Crowded Airport are live platforms that we built and run ourselves.'
         },
         experience: {
             title: '20+ Years of Experience',
@@ -102,7 +102,7 @@ export default {
         
         story_title: 'Our Story',
         story_text1: 'With several years of experience in web development, we\'ve worked with businesses to create smart software solutions. Our journey started with a passion for solving problems through technology, and we\'ve since helped numerous clients transform their operations through tailored web applications.',
-        story_text2: 'We specialize in building smart business solutions including business automation, AI solutions, and community crowd sourced solutions. Whether you need a simple website or a complex business application, we can help bring your vision to life',
+        story_text2: 'We specialize in building smart business solutions including business automation, AI solutions, and community crowd sourced solutions. Whether you need a simple website or a complex business application, we can help bring your vision to life.',
         
         expertise_title: 'Our Expertise',
         expertise_items: {
