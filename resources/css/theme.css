@@ -598,3 +598,12 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1100px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Home hero slides share one cell, so the buttons below stay put */
+.hb-hero-slides { display: grid; }
+.hb-hero-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
+.hb-hero-slide.on { opacity: 1; visibility: visible; }
+.hb-hero-dots { display: flex; gap: 0.4rem; margin-top: 1.25rem; }
+.hb-hero-dots button { width: 2.5rem; height: 1.5rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.hb-hero-dots button::before { content: ''; display: block; height: 4px; border-radius: 2px; background: rgba(169, 183, 198, 0.4); }
+.hb-hero-dots button.on::before { background: var(--orange); }

@@ -47,7 +47,8 @@
     "show": "Ver exemplo",
     "items": [
       {
-        "title": "Dinheiro móvel, conferido por si",
+        "headline": "Receba por dinheiro móvel sem conferir à mão",
+        "text": "Ligamos o dinheiro móvel ao seu site ou sistema: cada pagamento encontra a sua encomenda e o recibo segue sozinho.",
         "lines": [
           "Pagamento recebido da encomenda n.º 1042",
           "Encomenda marcada como paga",
@@ -56,7 +57,8 @@
         "gain": "Acabou-se comparar mensagens com as contas."
       },
       {
-        "title": "Internet fraca? Continue a trabalhar",
+        "headline": "Continue a vender quando a internet falha",
+        "text": "Criamos software que resiste a ligações fracas: a equipa trabalha offline e tudo sincroniza quando a rede volta.",
         "lines": [
           "Offline: venda registada",
           "Offline: stock atualizado",
@@ -65,7 +67,8 @@
         "gain": "Sem vendas perdidas e sem voltar a escrever."
       },
       {
-        "title": "Menus SMS para qualquer telemóvel",
+        "headline": "Chegue a cada cliente, em qualquer telemóvel",
+        "text": "Com menus SMS, os clientes consultam o saldo, pagam ou encomendam de novo, sem smartphone nem dados.",
         "lines": [
           "1. Consultar o meu saldo",
           "2. Pagar as propinas",

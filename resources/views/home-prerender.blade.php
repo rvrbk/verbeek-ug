@@ -10,7 +10,8 @@
 </dl>
 <p>{{ $home['chat']['note'] }}</p>
 @foreach ($home['slides']['items'] as $slide)
-<h2>{{ $slide['title'] }}</h2>
+<h2>{{ $slide['headline'] }}</h2>
+<p>{{ $slide['text'] }}</p>
 <ul>
 @foreach ($slide['lines'] as $line)
     <li>{{ $line }}</li>

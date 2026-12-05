@@ -47,7 +47,8 @@
     "show": "Show example",
     "items": [
       {
-        "title": "Mobile money, matched for you",
+        "headline": "Get paid by mobile money without the checking",
+        "text": "We connect mobile money to your website or system, so every payment finds its order and the receipt goes out by itself.",
         "lines": [
           "Payment received for order #1042",
           "Order marked as paid",
@@ -56,7 +57,8 @@
         "gain": "No more checking messages against your books."
       },
       {
-        "title": "Bad internet? Keep working",
+        "headline": "Keep selling when the internet drops",
+        "text": "We build software that copes with bad connections: your team keeps working offline and everything syncs when the line is back.",
         "lines": [
           "Offline: sale recorded",
           "Offline: stock updated",
@@ -65,7 +67,8 @@
         "gain": "No lost sales and no retyping afterwards."
       },
       {
-        "title": "SMS menus for any phone",
+        "headline": "Reach every customer, on any phone",
+        "text": "SMS menus let your customers check a balance, pay or order again, without a smartphone or data.",
         "lines": [
           "1. Check my balance",
           "2. Pay school fees",

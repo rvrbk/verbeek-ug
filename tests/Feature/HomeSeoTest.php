@@ -17,7 +17,7 @@ class HomeSeoTest extends TestCase
             $response->assertSee('<noscript>', false);
             $response->assertSee('<h1>'.e($home['hero']['title']).'</h1>', false);
             $response->assertSee(e($home['chat']['items'][0]['q']), false);
-            $response->assertSee($home['slides']['items'][2]['title']);
+            $response->assertSee($home['slides']['items'][2]['headline'], false);
         }
     }
 

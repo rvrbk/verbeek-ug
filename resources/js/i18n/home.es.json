@@ -47,7 +47,8 @@
     "show": "Ver ejemplo",
     "items": [
       {
-        "title": "Dinero móvil, conciliado solo",
+        "headline": "Cobre con dinero móvil sin revisar a mano",
+        "text": "Conectamos el dinero móvil con su web o sistema: cada pago encuentra su pedido y el recibo sale solo.",
         "lines": [
           "Pago recibido del pedido n.º 1042",
           "Pedido marcado como pagado",
@@ -56,7 +57,8 @@
         "gain": "Se acabó cotejar mensajes con sus cuentas."
       },
       {
-        "title": "¿Mala conexión? Siga trabajando",
+        "headline": "Siga vendiendo cuando se cae internet",
+        "text": "Creamos software que aguanta una mala conexión: su equipo trabaja sin red y todo se sincroniza cuando vuelve.",
         "lines": [
           "Sin conexión: venta registrada",
           "Sin conexión: existencias al día",
@@ -65,7 +67,8 @@
         "gain": "Sin ventas perdidas y sin volver a teclear."
       },
       {
-        "title": "Menús SMS para cualquier teléfono",
+        "headline": "Llegue a cada cliente, con cualquier teléfono",
+        "text": "Con menús SMS, sus clientes consultan su saldo, pagan o repiten un pedido, sin smartphone ni datos.",
         "lines": [
           "1. Consultar mi saldo",
           "2. Pagar la matrícula",

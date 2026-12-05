@@ -47,7 +47,8 @@
     "show": "Voir l'exemple",
     "items": [
       {
-        "title": "Le mobile money, rapproché pour vous",
+        "headline": "Encaissez par mobile money sans tout vérifier",
+        "text": "Nous connectons le mobile money à votre site ou votre système : chaque paiement retrouve sa commande et le reçu part tout seul.",
         "lines": [
           "Paiement reçu pour la commande n° 1042",
           "Commande marquée comme payée",
@@ -56,7 +57,8 @@
         "gain": "Fini de comparer les messages avec vos comptes."
       },
       {
-        "title": "Mauvaise connexion ? Continuez",
+        "headline": "Continuez à vendre quand internet coupe",
+        "text": "Nous créons des logiciels adaptés aux mauvaises connexions : votre équipe travaille hors ligne et tout se synchronise au retour du réseau.",
         "lines": [
           "Hors ligne : vente enregistrée",
           "Hors ligne : stock mis à jour",
@@ -65,7 +67,8 @@
         "gain": "Aucune vente perdue, rien à ressaisir."
       },
       {
-        "title": "Des menus SMS pour tout téléphone",
+        "headline": "Touchez chaque client, sur tout téléphone",
+        "text": "Avec des menus SMS, vos clients consultent leur solde, paient ou recommandent, sans smartphone ni données.",
         "lines": [
           "1. Consulter mon solde",
           "2. Payer les frais de scolarité",
