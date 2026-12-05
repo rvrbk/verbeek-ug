@@ -25,7 +25,9 @@ Email: info@verbeek.ug
 Website: https://verbeek.ug
 
 # Site Description
-Custom software development for businesses.
+Custom software development for businesses worldwide, with a focus on Africa:
+mobile money integration, replacing paper books and Excel, WhatsApp and SMS
+automation, AI solutions and consultancy.
 Specializing in Laravel, Vue.js, and headless architectures.
 
 # Languages

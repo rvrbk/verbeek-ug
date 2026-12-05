@@ -1,3 +1,4 @@
+import home from './home.pt.json'
 import solutions from './solutions.pt.json'
 
 export default {
@@ -12,11 +13,11 @@ export default {
     },
 
     seo: {
-        home: { title: 'verbeek.ug | Soluções de software à medida para empresas', description: 'Software à medida para empresas de toda a África: automação, soluções de IA, plataformas comunitárias e consultoria. Criado pela verbeek.ug software solutions.' },
+        home: { title: 'verbeek.ug | Software empresarial à medida, com foco em África', description: 'Software à medida para empresas de todo o mundo, com foco em África: dinheiro móvel, registos, WhatsApp e SMS, soluções de IA e consultoria.' },
         services: { title: 'Serviços | verbeek.ug software solutions', description: 'Automação de processos, soluções de IA, plataformas comunitárias colaborativas e consultoria de software independente, adaptadas ao seu negócio.' },
         services_ai: { title: "Scan e implementação de IA | verbeek.ug software solutions", description: "Descubra onde a IA compensa no seu negócio com um scan, comprove-a num piloto e depois implemente-a e opere-a. Veja como trabalhamos, passo a passo." },
         portfolio: { title: 'Portefólio | verbeek.ug software solutions', description: 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, em desenvolvimento.' },
-        about: { title: 'Sobre nós | verbeek.ug software solutions', description: 'Quem somos, como trabalhamos e em que nos especializamos: soluções de software inteligentes que resolvem problemas reais das empresas africanas.' },
+        about: { title: 'Sobre nós | verbeek.ug software solutions', description: 'Quem somos e como trabalhamos: software que resolve problemas reais de empresas de todo o mundo, com especial atenção a África.' },
         contact: { title: 'Contacto | verbeek.ug software solutions', description: 'Entre em contacto para uma primeira consulta gratuita sobre o seu projeto de software.' },
         blog: { title: 'Blogue | verbeek.ug software solutions', description: 'Artigos e novidades da verbeek.ug software solutions.' }
     },
@@ -38,11 +39,8 @@ export default {
         toggle_menu: 'Mostrar ou ocultar o menu'
     },
 
-    hero: {
-        subtitle: 'Soluções de software inteligentes',
-        title: 'Software inteligente para empresas inteligentes',
-        description: 'Criamos aplicações web inovadoras e à medida que ajudam as empresas a crescer. Transformamos os seus desafios em soluções digitais inteligentes.'
-    },
+    hero: home.hero,
+    home: { flow: home.flow, work_intro: home.work_intro },
 
     stats: {
         years: 'Anos de experiência',

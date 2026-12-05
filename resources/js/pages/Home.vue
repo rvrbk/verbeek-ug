@@ -31,14 +31,35 @@
                 <p class="hb-hero-description">
                     {{ $t('hero.description') }}
                 </p>
+                <div class="hb-hero-steps">
+                    <p>{{ $t('hero.steps_label') }}</p>
+                    <ol>
+                        <li v-for="n in 4" :key="n">{{ $t('hero.steps.' + (n - 1)) }}</li>
+                    </ol>
+                </div>
                 <div class="hb-hero-actions">
                     <router-link to="/contact" class="hb-btn hb-btn-primary">{{ $t('common.free_consultation') }}</router-link>
                     <router-link to="/portfolio" class="hb-btn hb-btn-ghost">{{ $t('common.view_portfolio') }}</router-link>
                 </div>
             </div>
-            <div class="hb-collage" aria-hidden="true">
-                <div class="hb-collage-item hb-collage-a"><PromptVisual /></div>
-                <div class="hb-collage-item hb-collage-b"><JobVisual /></div>
+            <div class="hb-collage" aria-hidden="true"><FlowVisual /></div>
+        </section>
+
+        <!-- Solutions -->
+        <section class="hb-section hb-overview">
+            <div class="hb-container">
+                <div class="hb-section-header">
+                    <p class="hb-section-label text-sm tracking-widest uppercase">{{ $t('nav.solutions') }}</p>
+                    <h2 class="hb-section-title">{{ $t('solutions.index.hero_title') }}</h2>
+                    <p class="hb-section-subtitle">{{ $t('solutions.index.hero_description') }}</p>
+                </div>
+                <div class="hb-overview-grid">
+                    <router-link v-for="slug in solutionSlugs" :key="slug" :to="'/solutions/' + slug" class="hb-service-card hb-overview-card">
+                        <h3 class="hb-service-title">{{ $t('solutions.pages.' + slug + '.card_title') }}</h3>
+                        <p class="hb-service-description">{{ $t('solutions.pages.' + slug + '.summary') }}</p>
+                        <span class="hb-overview-more">{{ $t('solutions.labels.read_more') }} &rarr;</span>
+                    </router-link>
+                </div>
             </div>
         </section>
 
@@ -47,7 +68,6 @@
             <div class="hb-container hb-stats-grid">
                 <div class="hb-stat"><b data-count="20" data-suffix="+">20+</b><span>{{ $t('stats.years') }}</span></div>
                 <div class="hb-stat"><b data-count="3">3</b><span>{{ $t('stats.platforms') }}</span></div>
-                <div class="hb-stat"><b data-count="800" data-suffix="+">800+</b><span>{{ $t('stats.jobs') }}</span></div>
             </div>
         </div>
 
@@ -69,31 +89,13 @@
             </div>
         </section>
 
-        <!-- Solutions -->
-        <section class="hb-section hb-overview">
-            <div class="hb-container">
-                <div class="hb-section-header">
-                    <p class="hb-section-label text-sm tracking-widest uppercase">{{ $t('nav.solutions') }}</p>
-                    <h2 class="hb-section-title">{{ $t('solutions.index.hero_title') }}</h2>
-                    <p class="hb-section-subtitle">{{ $t('solutions.index.hero_description') }}</p>
-                </div>
-                <div class="hb-overview-grid hb-overview-grid-3">
-                    <router-link v-for="slug in solutionSlugs" :key="slug" :to="'/solutions/' + slug" class="hb-service-card hb-overview-card">
-                        <h3 class="hb-service-title">{{ $t('solutions.pages.' + slug + '.card_title') }}</h3>
-                        <p class="hb-service-description">{{ $t('solutions.pages.' + slug + '.summary') }}</p>
-                        <span class="hb-overview-more">{{ $t('solutions.labels.read_more') }} &rarr;</span>
-                    </router-link>
-                </div>
-            </div>
-        </section>
-
         <!-- Featured work -->
         <section class="hb-section hb-featured">
             <div class="hb-container">
                 <div class="hb-section-header">
                     <p class="hb-section-label text-sm tracking-widest uppercase">{{ $t('nav.portfolio') }}</p>
                     <h2 class="hb-section-title">{{ $t('portfolio.hero_title') }}</h2>
-                    <p class="hb-section-subtitle">{{ $t('portfolio.hero_description') }}</p>
+                    <p class="hb-section-subtitle">{{ $t('home.work_intro') }}</p>
                 </div>
                 <div class="hb-work-grid">
                     <router-link v-for="w in [['prompt_tool', 'PromptVisual'], ['job_scout', 'JobVisual'], ['crowded_airport', 'AirportVisual']]" :key="w[0]" to="/portfolio" class="hb-work-card">
@@ -183,6 +185,7 @@
 </template>
 
 <script>
+import FlowVisual from '../components/FlowVisual.vue'
 import PromptVisual from '../components/PromptVisual.vue'
 import AirportVisual from '../components/AirportVisual.vue'
 import JobVisual from '../components/JobVisual.vue'
@@ -190,9 +193,10 @@ import solutions from '../i18n/solutions.en.json'
 
 export default {
     name: 'Home',
-    components: { PromptVisual, AirportVisual, JobVisual },
+    components: { FlowVisual, PromptVisual, AirportVisual, JobVisual },
     data() {
-        return { solutionSlugs: solutions.order }
+        // The job search assistant is for job seekers, not businesses; it stays in the portfolio and on /solutions
+        return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant') }
     }
 }
 </script>

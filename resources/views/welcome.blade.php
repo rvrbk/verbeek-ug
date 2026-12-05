@@ -8,7 +8,7 @@
         <!-- SEO Meta Tags (rendered per page by App\Support\Seo) -->
         <title>{{ $seo['title'] }}</title>
         <meta name="description" content="{{ $seo['description'] }}">
-        <meta name="keywords" content="software development, custom software, business automation, AI solutions, community platforms, software consultancy, web applications, Africa">
+        <meta name="keywords" content="software development, custom software, business automation, AI solutions, community platforms, software consultancy, web applications, mobile money integration, WhatsApp automation, Africa">
         <meta name="author" content="verbeek.ug software solutions">
 
         <!-- Open Graph / Social Media Meta Tags -->

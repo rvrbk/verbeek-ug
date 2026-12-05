@@ -1,0 +1,23 @@
+{
+  "hero": {
+    "subtitle": "Logiciels pour les entreprises du monde entier, surtout en Afrique",
+    "title": "Encaissez, tenez vos registres et joignez vos clients sans paperasse",
+    "description": "Nous créons des logiciels sur mesure qui intègrent le mobile money, remplacent les cahiers et Excel, et envoient reçus et rappels par WhatsApp ou SMS.",
+    "steps_label": "Notre méthode",
+    "steps": [
+      "Nous vous écoutons",
+      "Vous voyez un prototype",
+      "Nous construisons par petites étapes",
+      "Nous vous accompagnons, avec 3 mois de corrections gratuites"
+    ]
+  },
+  "flow": {
+    "paid": "Paiement reçu",
+    "paid_sub": "Mobile money",
+    "matched": "Commande rapprochée",
+    "matched_sub": "Registres à jour",
+    "sent": "Reçu envoyé",
+    "sent_sub": "WhatsApp ou SMS"
+  },
+  "work_intro": "Découvrez quelques plateformes que nous avons créées et que nous exploitons : un générateur de prompts d'IA pour entrepreneurs, un assistant de recherche d'emploi et un guide d'orientation dans les aéroports."
+}

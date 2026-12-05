@@ -1,3 +1,4 @@
+import home from './home.en.json'
 import solutions from './solutions.en.json'
 
 export default {
@@ -14,11 +15,11 @@ export default {
     
     // SEO (page titles and descriptions)
     seo: {
-        home: { title: 'verbeek.ug | Custom Software Solutions for Businesses', description: 'Custom software for businesses across Africa: business automation, AI solutions, community platforms and consultancy. Built by verbeek.ug software solutions.' },
+        home: { title: 'verbeek.ug | Custom Business Software, Focused on Africa', description: 'Custom software for businesses worldwide, with a focus on Africa: mobile money, records, WhatsApp and SMS automation, AI solutions and consultancy.' },
         services: { title: 'Services | verbeek.ug software solutions', description: 'Business automation, AI solutions, community crowd sourced platforms and independent software consultancy, tailored to your business.' },
         services_ai: { title: "AI Scan & Implementation | verbeek.ug software solutions", description: "Find out where AI pays off in your business with an AI Scan, prove it in a pilot, then have it built and run. See how we work, step by step." },
         portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, currently in development.' },
-        about: { title: 'About | verbeek.ug software solutions', description: 'Who we are, how we work and what we specialise in: smart software solutions that solve real business problems for businesses across Africa.' },
+        about: { title: 'About | verbeek.ug software solutions', description: 'Who we are and how we work: software that solves real business problems for companies around the world, with a focus on Africa.' },
         contact: { title: 'Contact | verbeek.ug software solutions', description: 'Get in touch for a free first consultation about your software project.' },
         blog: { title: 'Blog | verbeek.ug software solutions', description: 'Articles and updates from verbeek.ug software solutions.' }
     },
@@ -43,11 +44,8 @@ export default {
     },
     
     // Hero Section (Home)
-    hero: {
-        subtitle: 'Smart Software Solutions',
-        title: 'Smart software for smart businesses',
-        description: 'We build innovative, tailored web applications that help businesses grow. We turn your challenges into smart digital solutions.'
-    },
+    hero: home.hero,
+    home: { flow: home.flow, work_intro: home.work_intro },
     
     // Stats strip (Home)
     stats: {

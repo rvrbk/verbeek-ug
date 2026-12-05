@@ -352,7 +352,7 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 /* Rotating line, stats, pop-in reveals */
 /* Stats strip with count-up */
 .hb-stats { display: block; background: var(--slate-950); border-bottom: 1px solid rgba(169, 183, 198, 0.14); }
-.hb-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 3rem !important; padding-bottom: 3rem !important; }
+.hb-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding-top: 3rem !important; padding-bottom: 3rem !important; }
 .hb-stat { display: flex; flex-direction: column; gap: 0.35rem; border-left: 3px solid var(--orange); padding-left: 1.25rem; }
 .hb-stat b { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
 .hb-stat span { color: var(--slate-300); font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -408,10 +408,6 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 
 @media (max-width: 1100px) { .hb-work-visual { --s: 0.78; } .hb-overview-grid { grid-template-columns: repeat(2, 1fr); } .hb-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hb-process-grid { grid-template-columns: repeat(2, 1fr); } .hb-process-grid::before { display: none; } }
 @media (max-width: 700px) { .hb-work-visual { --s: 0.56; } .hb-overview-grid, .hb-work-grid, .hb-process-grid { grid-template-columns: minmax(0, 1fr); } }
-/* Three-card variant of the overview grid (Home: solutions) */
-.hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 1100px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 700px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
 /* Hero actions */
 .hb-hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
@@ -435,17 +431,9 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 
 /* Home hero fills the first screen, with a product collage on the right */
 .hb-site-wrapper #hero.hb-hero-section { min-height: min(100vh, 880px) !important; padding-bottom: 5rem !important; align-items: center; }
-.hb-collage { position: absolute; right: 3rem; top: 52%; width: 640px; height: 580px; translate: 0 -50%; z-index: 1; pointer-events: none; }
-.hb-collage-item { position: absolute; width: 560px; transform-origin: 0 0; }
-.hb-collage-a { left: 190px; top: 0; transform: scale(0.78) rotate(2deg); animation: collage-a 8s ease-in-out infinite; }
-.hb-collage-b { left: 0; top: 290px; transform: scale(0.72) rotate(-3deg); animation: collage-b 9s -3s ease-in-out infinite; }
-@keyframes collage-a { 50% { translate: 0 -12px; } }
-@keyframes collage-b { 50% { translate: 0 10px; } }
+.hb-collage { position: absolute; right: 3rem; top: 52%; width: 520px; display: flex; justify-content: center; translate: 0 -50%; z-index: 1; pointer-events: none; }
 @media (max-width: 1320px) { .hb-collage { right: 0; scale: 0.82; transform-origin: right center; } }
 @media (max-width: 1100px) { .hb-collage { display: none; } .hb-site-wrapper #hero.hb-hero-section { min-height: 0 !important; } }
-@media (prefers-reduced-motion: reduce) { .hb-collage-item { animation: none; } }
-.hb-collage .pv-langs { display: none; }
-.hb-site-wrapper .hb-collage .jv { aspect-ratio: 1.4; }
 
 /* =====================  TILE HOVER: orange fill wipe  =====================
    No movement: an orange panel rises from the bottom edge and the text flips to dark. */
@@ -597,3 +585,11 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-btn *,
 .hb-site-wrapper .hb-main .hb-about-card:hover .hb-btn *,
 .hb-site-wrapper .hb-main .hb-service-card:hover .hb-btn * { color: inherit !important; }
+
+/* Home hero: a full sentence as headline, and the process in one line */
+.hb-site-wrapper #hero .hb-hero-title { font-size: clamp(2.2rem, 4.2vw, 3.6rem) !important; line-height: 1.1; max-width: 18ch; }
+.hb-hero-steps { max-width: 40rem; margin-top: 1.75rem; }
+.hb-hero-steps p { margin: 0 0 0.5rem; color: var(--orange); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.hb-hero-steps ol { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: step; color: #fff; font-size: 0.95rem; }
+.hb-hero-steps li { counter-increment: step; }
+.hb-hero-steps li::before { content: counter(step) '. '; color: var(--orange); font-weight: 700; }

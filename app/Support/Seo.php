@@ -19,29 +19,29 @@ class Seo
     /** Titles and descriptions of the plain pages in the other languages (mirrors the seo block of resources/js/i18n/*.js). */
     private const PAGES_TRANSLATED = [
         'fr' => [
-            '' => ['title' => 'verbeek.ug | Solutions logicielles sur mesure pour les entreprises', 'description' => 'Logiciels sur mesure pour les entreprises africaines : automatisation, solutions d\'IA, plateformes communautaires et conseil. Créés par verbeek.ug software solutions.'],
+            '' => ['title' => 'verbeek.ug | Logiciels d\'entreprise sur mesure, axés sur l\'Afrique', 'description' => 'Logiciels sur mesure pour les entreprises du monde entier, surtout en Afrique : mobile money, registres, WhatsApp et SMS, solutions d\'IA et conseil.'],
             'services' => ['title' => 'Services | verbeek.ug software solutions', 'description' => 'Automatisation des processus, solutions d\'IA, plateformes communautaires participatives et conseil logiciel indépendant, adaptés à votre entreprise.'],
             'services/ai' => ['title' => 'Scan et mise en œuvre de l\'IA | verbeek.ug software solutions', 'description' => 'Découvrez où l\'IA est rentable dans votre entreprise grâce à un scan, validez-la en pilote, puis mettez-la en œuvre et exploitez-la. Notre méthode.'],
             'portfolio' => ['title' => 'Réalisations | verbeek.ug software solutions', 'description' => 'Les plateformes que nous avons créées et que nous exploitons : Prompt a Tool, Crowded Airport, Job Scout et Lore, ainsi que MyCanopy, des annonces immobilières pour l\'Ouganda, en cours de développement.'],
-            'about' => ['title' => 'À propos | verbeek.ug software solutions', 'description' => 'Qui nous sommes, comment nous travaillons et dans quoi nous sommes spécialisés : des solutions logicielles intelligentes qui résolvent de vrais problèmes pour les entreprises africaines.'],
+            'about' => ['title' => 'À propos | verbeek.ug software solutions', 'description' => 'Qui nous sommes et comment nous travaillons : des logiciels qui résolvent de vrais problèmes d\'entreprise dans le monde entier, surtout en Afrique.'],
             'contact' => ['title' => 'Contact | verbeek.ug software solutions', 'description' => 'Contactez-nous pour une première consultation gratuite sur votre projet logiciel.'],
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Articles et actualités de verbeek.ug software solutions.'],
         ],
         'es' => [
-            '' => ['title' => 'verbeek.ug | Soluciones de software a medida para empresas', 'description' => 'Software a medida para empresas de toda África: automatización, soluciones de IA, plataformas comunitarias y consultoría. Creado por verbeek.ug software solutions.'],
+            '' => ['title' => 'verbeek.ug | Software empresarial a medida, con foco en África', 'description' => 'Software a medida para empresas de todo el mundo, con foco en África: dinero móvil, registros, WhatsApp y SMS, soluciones de IA y consultoría.'],
             'services' => ['title' => 'Servicios | verbeek.ug software solutions', 'description' => 'Automatización de procesos, soluciones de IA, plataformas comunitarias colaborativas y consultoría de software independiente, adaptadas a su negocio.'],
             'services/ai' => ['title' => 'Escaneo e implementación de IA | verbeek.ug software solutions', 'description' => 'Descubra dónde rinde la IA en su negocio con un escaneo, compruébelo en un piloto y luego impleméntelo y opérelo. Así trabajamos, paso a paso.'],
             'portfolio' => ['title' => 'Portafolio | verbeek.ug software solutions', 'description' => 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, en desarrollo.'],
-            'about' => ['title' => 'Nosotros | verbeek.ug software solutions', 'description' => 'Quiénes somos, cómo trabajamos y en qué nos especializamos: soluciones de software inteligentes que resuelven problemas reales de las empresas africanas.'],
+            'about' => ['title' => 'Nosotros | verbeek.ug software solutions', 'description' => 'Quiénes somos y cómo trabajamos: software que resuelve problemas reales de empresas de todo el mundo, con especial atención a África.'],
             'contact' => ['title' => 'Contacto | verbeek.ug software solutions', 'description' => 'Póngase en contacto para una primera consulta gratuita sobre su proyecto de software.'],
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Artículos y novedades de verbeek.ug software solutions.'],
         ],
         'pt' => [
-            '' => ['title' => 'verbeek.ug | Soluções de software à medida para empresas', 'description' => 'Software à medida para empresas de toda a África: automação, soluções de IA, plataformas comunitárias e consultoria. Criado pela verbeek.ug software solutions.'],
+            '' => ['title' => 'verbeek.ug | Software empresarial à medida, com foco em África', 'description' => 'Software à medida para empresas de todo o mundo, com foco em África: dinheiro móvel, registos, WhatsApp e SMS, soluções de IA e consultoria.'],
             'services' => ['title' => 'Serviços | verbeek.ug software solutions', 'description' => 'Automação de processos, soluções de IA, plataformas comunitárias colaborativas e consultoria de software independente, adaptadas ao seu negócio.'],
             'services/ai' => ['title' => 'Scan e implementação de IA | verbeek.ug software solutions', 'description' => 'Descubra onde a IA compensa no seu negócio com um scan, comprove-a num piloto e depois implemente-a e opere-a. Veja como trabalhamos, passo a passo.'],
             'portfolio' => ['title' => 'Portefólio | verbeek.ug software solutions', 'description' => 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, em desenvolvimento.'],
-            'about' => ['title' => 'Sobre nós | verbeek.ug software solutions', 'description' => 'Quem somos, como trabalhamos e em que nos especializamos: soluções de software inteligentes que resolvem problemas reais das empresas africanas.'],
+            'about' => ['title' => 'Sobre nós | verbeek.ug software solutions', 'description' => 'Quem somos e como trabalhamos: software que resolve problemas reais de empresas de todo o mundo, com especial atenção a África.'],
             'contact' => ['title' => 'Contacto | verbeek.ug software solutions', 'description' => 'Entre em contacto para uma primeira consulta gratuita sobre o seu projeto de software.'],
             'blog' => ['title' => 'Blogue | verbeek.ug software solutions', 'description' => 'Artigos e novidades da verbeek.ug software solutions.'],
         ],
@@ -49,8 +49,8 @@ class Seo
 
     private const PAGES = [
         '' => [
-            'title' => 'verbeek.ug | Custom Software Solutions for Businesses',
-            'description' => 'Custom software for businesses across Africa: business automation, AI solutions, community platforms and consultancy. Built by verbeek.ug software solutions.',
+            'title' => 'verbeek.ug | Custom Business Software, Focused on Africa',
+            'description' => 'Custom software for businesses worldwide, with a focus on Africa: mobile money, records, WhatsApp and SMS automation, AI solutions and consultancy.',
         ],
         'services' => [
             'title' => 'Services | verbeek.ug software solutions',
@@ -66,7 +66,7 @@ class Seo
         ],
         'about' => [
             'title' => 'About | verbeek.ug software solutions',
-            'description' => 'Who we are, how we work and what we specialise in: smart software solutions that solve real business problems for businesses across Africa.',
+            'description' => 'Who we are and how we work: software that solves real business problems for companies around the world, with a focus on Africa.',
         ],
         'contact' => [
             'title' => 'Contact | verbeek.ug software solutions',
@@ -185,6 +185,14 @@ class Seo
      */
     private static function prerender(string $key, ?array $solution, string $lang): ?string
     {
+        if ($key === '') {
+            return view('home-prerender', [
+                'home' => json_decode(file_get_contents(resource_path('js/i18n/home.' . $lang . '.json')), true, 512, JSON_THROW_ON_ERROR),
+                'data' => self::solutions($lang),
+                'lang' => $lang,
+            ])->render();
+        }
+
         if ($key !== 'solutions' && ! $solution) {
             return null;
         }
@@ -210,6 +218,12 @@ class Seo
 
     public static function lastModified(string $key): string
     {
+        if ($key === '') {
+            $files = [resource_path('js/pages/Home.vue'), ...array_map(fn ($lang) => resource_path('js/i18n/home.' . $lang . '.json'), self::LANGS)];
+
+            return date('Y-m-d', max(array_map('filemtime', $files)));
+        }
+
         if ($key === 'solutions' || str_starts_with($key, 'solutions/')) {
             return date('Y-m-d', filemtime(self::solutionsFile()) ?: time());
         }
@@ -255,11 +269,11 @@ class Seo
             '@id' => self::SITE . '/#organization',
             'name' => self::NAME,
             'alternateName' => 'verbeek.ug',
-            'description' => 'Custom software, business automation, AI solutions, community platforms and consultancy for businesses across Africa.',
+            'description' => 'Custom software, business automation, AI solutions, community platforms and consultancy for businesses worldwide, with a focus on Africa.',
             'url' => self::SITE,
             'logo' => self::SITE . '/logo.png',
             'email' => 'info@verbeek.ug',
-            'areaServed' => ['@type' => 'Continent', 'name' => 'Africa'],
+            'areaServed' => [['@type' => 'Continent', 'name' => 'Africa'], 'Worldwide'],
             'serviceType' => array_column(self::SERVICES, 0),
             'founder' => ['@id' => self::SITE . '/#founder'],
             'sameAs' => ['https://github.com/rvrbk'],
@@ -331,6 +345,7 @@ class Seo
                 'areaServed' => [
                     ['@type' => 'Country', 'name' => 'Uganda'],
                     ['@type' => 'Continent', 'name' => 'Africa'],
+                    'Worldwide',
                 ],
             ];
             $graph[] = [
@@ -383,7 +398,7 @@ class Seo
                 'description' => $page['description'],
                 'serviceType' => 'AI consulting and implementation',
                 'provider' => ['@id' => self::SITE . '/#organization'],
-                'areaServed' => ['@type' => 'Continent', 'name' => 'Africa'],
+                'areaServed' => [['@type' => 'Continent', 'name' => 'Africa'], 'Worldwide'],
                 'url' => $canonical,
             ];
         }

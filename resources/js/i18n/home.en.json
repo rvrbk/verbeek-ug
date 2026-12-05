@@ -1,0 +1,23 @@
+{
+  "hero": {
+    "subtitle": "Software for businesses worldwide, with a focus on Africa",
+    "title": "Get paid, keep records and reach your customers without the paperwork",
+    "description": "We build custom software that connects mobile money, replaces paper books and Excel, and sends receipts and reminders by WhatsApp or SMS.",
+    "steps_label": "How we work",
+    "steps": [
+      "We listen",
+      "You see a prototype",
+      "We build in small steps",
+      "We support you, with 3 months of free bug fixes"
+    ]
+  },
+  "flow": {
+    "paid": "Payment received",
+    "paid_sub": "Mobile money",
+    "matched": "Order matched",
+    "matched_sub": "Records updated",
+    "sent": "Receipt sent",
+    "sent_sub": "WhatsApp or SMS"
+  },
+  "work_intro": "See some of the platforms we have built and run: an AI prompt generator for entrepreneurs, a job search assistant and an airport wayfinder."
+}
