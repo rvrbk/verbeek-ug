@@ -49,6 +49,7 @@ function ears(species, skin) {
         cat: `<path d="M32 50L30 14L56 32Z M88 50L90 14L64 32Z" fill="${skin}"/>`,
         bear: `<circle cx="36" cy="34" r="13" fill="${skin}"/><circle cx="84" cy="34" r="13" fill="${skin}"/>`,
         dog: `<ellipse cx="30" cy="58" rx="10" ry="24" fill="${skin}" stroke="rgba(0,0,0,.3)" stroke-width="2"/><ellipse cx="90" cy="58" rx="10" ry="24" fill="${skin}" stroke="rgba(0,0,0,.3)" stroke-width="2"/>`,
+        ogre: `<path d="M37 52L25 43Q22 50 13 46Q5 38 11 29Q18 22 27 28Q30 32 29 36L40 41Z M83 52L95 43Q98 50 107 46Q115 38 109 29Q102 22 93 28Q90 32 91 36L80 41Z" fill="${skin}"/><ellipse cx="18" cy="36" rx="5" ry="7" transform="rotate(-45 18 36)" fill="#2a0a2e" opacity=".4" stroke="none"/><ellipse cx="102" cy="36" rx="5" ry="7" transform="rotate(45 102 36)" fill="#2a0a2e" opacity=".4" stroke="none"/>`,
         alien: `<path d="M36 58L2 44L34 74Z M84 58L118 44L86 74Z" fill="${skin}"/>`,
         robot: `<path d="M60 30V14" stroke="#8d97a6" stroke-width="4"/><circle cx="60" cy="12" r="6" fill="#ff7a1a"/><rect x="24" y="54" width="10" height="18" rx="3" fill="#8d97a6"/><rect x="86" y="54" width="10" height="18" rx="3" fill="#8d97a6"/>`,
     }[species] ?? `<circle cx="33" cy="62" r="7" fill="${skin}"/><circle cx="87" cy="62" r="7" fill="${skin}"/>`
@@ -156,7 +157,7 @@ export function drawAvatar(look = {}) {
     const hair = HAIR[look.hair_color] ?? HAIR.brown
     const outfit = OUTFIT[look.outfit] ?? OUTFIT.blue
     const species = look.species
-    const animal = species && species !== 'human'
+    const animal = species && !['human', 'ogre'].includes(species)
     const dark = look.skin === 'black' || look.eyewear === 'mask'
     const line = dark && look.eyewear !== 'mask' ? '#eef0f2' : INK
     const shirt = look.outfit === 'white' ? '#3b3f4a' : '#eeeae0'

@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 class Look
 {
     public const OPTIONS = [
-        'species' => ['human', 'robot', 'cat', 'mouse', 'rabbit', 'duck', 'bear', 'dog', 'alien'],
+        'species' => ['human', 'robot', 'cat', 'mouse', 'rabbit', 'duck', 'bear', 'dog', 'alien', 'ogre'],
         'skin' => ['pale', 'light', 'tan', 'brown', 'dark', 'green', 'blue', 'yellow', 'grey', 'pink', 'orange', 'black', 'white', 'red'],
         'hair' => ['none', 'short', 'long', 'curly', 'bun', 'mohawk', 'afro', 'spiky', 'bob', 'wild'],
         'hair_color' => ['black', 'brown', 'blonde', 'red', 'grey', 'white', 'blue', 'green', 'pink', 'orange'],
