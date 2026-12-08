@@ -352,7 +352,7 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 /* Rotating line, stats, pop-in reveals */
 /* Stats strip with count-up */
 .hb-stats { display: block; background: var(--slate-950); border-bottom: 1px solid rgba(169, 183, 198, 0.14); }
-.hb-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding-top: 3rem !important; padding-bottom: 3rem !important; }
+.hb-stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1rem; padding-top: 3rem !important; padding-bottom: 3rem !important; }
 .hb-stat { display: flex; flex-direction: column; gap: 0.35rem; border-left: 3px solid var(--orange); padding-left: 1.25rem; }
 .hb-stat b { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
 .hb-stat span { color: var(--slate-300); font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -367,7 +367,7 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 
 
 @media (max-width: 700px) {
-    .hb-stats-grid { grid-template-columns: 1fr; }
+    .hb-stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
     

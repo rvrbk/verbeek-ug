@@ -71,8 +71,7 @@
         <!-- Stats -->
         <div class="hb-stats">
             <div class="hb-container hb-stats-grid">
-                <div class="hb-stat"><b data-count="20" data-suffix="+">20+</b><span>{{ $t('stats.years') }}</span></div>
-                <div class="hb-stat"><b data-count="3">3</b><span>{{ $t('stats.platforms') }}</span></div>
+                <div v-for="stat in stats" :key="stat.key" class="hb-stat"><b :data-count="stat.count" :data-suffix="stat.suffix">{{ stat.count.toLocaleString($i18n.locale) + (stat.suffix || '') }}</b><span>{{ $t('stats.' + stat.key) }}</span></div>
             </div>
         </div>
 
@@ -215,7 +214,19 @@ export default {
     components: { HeroExamples, ShowdownArena, PromptVisual, AirportVisual, JobVisual },
     data() {
         // The job search assistant is for job seekers, not businesses; it stays in the portfolio and on /solutions
-        return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant') }
+        return {
+            solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant'),
+            // The band of numbers. Airports and countries are rounded down from Crowded Airport's data;
+            // characters and match-ups follow the Showdown roster (checked by HomeSeoTest).
+            stats: [
+                { key: 'years', count: 20, suffix: '+' },
+                { key: 'platforms', count: 3 },
+                { key: 'airports', count: 6000, suffix: '+' },
+                { key: 'countries', count: 230, suffix: '+' },
+                { key: 'characters', count: 61 },
+                { key: 'matchups', count: 1830 }
+            ]
+        }
     }
 }
 </script>

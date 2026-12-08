@@ -16,6 +16,11 @@ The site is available in English (https://verbeek.ug/), French (https://verbeek.
 
 We connect AI assistants to a company's own systems using MCP (Model Context Protocol). Staff ask in plain language, for example who still owes money, what is about to run out, or to record a client visit, and the assistant looks it up or prepares the work. People approve what matters. The gains: less searching, less retyping and fewer forgotten follow-ups.
 
+## In numbers
+
+- Crowded Airport: more than 6,000 airports in more than 230 countries and territories
+- Showdown: 61 built-in characters, which makes 1,830 possible match-ups
+
 ## How we work
 
 We listen, you see a prototype, we build in small steps, and we support you, with 3 months of free bug fixes.

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Support\Showdown\Roster;
 use Tests\TestCase;
 
 class HomeSeoTest extends TestCase
@@ -29,5 +30,14 @@ class HomeSeoTest extends TestCase
     public function test_structured_data_says_worldwide_with_africa(): void
     {
         $this->get('/')->assertSee('"areaServed":[{"@type":"Continent","name":"Africa"},"Worldwide"]', false);
+    }
+
+    public function test_showdown_numbers_on_the_home_page_match_the_roster(): void
+    {
+        $characters = count(Roster::all());
+        $page = file_get_contents(resource_path('js/pages/Home.vue'));
+
+        $this->assertStringContainsString("{ key: 'characters', count: {$characters} }", $page);
+        $this->assertStringContainsString("{ key: 'matchups', count: ".($characters * ($characters - 1) / 2).' }', $page);
     }
 }

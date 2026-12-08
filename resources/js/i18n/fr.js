@@ -53,6 +53,10 @@ export default {
     stats: {
         years: 'Années d\'expérience',
         platforms: 'Plateformes en ligne',
+        airports: 'Aéroports sur Crowded Airport',
+        countries: 'Pays et territoires avec aéroports',
+        characters: 'Personnages dans Showdown',
+        matchups: 'Duels possibles dans Showdown',
         jobs: 'Offres d\'emploi analysées par Job Scout'
     },
 

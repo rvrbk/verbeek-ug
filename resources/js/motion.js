@@ -73,11 +73,12 @@ function countUps() {
             if (!en.isIntersecting) return
             io.unobserve(en.target)
             const el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || ''
-            if (reduced()) { el.textContent = end + suf; return }
+            const format = (n) => n.toLocaleString(document.documentElement.lang || 'en') + suf
+            if (reduced()) { el.textContent = format(end); return }
             const t0 = performance.now(), dur = 1600
             const step = (t) => {
                 const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4)
-                el.textContent = Math.round(end * e) + suf
+                el.textContent = format(Math.round(end * e))
                 if (k < 1) requestAnimationFrame(step)
             }
             requestAnimationFrame(step)
