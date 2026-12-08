@@ -1,0 +1,41 @@
+{
+    "title": "Politique de confidentialité | verbeek.ug software solutions",
+    "description": "Ce que verbeek.ug et le jeu MCP Showdown collectent, à quoi cela sert, qui le reçoit, combien de temps c’est conservé et comment le faire supprimer.",
+    "h1": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 8 décembre 2026",
+    "intro": "Cette politique concerne le site verbeek.ug et le jeu Showdown, y compris son serveur MCP à l’adresse https://verbeek.ug/mcp/showdown. Les deux sont gérés par verbeek.ug software solutions. Questions ou demandes : info@verbeek.ug.",
+    "sections": [
+        {
+            "heading": "Le formulaire de contact",
+            "body": "Nous recevons votre nom, votre adresse e-mail, votre message et, si vous l’indiquez, votre numéro de téléphone. Nous les utilisons pour vous répondre. Ils sont enregistrés sur notre serveur et dans ses journaux, et nous sont transmis par e-mail et par message Telegram."
+        },
+        {
+            "heading": "Showdown",
+            "body": "Il n’y a ni compte ni connexion. Pour chaque combat, nous enregistrons ce que votre assistant IA nous envoie : le nom des personnages, leur apparence, s’ils se battent ou débattent, le sujet, la langue, les dialogues, le résultat et l’heure. Nous ne recevons pas le reste de votre conversation. Ne mettez pas de données personnelles dans un combat."
+        },
+        {
+            "heading": "Qui peut voir un combat",
+            "body": "Toute personne disposant du lien du replay peut le regarder. Nous recevons un message Telegram avec le nom des combattants pour vérifier les nouveaux combats ; ceux que nous approuvons sont listés sur le site. Les combats entre personnages intégrés, et les combats approuvés, comptent au classement."
+        },
+        {
+            "heading": "Votre assistant IA",
+            "body": "Showdown fonctionne dans un assistant tel que Claude. Ce que vous y écrivez est traité par l’entreprise qui le propose, selon sa propre politique de confidentialité."
+        },
+        {
+            "heading": "Cookies, mesure d’audience et journaux",
+            "body": "Le site dépose un cookie technique nécessaire à son fonctionnement. Les cookies Google Analytics ne sont déposés que si vous les acceptez, et sont alors traités par Google. Comme tout serveur web, le nôtre peut enregistrer des données techniques telles que votre adresse IP, votre navigateur et l’heure d’une requête, pour assurer le service et limiter les abus."
+        },
+        {
+            "heading": "Partage",
+            "body": "Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires. Elles ne parviennent à des tiers que par les services cités ci-dessus, qui acheminent nos e-mails et messages Telegram, hébergent le site et, si vous acceptez, mesurent les visites."
+        },
+        {
+            "heading": "Durée de conservation",
+            "body": "Les messages de contact et les combats sont conservés jusqu’à ce que nous les supprimions ; il n’y a pas d’expiration automatique. Demandez-le et nous les supprimerons."
+        },
+        {
+            "heading": "Vos droits",
+            "body": "Vous pouvez demander une copie des données qui vous concernent, les faire corriger ou supprimer, ou vous opposer à leur usage. Écrivez à info@verbeek.ug ; pour un combat, joignez le lien du replay. Vous pouvez aussi saisir votre autorité de protection des données."
+        }
+    ]
+}

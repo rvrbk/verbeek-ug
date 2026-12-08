@@ -13,11 +13,15 @@ use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Attributes\RendersApp;
+use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tool;
+use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('play-match')]
+#[Title('Play a match')]
 #[Description('Play a started match with your dialogue. Shows the animated arena with both avatars and returns a replay link.')]
 #[RendersApp(resource: ArenaApp::class)]
+#[IsDestructive]
 class PlayMatchTool extends Tool
 {
     public function handle(Request $request): Response|ResponseFactory

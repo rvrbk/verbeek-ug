@@ -57,6 +57,15 @@
             </ul>
         </section>
 
+        <section id="help" class="sd-section">
+            <h2>{{ $t('showdown.help') }}</h2>
+            <template v-for="n in 6" :key="n">
+                <h3>{{ $t(`showdown.q${n}`) }}</h3>
+                <p>{{ $tm(`showdown.h${n}`) }}</p>
+            </template>
+            <p><router-link to="/privacy">{{ $t('showdown.privacy') }}</router-link></p>
+        </section>
+
         <section class="sd-section">
             <h2>{{ $t('showdown.score') }}</h2>
             <p v-if="!scoreboard.length">{{ $t(loaded ? 'showdown.score_empty' : 'showdown.loading') }}</p>

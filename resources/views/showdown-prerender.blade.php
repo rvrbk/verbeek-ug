@@ -18,5 +18,11 @@
     <p>{{ $text['play_text'] }} {{ \App\Support\Seo::SITE }}/mcp/showdown</p>
     <p>{{ $text['claude_web'] }}</p>
     <p>{{ $text['others_text'] }} {{ $text['apps_note'] }}</p>
+    <h2>{{ $text['help'] }}</h2>
+    @for ($n = 1; $n <= 6; $n++)
+        <h3>{{ $text['q' . $n] }}</h3>
+        <p>{{ $text['h' . $n] }}</p>
+    @endfor
     <p>{{ $text['rules'] }}</p>
+    <p><a href="{{ \App\Support\Seo::url('privacy', $lang) }}">{{ $text['privacy'] }}</a></p>
 </main>

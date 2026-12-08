@@ -116,6 +116,12 @@ class Seo
         return json_decode(file_get_contents(resource_path('js/i18n/showdown.' . $lang . '.json')), true, 512, JSON_THROW_ON_ERROR);
     }
 
+    /** The privacy policy in one language, shared with the Vue page (resources/js/i18n/privacy.{lang}.json). */
+    public static function privacy(string $lang = 'en'): array
+    {
+        return json_decode(file_get_contents(resource_path('js/i18n/privacy.' . $lang . '.json')), true, 512, JSON_THROW_ON_ERROR);
+    }
+
     /** Language and page key of a request path such as "fr/solutions/mobile-money-integration". */
     public static function parsePath(string $path): array
     {
@@ -144,7 +150,9 @@ class Seo
         $solution = null;
         $solutions = self::solutions($lang);
 
-        if ($key === 'showdown') {
+        if ($key === 'privacy') {
+            $page = self::privacy($lang);
+        } elseif ($key === 'showdown') {
             $page = self::showdown($lang);
         } elseif (str_starts_with($key, 'showdown/match/')) {
             // Replays can be shared, with the fighters in the title, but are never indexed
@@ -220,7 +228,11 @@ class Seo
         }
 
         if ($key === 'showdown') {
-            return view('showdown-prerender', ['text' => self::showdown($lang)])->render();
+            return view('showdown-prerender', ['text' => self::showdown($lang), 'lang' => $lang])->render();
+        }
+
+        if ($key === 'privacy') {
+            return view('privacy-prerender', ['text' => self::privacy($lang)])->render();
         }
 
         if ($key !== 'solutions' && ! $solution) {
@@ -245,6 +257,7 @@ class Seo
         'contact' => 'Contact/Index.vue',
         'blog' => 'Blog/Index.vue',
         'showdown' => 'Showdown/Index.vue',
+        'privacy' => 'Privacy.vue',
     ];
 
     public static function lastModified(string $key): string
@@ -259,6 +272,10 @@ class Seo
             return date('Y-m-d', filemtime(self::solutionsFile()) ?: time());
         }
 
+        if ($key === 'privacy') {
+            return date('Y-m-d', max(array_map(fn ($lang) => filemtime(resource_path('js/i18n/privacy.' . $lang . '.json')), self::LANGS)));
+        }
+
         $file = resource_path('js/pages/' . (self::SOURCES[str_starts_with($key, 'blog/') ? 'blog' : $key] ?? self::SOURCES['']));
 
         return date('Y-m-d', is_file($file) ? filemtime($file) : time());
@@ -267,7 +284,7 @@ class Seo
     /** Sitemap entries: [url, lastmod, changefreq, priority, alternates]. Every page is listed once per language. */
     public static function sitemap(): array
     {
-        $meta = ['' => ['monthly', '1.0'], 'services' => ['monthly', '0.9'], 'services/ai' => ['monthly', '0.8'], 'solutions' => ['monthly', '0.9'], 'portfolio' => ['monthly', '0.9'], 'about' => ['yearly', '0.6'], 'contact' => ['yearly', '0.7'], 'showdown' => ['weekly', '0.6']];
+        $meta = ['' => ['monthly', '1.0'], 'services' => ['monthly', '0.9'], 'services/ai' => ['monthly', '0.8'], 'solutions' => ['monthly', '0.9'], 'portfolio' => ['monthly', '0.9'], 'about' => ['yearly', '0.6'], 'contact' => ['yearly', '0.7'], 'showdown' => ['weekly', '0.6'], 'privacy' => ['yearly', '0.3']];
 
         foreach (self::solutions()['order'] as $slug) {
             $meta['solutions/' . $slug] = ['monthly', '0.8'];

@@ -59,5 +59,19 @@
     "copy": "Copier",
     "copied": "Copié",
     "clear": "Effacer",
-    "surprise": "Surprenez-moi"
+    "surprise": "Surprenez-moi",
+    "help": "En cas de problème",
+    "q1": "L’arène ne s’affiche pas dans le chat",
+    "h1": "Votre application ne gère pas les MCP Apps. Ouvrez le lien du replay : le même combat s’y déroule.",
+    "q2": "Un appel a échoué",
+    "h2": "Demandez à votre assistant de réessayer. Si l’échec persiste, retirez le connecteur et ajoutez-le à nouveau avec l’adresse ci-dessus.",
+    "q3": "« That match has already been played »",
+    "h3": "Chaque combat ne se joue qu’une fois. Demandez-en un nouveau.",
+    "q4": "Un nom ou une réplique est refusé",
+    "h4": "Les liens, adresses e-mail et numéros de téléphone ne sont pas permis dans les noms, les sujets ou les dialogues.",
+    "q5": "« The arena is full for today »",
+    "h5": "Le nombre de nouveaux combats par jour est limité, tous joueurs confondus. Réessayez demain.",
+    "q6": "Toujours bloqué, ou un replay à retirer",
+    "h6": "Écrivez à info@verbeek.ug avec le lien du replay, si vous l’avez.",
+    "privacy": "Politique de confidentialité"
 }

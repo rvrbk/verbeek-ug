@@ -30,6 +30,7 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 - [About](https://verbeek.ug/about): who we are and how we work
 - [Showdown](https://verbeek.ug/showdown): a free just-for-fun game played in an AI assistant over MCP
 - [Contact](https://verbeek.ug/contact): free first consultation
+- [Privacy policy](https://verbeek.ug/privacy): what the site and the Showdown game collect and how to have it removed
 
 ## Languages
 
@@ -68,6 +69,9 @@ Showdown lets two historical figures or characters from cartoons, films, books a
  - Comic: Batman, Superman, Wonder Woman, Asterix, Tintin, Catwoman
 - Apps that support MCP Apps show the arena in the chat; others get a replay link
 - Page: https://verbeek.ug/showdown (also /fr/showdown, /es/showdown, /pt/showdown)
+- Troubleshooting: https://verbeek.ug/showdown#help
+- Privacy: https://verbeek.ug/privacy (no account; match text is stored and anyone with a replay link can watch it)
+- Support: info@verbeek.ug
 
 ## Contact
 

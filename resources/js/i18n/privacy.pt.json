@@ -1,0 +1,41 @@
+{
+    "title": "Política de privacidade | verbeek.ug software solutions",
+    "description": "O que o verbeek.ug e o jogo MCP Showdown recolhem, para que serve, quem recebe, durante quanto tempo é guardado e como pedir a eliminação.",
+    "h1": "Política de privacidade",
+    "updated": "Última atualização: 8 de dezembro de 2026",
+    "intro": "Esta política abrange o site verbeek.ug e o jogo Showdown, incluindo o seu servidor MCP em https://verbeek.ug/mcp/showdown. Ambos são geridos pela verbeek.ug software solutions. Dúvidas ou pedidos: info@verbeek.ug.",
+    "sections": [
+        {
+            "heading": "O formulário de contacto",
+            "body": "Recebemos o seu nome, endereço de e-mail, mensagem e, se o indicar, o número de telefone. Usamo-los para lhe responder. São guardados no nosso servidor e nos respetivos registos, e chegam-nos por e-mail e como mensagem no Telegram."
+        },
+        {
+            "heading": "Showdown",
+            "body": "Não há conta nem início de sessão. De cada combate guardamos o que o seu assistente de IA nos envia: os nomes das personagens, o aspeto, se lutam ou discutem, o tema, a língua, o diálogo, o resultado e a hora. Não recebemos o resto da sua conversa. Não ponha dados pessoais num combate."
+        },
+        {
+            "heading": "Quem pode ver um combate",
+            "body": "Qualquer pessoa com a ligação da repetição pode vê-lo. Recebemos uma mensagem no Telegram com os nomes dos lutadores para verificar os combates novos; os que aprovamos são listados no site. Os combates entre personagens incluídas, e os aprovados, contam para a classificação."
+        },
+        {
+            "heading": "O seu assistente de IA",
+            "body": "O Showdown funciona dentro de um assistente como o Claude. O que escreve lá é tratado pela empresa responsável por esse assistente, segundo a sua própria política de privacidade."
+        },
+        {
+            "heading": "Cookies, análise e registos",
+            "body": "O site define um cookie técnico necessário ao seu funcionamento. Os cookies do Google Analytics só são definidos se os aceitar, e são então tratados pela Google. Como qualquer servidor web, o nosso pode registar dados técnicos como o seu endereço IP, o navegador e a hora de um pedido, que usamos para manter o serviço e limitar abusos."
+        },
+        {
+            "heading": "Partilha",
+            "body": "Não vendemos os seus dados nem os usamos para publicidade. Só chegam a terceiros através dos serviços referidos acima, que entregam o nosso e-mail e as mensagens do Telegram, alojam o site e, se aceitar, medem as visitas."
+        },
+        {
+            "heading": "Durante quanto tempo os guardamos",
+            "body": "As mensagens de contacto e os combates são guardados até os eliminarmos; não expiram automaticamente. Peça e eliminamo-los."
+        },
+        {
+            "heading": "Os seus direitos",
+            "body": "Pode pedir uma cópia dos dados sobre si, a sua correção ou eliminação, ou opor-se à sua utilização. Escreva para info@verbeek.ug; no caso de um combate, inclua a ligação da repetição. Também pode apresentar queixa à sua autoridade de proteção de dados."
+        }
+    ]
+}

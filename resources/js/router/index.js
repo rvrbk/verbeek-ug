@@ -49,6 +49,12 @@ const routes = [
         meta: { seoBase: () => 'showdown' }
     },
     {
+        path: '/privacy',
+        name: 'Privacy',
+        component: () => import('@/pages/Privacy.vue'),
+        meta: { seoBase: () => 'privacy' }
+    },
+    {
         path: '/portfolio',
         name: 'Portfolio',
         component: () => import('@/pages/Portfolio/Index.vue'),

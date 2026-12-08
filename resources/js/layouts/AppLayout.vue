@@ -67,6 +67,7 @@
           <p>verbeek.ug</p>
           <p>{{ $t('footer.tagline') }}</p>
           <p><router-link to="/showdown" class="hb-footer-link">Showdown</router-link></p>
+          <p><router-link to="/privacy" class="hb-footer-link">{{ $t('showdown.privacy') }}</router-link></p>
         </div>
         <div class="hb-footer-right">
           <a href="mailto:info@verbeek.ug" class="hb-footer-link">info@verbeek.ug</a>

@@ -59,5 +59,19 @@
     "copy": "Copy",
     "copied": "Copied",
     "clear": "Clear",
-    "surprise": "Surprise me"
+    "surprise": "Surprise me",
+    "help": "If something goes wrong",
+    "q1": "The arena does not show in the chat",
+    "h1": "Your app does not support MCP Apps. Open the replay link instead: it plays the same match here.",
+    "q2": "A call failed",
+    "h2": "Ask your assistant to try again. If it keeps failing, remove the connector and add it again with the address above.",
+    "q3": "“That match has already been played”",
+    "h3": "Each match is played once. Ask for a new one.",
+    "q4": "A name or line is refused",
+    "h4": "Links, e-mail addresses and phone numbers are not allowed in names, topics or dialogue.",
+    "q5": "“The arena is full for today”",
+    "h5": "There is a daily limit on new matches for everyone together. Try again tomorrow.",
+    "q6": "Still stuck, or want a replay removed",
+    "h6": "Write to info@verbeek.ug with the replay link, if you have one.",
+    "privacy": "Privacy policy"
 }

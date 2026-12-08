@@ -59,5 +59,19 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "clear": "Borrar",
-    "surprise": "Sorpréndame"
+    "surprise": "Sorpréndame",
+    "help": "Si algo falla",
+    "q1": "La arena no aparece en el chat",
+    "h1": "Su aplicación no admite MCP Apps. Abra el enlace de la repetición: allí se ve el mismo combate.",
+    "q2": "Una llamada ha fallado",
+    "h2": "Pida a su asistente que lo intente de nuevo. Si sigue fallando, quite el conector y añádalo otra vez con la dirección de arriba.",
+    "q3": "«That match has already been played»",
+    "h3": "Cada combate se juega una sola vez. Pida uno nuevo.",
+    "q4": "Se rechaza un nombre o una frase",
+    "h4": "No se permiten enlaces, direcciones de correo ni números de teléfono en nombres, temas o diálogos.",
+    "q5": "«The arena is full for today»",
+    "h5": "Hay un límite diario de combates nuevos para todos en conjunto. Vuelva a intentarlo mañana.",
+    "q6": "Sigue sin funcionar, o quiere retirar una repetición",
+    "h6": "Escriba a info@verbeek.ug con el enlace de la repetición, si lo tiene.",
+    "privacy": "Política de privacidad"
 }

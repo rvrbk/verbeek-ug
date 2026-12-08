@@ -9,10 +9,12 @@ use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('list-fighters')]
+#[Title('List fighters')]
 #[Description('List the built-in characters the user can choose from. Any other historical figure or fictional character works too.')]
 #[IsReadOnly]
 class ListFightersTool extends Tool

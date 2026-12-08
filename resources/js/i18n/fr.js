@@ -1,10 +1,14 @@
 import home from './home.fr.json'
 import solutions from './solutions.fr.json'
 import showdown from './showdown.fr.json'
+import privacy from './privacy.fr.json'
 
 export default {
     // Showdown game (shared with the server-side SEO layer, see App\Support\Seo)
     showdown,
+
+    // Privacy policy (shared with App\Support\Seo)
+    privacy,
 
     nav: {
         home: 'Accueil',

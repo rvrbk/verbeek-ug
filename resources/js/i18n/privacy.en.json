@@ -1,0 +1,41 @@
+{
+    "title": "Privacy Policy | verbeek.ug software solutions",
+    "description": "What verbeek.ug and the Showdown MCP game collect, what it is used for, who receives it, how long it is kept and how to have it removed.",
+    "h1": "Privacy policy",
+    "updated": "Last updated: 8 December 2026",
+    "intro": "This policy covers the website verbeek.ug and the Showdown game, including its MCP server at https://verbeek.ug/mcp/showdown. Both are run by verbeek.ug software solutions. Questions or requests: info@verbeek.ug.",
+    "sections": [
+        {
+            "heading": "The contact form",
+            "body": "We receive your name, e-mail address, message and, if you give it, your phone number. We use them to answer you. They are stored on our server and in its logs, and sent to us by e-mail and as a Telegram message."
+        },
+        {
+            "heading": "Showdown",
+            "body": "There is no account or sign-in. For each match we store what your AI assistant sends us: the character names, how they look, whether they fight or argue, the topic, the language, the dialogue, the result and the time. We do not receive the rest of your conversation. Please keep personal details out of a match."
+        },
+        {
+            "heading": "Who can see a match",
+            "body": "Anyone with the replay link can watch it. We receive a Telegram message with the names of the fighters so we can check new matches; the ones we approve are listed on the site. Matches between built-in characters, and approved matches, count on the scoreboard."
+        },
+        {
+            "heading": "Your AI assistant",
+            "body": "Showdown runs inside an assistant such as Claude. What you type there is handled by the company behind that assistant under its own privacy policy."
+        },
+        {
+            "heading": "Cookies, analytics and logs",
+            "body": "The site sets a technical cookie it needs to work. Google Analytics cookies are only set if you accept them, and are then processed by Google. Like any web server, ours may record technical details such as your IP address, browser and the time of a request, which we use to keep the service running and to limit abuse."
+        },
+        {
+            "heading": "Sharing",
+            "body": "We do not sell your data or use it for advertising. It reaches others only through the services named above that deliver our e-mail and Telegram messages, host the site and, if you accept, measure visits."
+        },
+        {
+            "heading": "How long we keep it",
+            "body": "Contact messages and matches are kept until we delete them; there is no automatic expiry. Ask us and we will delete them."
+        },
+        {
+            "heading": "Your rights",
+            "body": "You can ask for a copy of data about you, have it corrected or deleted, or object to its use. Write to info@verbeek.ug; for a match, include the replay link. You may also complain to your data protection authority."
+        }
+    ]
+}

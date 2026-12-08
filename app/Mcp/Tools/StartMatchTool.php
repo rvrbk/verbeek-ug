@@ -15,10 +15,14 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tool;
+use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('start-match')]
+#[Title('Start a match')]
 #[Description('Start a fight or an argument between two characters. Returns the fighters and the round-by-round outcome that your dialogue must follow; then call play-match.')]
+#[IsDestructive]
 class StartMatchTool extends Tool
 {
     /** Hosted chats share a few IP addresses, so the daily cap is for the whole game rather than per visitor. */
