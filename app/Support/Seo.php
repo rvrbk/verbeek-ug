@@ -191,7 +191,7 @@ class Seo
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $canonical,
-            'image' => self::SITE . (str_starts_with($key, 'showdown') ? '/images/og-showdown.jpg?v=3' : '/images/og-image.jpg?v=5'),
+            'image' => self::SITE . (str_starts_with($key, 'showdown') ? '/images/og-showdown.jpg?v=4' : '/images/og-image.jpg?v=5'),
             'imageAlt' => str_starts_with($key, 'showdown') ? $page['alt'] : self::IMAGE_ALT,
             'robots' => $robots,
             'status' => $status,

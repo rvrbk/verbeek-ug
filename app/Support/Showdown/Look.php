@@ -19,6 +19,10 @@ class Look
         'facial_hair' => ['none', 'beard', 'mustache', 'goatee'],
         'eyewear' => ['none', 'glasses', 'monocle', 'mask', 'eyepatch', 'shades'],
         'outfit' => ['red', 'blue', 'green', 'purple', 'yellow', 'black', 'white', 'grey', 'orange', 'brown', 'pink'],
+        'face' => ['square', 'long', 'round', 'soft', 'gaunt', 'heavy'],
+        'mood' => ['smirk', 'scowl', 'grin', 'calm', 'cocky'],
+        'build' => ['slim', 'average', 'huge'],
+        'detail' => ['none', 'stubble', 'wrinkles', 'scar', 'freckles'],
     ];
 
     /** Fill in whatever is missing or unknown, the same way every time for the same name. */
@@ -34,7 +38,8 @@ class Look
             if (! in_array($value, $options, true)) {
                 $value = match ($part) {
                     'species' => 'human',
-                    'headwear', 'facial_hair', 'eyewear' => 'none',
+                    'headwear', 'facial_hair', 'eyewear', 'detail' => 'none',
+                    'build' => 'average',
                     'skin' => $options[hexdec(substr($hash, $i * 2, 2)) % 5],
                     default => $options[hexdec(substr($hash, $i * 2, 2)) % count($options)],
                 };

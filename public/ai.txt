@@ -35,6 +35,6 @@ The site is available in English (/), French (/fr), Spanish (/es) and Portuguese
 See https://verbeek.ug/sitemap.xml for every URL and its hreflang alternates.
 
 # Showdown (free MCP game)
-Two historical figures or fictional characters fight or argue, each in character, with animated ASCII-art avatars.
+Two historical figures or fictional characters fight or argue, each in character, with animated avatars.
 MCP server: https://verbeek.ug/mcp/showdown (Streamable HTTP, no authentication)
 Page: https://verbeek.ug/showdown (browse the built-in characters there)

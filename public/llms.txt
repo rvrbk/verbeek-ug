@@ -56,7 +56,7 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 
 ## Showdown, an MCP game
 
-Showdown lets two historical figures or characters from cartoons, films, books and comics fight or argue, each speaking with their own personality, with animated ASCII-art avatars, replays and a scoreboard. It is free and needs no account.
+Showdown lets two historical figures or characters from cartoons, films, books and comics fight or argue, each speaking with their own personality, with animated avatars, replays and a scoreboard. It is free and needs no account.
 
 - MCP server (remote, Streamable HTTP, no authentication): https://verbeek.ug/mcp/showdown
 - Tools: start-match (pick zero, one or two fighters; the rest are random and the game decides the winner), play-match (send the dialogue; shows the arena and returns a replay link), list-fighters, scoreboard

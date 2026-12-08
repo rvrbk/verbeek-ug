@@ -57,6 +57,54 @@ class Roster
         'Catwoman' => ['comic', 'human', 'light', 'long', 'black', 'cowl', 'none', 'mask', 'black'],
     ];
 
+    /** name => [face, mood, build, detail], what sets their faces apart */
+    private const FEATURES = [
+        'Cleopatra' => ['soft', 'cocky', 'slim', 'none'],
+        'Julius Caesar' => ['gaunt', 'cocky', 'average', 'wrinkles'],
+        'Napoleon Bonaparte' => ['round', 'scowl', 'slim', 'none'],
+        'Albert Einstein' => ['round', 'calm', 'average', 'wrinkles'],
+        'Marie Curie' => ['long', 'calm', 'slim', 'none'],
+        'William Shakespeare' => ['long', 'smirk', 'slim', 'none'],
+        'Genghis Khan' => ['heavy', 'scowl', 'huge', 'scar'],
+        'Ada Lovelace' => ['soft', 'smirk', 'slim', 'none'],
+        'Leonardo da Vinci' => ['long', 'calm', 'average', 'wrinkles'],
+        'Mansa Musa' => ['square', 'grin', 'huge', 'none'],
+        'Queen Nzinga' => ['soft', 'scowl', 'average', 'none'],
+        'Nikola Tesla' => ['gaunt', 'calm', 'slim', 'none'],
+        'Mickey Mouse' => ['round', 'grin', 'slim', 'none'],
+        'Bugs Bunny' => ['long', 'cocky', 'slim', 'none'],
+        'Donald Duck' => ['round', 'scowl', 'average', 'none'],
+        'Homer Simpson' => ['heavy', 'grin', 'huge', 'stubble'],
+        'SpongeBob SquarePants' => ['square', 'grin', 'slim', 'freckles'],
+        'Tom the Cat' => ['round', 'smirk', 'average', 'none'],
+        'Popeye' => ['heavy', 'smirk', 'huge', 'stubble'],
+        'Scooby-Doo' => ['long', 'grin', 'average', 'none'],
+        'Darth Vader' => ['square', 'calm', 'huge', 'none'],
+        'Yoda' => ['round', 'calm', 'slim', 'wrinkles'],
+        'James Bond' => ['square', 'smirk', 'average', 'none'],
+        'Indiana Jones' => ['square', 'smirk', 'average', 'stubble'],
+        'The Terminator' => ['square', 'scowl', 'huge', 'scar'],
+        'Mary Poppins' => ['soft', 'calm', 'slim', 'none'],
+        'Jack Sparrow' => ['gaunt', 'cocky', 'slim', 'scar'],
+        'E.T.' => ['heavy', 'calm', 'slim', 'wrinkles'],
+        'Sherlock Holmes' => ['gaunt', 'cocky', 'slim', 'none'],
+        'Dracula' => ['gaunt', 'grin', 'average', 'none'],
+        'Don Quixote' => ['gaunt', 'scowl', 'slim', 'wrinkles'],
+        'Alice' => ['soft', 'calm', 'slim', 'freckles'],
+        'Gandalf' => ['long', 'scowl', 'average', 'wrinkles'],
+        'Harry Potter' => ['long', 'calm', 'slim', 'scar'],
+        'Captain Hook' => ['long', 'cocky', 'average', 'none'],
+        'Elizabeth Bennet' => ['soft', 'smirk', 'slim', 'none'],
+        'Batman' => ['square', 'scowl', 'huge', 'stubble'],
+        'Superman' => ['square', 'calm', 'huge', 'none'],
+        'Wonder Woman' => ['soft', 'scowl', 'average', 'none'],
+        'Spider-Man' => ['long', 'smirk', 'slim', 'none'],
+        'The Hulk' => ['heavy', 'scowl', 'huge', 'scar'],
+        'Asterix' => ['round', 'cocky', 'slim', 'none'],
+        'Tintin' => ['round', 'calm', 'slim', 'freckles'],
+        'Catwoman' => ['soft', 'cocky', 'slim', 'none'],
+    ];
+
     /** How each of them really thinks and talks, for whoever writes their lines. */
     private const PERSONALITIES = [
         'Cleopatra' => 'Shrewd, multilingual stateswoman with a theatrical sense of occasion. Charms first, outmanoeuvres second; never forgets she is a queen.',
@@ -163,7 +211,7 @@ class Roster
             'key' => self::key($name),
             'name' => $name,
             'category' => $row[0],
-            'look' => array_combine(array_keys(Look::OPTIONS), array_slice($row, 1)),
+            'look' => array_combine(array_keys(Look::OPTIONS), [...array_slice($row, 1), ...self::FEATURES[$name]]),
         ];
     }
 }
