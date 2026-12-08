@@ -28,6 +28,7 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 - [Solutions](https://verbeek.ug/solutions): real business problems we solve, with a focus on Africa
 - [Portfolio](https://verbeek.ug/portfolio): platforms we have built and run
 - [About](https://verbeek.ug/about): who we are and how we work
+- [Showdown](https://verbeek.ug/showdown): a free just-for-fun game played in an AI assistant over MCP
 - [Contact](https://verbeek.ug/contact): free first consultation
 
 ## Languages
@@ -52,6 +53,15 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 - Lore (internal tool, no public link): modular tool to manage and view a company's own processes (procedures, tasks, monitoring, hours, invoices, bookkeeping), connected to Claude through MCP, tailored per client, described at https://verbeek.ug/solutions/business-process-monitoring
 - [Crowded Airport](https://crowded-airport.com): find your way on any airport in the world
 - [MyCanopy](https://mycanopy.ug): property listings for Uganda, on a map (in development)
+
+## Showdown, an MCP game
+
+Showdown lets two historical figures or characters from cartoons, films, books and comics fight or argue, each speaking with their own personality, with animated avatars, replays and a scoreboard. It is free and needs no account.
+
+- MCP server (remote, Streamable HTTP, no authentication): https://verbeek.ug/mcp/showdown
+- Tools: start-match (pick zero, one or two fighters; the rest are random and the game decides the winner), play-match (send the dialogue; shows the arena and returns a replay link), list-fighters, scoreboard
+- Apps that support MCP Apps show the arena in the chat; others get a replay link
+- Page: https://verbeek.ug/showdown (also /fr/showdown, /es/showdown, /pt/showdown)
 
 ## Contact
 

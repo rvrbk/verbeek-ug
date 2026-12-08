@@ -1,7 +1,11 @@
 import home from './home.pt.json'
 import solutions from './solutions.pt.json'
+import showdown from './showdown.pt.json'
 
 export default {
+    // Showdown game (shared with the server-side SEO layer, see App\Support\Seo)
+    showdown,
+
     nav: {
         home: 'Início',
         services: 'Serviços',

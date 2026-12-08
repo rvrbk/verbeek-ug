@@ -173,6 +173,19 @@
         </section>
 
         <!-- CTA Section -->
+        <!-- Showdown, the just-for-fun MCP game -->
+        <section class="hb-section hb-showdown">
+            <div class="hb-container hb-showdown-grid">
+                <div>
+                    <p class="hb-section-label text-sm tracking-widest uppercase">Showdown</p>
+                    <h2 class="hb-section-title">{{ $t('showdown.teaser_title') }}</h2>
+                    <p class="hb-section-subtitle">{{ $t('showdown.teaser_text') }}</p>
+                    <router-link to="/showdown" class="hb-btn hb-btn-primary">{{ $t('showdown.teaser_button') }}</router-link>
+                </div>
+                <ShowdownArena demo />
+            </div>
+        </section>
+
         <section class="hb-section hb-cta-section">
             <div class="hb-container text-center">
                 <p class="hb-section-label text-sm tracking-widest uppercase">{{ $t('cta.section_label') }}</p>
@@ -198,6 +211,7 @@
 
 <script>
 import HeroSlides from '../components/HeroSlides.vue'
+import ShowdownArena from '../components/ShowdownArena.vue'
 import PromptVisual from '../components/PromptVisual.vue'
 import AirportVisual from '../components/AirportVisual.vue'
 import JobVisual from '../components/JobVisual.vue'
@@ -205,7 +219,7 @@ import solutions from '../i18n/solutions.en.json'
 
 export default {
     name: 'Home',
-    components: { HeroSlides, PromptVisual, AirportVisual, JobVisual },
+    components: { HeroSlides, ShowdownArena, PromptVisual, AirportVisual, JobVisual },
     data() {
         // The job search assistant is for job seekers, not businesses; it stays in the portfolio and on /solutions
         return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant'), slide: 0, paused: false }
@@ -231,6 +245,8 @@ export default {
 </script>
 
 <style scoped>
+.hb-showdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem; align-items: center; }
+.hb-showdown .hb-section-subtitle { margin-bottom: 2rem; }
 /* Highbridge Color Palette */
 :root {
     --hb-primary: #003885;

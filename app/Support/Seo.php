@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\ShowdownMatch;
+
 /**
  * Per-page SEO data (title, description, canonical, structured data).
  * Rendered server-side into the SPA shell so crawlers that do not run JavaScript still see it.
@@ -10,6 +12,8 @@ class Seo
 {
     public const SITE = 'https://verbeek.ug';
     public const NAME = 'verbeek.ug software solutions';
+
+    private const IMAGE_ALT = 'verbeek.ug: let AI take the busywork out of your business, plus mobile money, SMS menus and software for bad internet. Software for businesses worldwide, with a focus on Africa.';
 
     /** Languages: English has no URL prefix, the others live under /fr, /es and /pt. */
     public const LANGS = ['en', 'fr', 'es', 'pt'];
@@ -106,6 +110,12 @@ class Seo
         return resource_path('js/i18n/solutions.' . $lang . '.json');
     }
 
+    /** The Showdown texts in one language, shared with the Vue pages (resources/js/i18n/showdown.{lang}.json). */
+    public static function showdown(string $lang = 'en'): array
+    {
+        return json_decode(file_get_contents(resource_path('js/i18n/showdown.' . $lang . '.json')), true, 512, JSON_THROW_ON_ERROR);
+    }
+
     /** Language and page key of a request path such as "fr/solutions/mobile-money-integration". */
     public static function parsePath(string $path): array
     {
@@ -134,7 +144,21 @@ class Seo
         $solution = null;
         $solutions = self::solutions($lang);
 
-        if ($key === 'solutions') {
+        if ($key === 'showdown') {
+            $page = self::showdown($lang);
+        } elseif (str_starts_with($key, 'showdown/match/')) {
+            // Replays can be shared, with the fighters in the title, but are never indexed
+            $page = self::showdown($lang);
+            $match = ShowdownMatch::told()->firstWhere('code', substr($key, strlen('showdown/match/')));
+            $robots = 'noindex, follow';
+
+            if ($match) {
+                [$a, $b] = $match->fighters;
+                $page['title'] = "{$a['name']} vs {$b['name']} | Showdown";
+            } else {
+                $status = 404;
+            }
+        } elseif ($key === 'solutions') {
             $page = $solutions['index']['seo'];
         } elseif (str_starts_with($key, 'solutions/')) {
             $slug = substr($key, strlen('solutions/'));
@@ -167,7 +191,8 @@ class Seo
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $canonical,
-            'image' => self::SITE . '/images/og-image.jpg?v=5',
+            'image' => self::SITE . (str_starts_with($key, 'showdown') ? '/images/og-showdown.jpg' : '/images/og-image.jpg?v=5'),
+            'imageAlt' => str_starts_with($key, 'showdown') ? $page['alt'] : self::IMAGE_ALT,
             'robots' => $robots,
             'status' => $status,
             'lang' => $lang,
@@ -189,8 +214,13 @@ class Seo
             return view('home-prerender', [
                 'home' => json_decode(file_get_contents(resource_path('js/i18n/home.' . $lang . '.json')), true, 512, JSON_THROW_ON_ERROR),
                 'data' => self::solutions($lang),
+                'showdown' => self::showdown($lang),
                 'lang' => $lang,
             ])->render();
+        }
+
+        if ($key === 'showdown') {
+            return view('showdown-prerender', ['text' => self::showdown($lang)])->render();
         }
 
         if ($key !== 'solutions' && ! $solution) {
@@ -214,6 +244,7 @@ class Seo
         'about' => 'About/Index.vue',
         'contact' => 'Contact/Index.vue',
         'blog' => 'Blog/Index.vue',
+        'showdown' => 'Showdown/Index.vue',
     ];
 
     public static function lastModified(string $key): string
@@ -236,7 +267,7 @@ class Seo
     /** Sitemap entries: [url, lastmod, changefreq, priority, alternates]. Every page is listed once per language. */
     public static function sitemap(): array
     {
-        $meta = ['' => ['monthly', '1.0'], 'services' => ['monthly', '0.9'], 'services/ai' => ['monthly', '0.8'], 'solutions' => ['monthly', '0.9'], 'portfolio' => ['monthly', '0.9'], 'about' => ['yearly', '0.6'], 'contact' => ['yearly', '0.7']];
+        $meta = ['' => ['monthly', '1.0'], 'services' => ['monthly', '0.9'], 'services/ai' => ['monthly', '0.8'], 'solutions' => ['monthly', '0.9'], 'portfolio' => ['monthly', '0.9'], 'about' => ['yearly', '0.6'], 'contact' => ['yearly', '0.7'], 'showdown' => ['weekly', '0.6']];
 
         foreach (self::solutions()['order'] as $slug) {
             $meta['solutions/' . $slug] = ['monthly', '0.8'];
@@ -420,6 +451,21 @@ class Seo
                         'creator' => ['@id' => self::SITE . '/#organization'],
                     ],
                 ], self::APPS, array_keys(self::APPS)),
+            ];
+        }
+
+        if ($key === 'showdown') {
+            $graph[] = [
+                '@type' => ['VideoGame', 'WebApplication'],
+                '@id' => $canonical . '#game',
+                'name' => 'Showdown',
+                'url' => $canonical,
+                'description' => $page['description'],
+                'applicationCategory' => 'GameApplication',
+                'operatingSystem' => 'Any AI assistant that supports remote MCP servers',
+                'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD'],
+                'inLanguage' => self::LANGS,
+                'creator' => ['@id' => self::SITE . '/#organization'],
             ];
         }
 

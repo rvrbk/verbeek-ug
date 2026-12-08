@@ -1,0 +1,56 @@
+.sd { box-sizing: border-box; width: 100%; max-width: 640px; margin: 0 auto; padding: 16px; background: #121a23; color: #fff; border: 1px solid #2e3d4f; border-top: 3px solid #ff7a1a; border-radius: 4px; font-family: 'Ubuntu', system-ui, sans-serif; line-height: 1.45; text-align: left; }
+.sd * { box-sizing: border-box; }
+.sd-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ff7a1a; min-height: 18px; }
+.sd-round { color: #a9b7c6; }
+.sd-topic { margin: 6px 0 0; font-size: 14px; color: #a9b7c6; overflow-wrap: anywhere; }
+.sd-stage { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 8px; margin-top: 12px; }
+.sd-vs { align-self: center; font-weight: 700; color: #6f8196; }
+.sd-fighter { position: relative; min-width: 0; text-align: center; }
+.sd-avatar { width: min(150px, 100%); margin: 0 auto; transition: transform .25s; }
+.sd-avatar svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sd-name { margin: 6px 0 4px; font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+.sd-hp { height: 8px; background: #2e3d4f; border-radius: 4px; overflow: hidden; }
+.sd-hp i { display: block; height: 100%; width: 100%; background: #ff7a1a; transition: width .6s ease; }
+.sd-b .sd-hp i { margin-left: auto; background: #6aa6e0; }
+.sd-damage { position: absolute; top: 8px; left: 0; right: 0; font-size: 30px; font-weight: 700; color: #ff5a4d; text-shadow: 0 2px 4px #000; opacity: 0; pointer-events: none; }
+.sd-banner { min-height: 34px; margin-top: 8px; text-align: center; font-size: 20px; font-weight: 700; color: #ffa15c; overflow-wrap: anywhere; }
+.sd-over .sd-banner { font-size: 24px; color: #f6c445; }
+.sd-talkbox { height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.sd-bubble { max-width: 85%; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 14px; overflow-wrap: anywhere; animation: sd-pop .25s ease-out; }
+.sd-bubble b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.sd-from-a { align-self: flex-start; background: #2e3d4f; border-bottom-left-radius: 2px; }
+.sd-from-b { align-self: flex-end; background: #1f3f63; border-bottom-right-radius: 2px; }
+.sd-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sd-controls:empty { display: none; }
+.sd .sd-controls button { cursor: pointer; padding: 8px 12px; background: transparent; color: #ff7a1a; border: 1px solid #ff7a1a; border-radius: 2px; font: 700 12px/1 'Ubuntu', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.sd .sd-controls button:hover { background: #ff7a1a !important; color: #121a23 !important; border-color: #ff7a1a !important; }
+
+.sd-ko, .sd-mouth { display: none; }
+.sd-mouth.sd-calm { display: inline; }
+.sd-fighter[data-state="talk"] .sd-calm, .sd-fighter[data-state="hurt"] .sd-calm, .sd-fighter[data-state="win"] .sd-calm, .sd-fighter[data-state="ko"] .sd-calm { display: none; }
+.sd-fighter[data-state="talk"] .sd-talk { display: inline; transform-origin: 60px 83px; animation: sd-chew .28s ease-in-out infinite alternate; }
+.sd-fighter[data-state="hurt"] .sd-hurt, .sd-fighter[data-state="ko"] .sd-hurt { display: inline; }
+.sd-fighter[data-state="win"] .sd-win { display: inline; }
+.sd-fighter[data-state="ko"] .sd-eyes { display: none; }
+.sd-fighter[data-state="ko"] .sd-ko { display: inline; }
+.sd-fighter[data-state="ko"] .sd-avatar { transform: rotate(-12deg) scale(.88); filter: grayscale(.8); }
+.sd-fighter[data-state="talk"] .sd-avatar { transform: scale(1.06); }
+.sd-bob { animation: sd-bob 2.4s ease-in-out infinite; }
+.sd-b .sd-bob { animation-delay: -1.2s; }
+.sd-a.sd-lunge .sd-avatar { animation: sd-lunge-right .5s ease; }
+.sd-b.sd-lunge .sd-avatar { animation: sd-lunge-left .5s ease; }
+.sd-fighter.sd-hit .sd-avatar { animation: sd-shake .5s ease .2s; }
+.sd-fighter.sd-hit .sd-damage { animation: sd-float 1.4s ease-out .2s; }
+
+@keyframes sd-pop { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+@keyframes sd-chew { from { transform: scaleY(.35); } }
+@keyframes sd-bob { 50% { transform: translateY(3px); } }
+@keyframes sd-lunge-right { 40% { transform: translateX(45%) rotate(8deg); } }
+@keyframes sd-lunge-left { 40% { transform: translateX(-45%) rotate(-8deg); } }
+@keyframes sd-shake { 20%, 60% { transform: translateX(-9px) rotate(-5deg); filter: brightness(1.6) saturate(2); } 40%, 80% { transform: translateX(9px) rotate(5deg); } }
+@keyframes sd-float { 0% { opacity: 0; transform: translateY(20px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .sd * { animation: none !important; transition: none !important; }
+    .sd-fighter.sd-hit .sd-damage { opacity: 1; }
+}

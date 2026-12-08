@@ -33,3 +33,8 @@ Specializing in Laravel, Vue.js, and headless architectures.
 # Languages
 The site is available in English (/), French (/fr), Spanish (/es) and Portuguese (/pt).
 See https://verbeek.ug/sitemap.xml for every URL and its hreflang alternates.
+
+# Showdown (free MCP game)
+Two historical figures or fictional characters fight or argue, each in character, with animated avatars.
+MCP server: https://verbeek.ug/mcp/showdown (Streamable HTTP, no authentication)
+Page: https://verbeek.ug/showdown

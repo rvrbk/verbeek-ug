@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ShowdownController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -77,6 +78,14 @@ Route::post('/api/contact', function (Request $request) {
     }
 
     return response()->json(['message' => 'Thank you! We will get back to you within 24 hours.']);
+});
+
+// Showdown, the MCP game: replays and scoreboard for the site, and the owner's signed moderation page
+Route::get('/api/showdown', [ShowdownController::class, 'index']);
+Route::get('/api/showdown/matches/{match:code}', [ShowdownController::class, 'show']);
+Route::middleware('signed')->group(function () {
+    Route::get('/showdown/moderate/{match:code}', [ShowdownController::class, 'moderate'])->name('showdown.moderate');
+    Route::post('/showdown/moderate/{match:code}', [ShowdownController::class, 'decide']);
 });
 
 // Sitemap, generated from App\Support\Seo so it stays in sync with the pages

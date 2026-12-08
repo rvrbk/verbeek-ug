@@ -37,6 +37,18 @@ const routes = [
         meta: { seoBase: (route) => `solutions.pages.${route.params.slug}.seo` }
     },
     {
+        path: '/showdown',
+        name: 'Showdown',
+        component: () => import('@/pages/Showdown/Index.vue'),
+        meta: { seoBase: () => 'showdown' }
+    },
+    {
+        path: '/showdown/match/:code',
+        name: 'ShowdownMatch',
+        component: () => import('@/pages/Showdown/Match.vue'),
+        meta: { seoBase: () => 'showdown' }
+    },
+    {
         path: '/portfolio',
         name: 'Portfolio',
         component: () => import('@/pages/Portfolio/Index.vue'),
@@ -91,7 +103,8 @@ const setMeta = (selector, attr, value) => {
 function applySeo(route) {
     const { t, locale } = i18n.global
     const base = route.meta.seoBase ? route.meta.seoBase(route) : `seo.${route.meta.seo || 'home'}`
-    const title = t(`${base}.title`)
+    // tm() returns the raw text: t() would treat the "|" in titles as a plural separator and cut them off
+    const title = i18n.global.tm(`${base}.title`)
     const description = t(`${base}.description`)
     const url = SITE + localePrefix + (route.path === '/' ? '' : route.path)
     document.title = title

@@ -35,3 +35,5 @@
     <li><a href="{{ \App\Support\Seo::url('solutions/' . $slug, $lang) }}">{{ $data['pages'][$slug]['card_title'] }}</a>: {{ $data['pages'][$slug]['summary'] }}</li>
 @endforeach
 </ul>
+<h2>{{ $showdown['teaser_title'] }}</h2>
+<p>{{ $showdown['teaser_text'] }} <a href="{{ \App\Support\Seo::url('showdown', $lang) }}">{{ $showdown['teaser_button'] }}</a></p>
