@@ -317,7 +317,7 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
     }
 
     /* Each step is [what happens, milliseconds before the next step]. */
-    const reading = (text = '') => Math.min(5200, 1100 + text.length * 32)
+    const reading = (text = '') => Math.min(7500, 1600 + text.length * 45)
     const steps = () => match.rounds.flatMap((round, i) => {
         const attacker = round.attacker
         const defender = attacker === 'a' ? 'b' : 'a'
@@ -338,7 +338,7 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
                 fighters[defender].damage.textContent = `-${round.damage}`
                 setHp(defender, round.hp[defender])
                 banner.textContent = round.move
-            }, 1700],
+            }, 2600],
         ]
     })
     const play = () => {
