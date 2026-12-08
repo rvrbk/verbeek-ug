@@ -45,5 +45,18 @@
     "a3": "Nombre un misterio que haya resuelto sin un sirviente.",
     "b3": "Descubrí quién se comía mis higos. Era yo. Caso cerrado, y delicioso.",
     "m3": "Confesión real",
-    "finale": "Inclínese, detective plebeyo."
+    "finale": "Inclínese, detective plebeyo.",
+    "gallery": "Elija sus luchadores",
+    "gallery_text": "Toque uno o dos personajes y copie la frase en su asistente. Los que no aparecen aquí también valen: basta con nombrarlos.",
+    "cat_history": "Historia",
+    "cat_cartoon": "Dibujos animados",
+    "cat_movie": "Películas",
+    "cat_book": "Libros",
+    "cat_comic": "Cómics",
+    "pick_none": "Aún no ha elegido a nadie.",
+    "pick_one": "Empieza un duelo: {a} contra un rival al azar.",
+    "pick_two": "Empieza un duelo: {a} contra {b}.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "clear": "Borrar"
 }

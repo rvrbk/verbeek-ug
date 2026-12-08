@@ -45,5 +45,18 @@
     "a3": "Name one mystery you solved without a servant.",
     "b3": "I found out who ate my figs. It was me. Case closed, and I enjoyed it.",
     "m3": "Royal confession",
-    "finale": "Bow, consulting commoner."
+    "finale": "Bow, consulting commoner.",
+    "gallery": "Choose your fighters",
+    "gallery_text": "Tap one or two characters, then copy the sentence into your assistant. Anyone not shown here works too: just name them.",
+    "cat_history": "History",
+    "cat_cartoon": "Cartoons",
+    "cat_movie": "Movies",
+    "cat_book": "Books",
+    "cat_comic": "Comics",
+    "pick_none": "No fighters chosen yet.",
+    "pick_one": "Start a showdown: {a} against a random opponent.",
+    "pick_two": "Start a showdown: {a} against {b}.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "clear": "Clear"
 }

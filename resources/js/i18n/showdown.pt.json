@@ -45,5 +45,18 @@
     "a3": "Diga um mistério que tenha resolvido sem um criado.",
     "b3": "Descobri quem comia os meus figos. Era eu. Caso encerrado, e delicioso.",
     "m3": "Confissão real",
-    "finale": "Curve-se, detetive plebeu."
+    "finale": "Curve-se, detetive plebeu.",
+    "gallery": "Escolha os seus lutadores",
+    "gallery_text": "Toque numa ou duas personagens e copie a frase para o seu assistente. Quem não aparece aqui também serve: basta indicar o nome.",
+    "cat_history": "História",
+    "cat_cartoon": "Desenhos animados",
+    "cat_movie": "Filmes",
+    "cat_book": "Livros",
+    "cat_comic": "Banda desenhada",
+    "pick_none": "Ainda não escolheu ninguém.",
+    "pick_one": "Começa um duelo: {a} contra um adversário ao acaso.",
+    "pick_two": "Começa um duelo: {a} contra {b}.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "clear": "Limpar"
 }

@@ -141,6 +141,12 @@ class ShowdownGameTest extends TestCase
         $this->getJson('/api/showdown/matches/'.$roster->code)->assertOk()->assertJsonPath('rounds.0.move', 'Royal slap');
     }
 
+    public function test_visitors_can_browse_the_built_in_characters(): void
+    {
+        $this->getJson('/api/showdown')->assertJsonCount(count(Roster::all()), 'fighters');
+        $this->get('/showdown')->assertSee('Elizabeth Bennet', false);
+    }
+
     public function test_an_unplayed_match_has_no_replay(): void
     {
         $match = ShowdownMatch::factory()->untold()->create();

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ShowdownMatch;
+use App\Support\Showdown\Roster;
 use App\Support\Showdown\Scoreboard;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -14,6 +15,7 @@ class ShowdownController extends Controller
     public function index(): JsonResponse
     {
         return response()->json([
+            'fighters' => Roster::all(),
             'scoreboard' => Scoreboard::top(),
             'matches' => ShowdownMatch::published()->latest('published_at')->limit(12)->get()
                 ->map(fn (ShowdownMatch $match) => [

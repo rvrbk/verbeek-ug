@@ -2,6 +2,12 @@
 <main>
     <h1>{{ $text['h1'] }}</h1>
     <p>{{ $text['lead'] }}</p>
+    <h2>{{ $text['gallery'] }}</h2>
+    <p>{{ $text['gallery_text'] }}</p>
+    @foreach (\App\Support\Showdown\Roster::CATEGORIES as $category)
+        <h3>{{ $text['cat_' . $category] }}</h3>
+        <p>{{ implode(', ', array_column(\App\Support\Showdown\Roster::all($category), 'name')) }}</p>
+    @endforeach
     <h2>{{ $text['how'] }}</h2>
     <ol>
         <li>{{ $text['s1'] }}</li>

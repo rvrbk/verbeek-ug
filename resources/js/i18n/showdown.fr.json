@@ -45,5 +45,18 @@
     "a3": "Citez un mystère résolu sans serviteur.",
     "b3": "J'ai découvert qui mangeait mes figues. C'était moi. Affaire classée, et délicieuse.",
     "m3": "Aveu royal",
-    "finale": "À genoux, détective roturier."
+    "finale": "À genoux, détective roturier.",
+    "gallery": "Choisissez vos combattants",
+    "gallery_text": "Touchez un ou deux personnages, puis copiez la phrase dans votre assistant. Ceux qui ne figurent pas ici marchent aussi : il suffit de les nommer.",
+    "cat_history": "Histoire",
+    "cat_cartoon": "Dessins animés",
+    "cat_movie": "Films",
+    "cat_book": "Livres",
+    "cat_comic": "Bandes dessinées",
+    "pick_none": "Aucun combattant choisi.",
+    "pick_one": "Lance un duel : {a} contre un adversaire au hasard.",
+    "pick_two": "Lance un duel : {a} contre {b}.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "clear": "Effacer"
 }

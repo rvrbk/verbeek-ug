@@ -9,6 +9,27 @@
             <ShowdownArena demo />
         </section>
 
+        <section v-if="fighters.length" class="sd-section">
+            <h2>{{ $t('showdown.gallery') }}</h2>
+            <p>{{ $t('showdown.gallery_text') }}</p>
+            <div v-for="group in groups" :key="group.category">
+                <h3>{{ $t(`showdown.cat_${group.category}`) }}</h3>
+                <div class="sd-roster">
+                    <button v-for="fighter in group.fighters" :key="fighter.key" type="button" class="sd-pick" :class="{ on: picked.includes(fighter.name) }" :aria-pressed="picked.includes(fighter.name)" @click="toggle(fighter.name)">
+                        <span class="sd-face sd-face-large" v-html="avatar(fighter.look)"></span>
+                        {{ fighter.name }}
+                    </button>
+                </div>
+            </div>
+            <div class="sd-choice">
+                <p aria-live="polite">{{ sentence || $t('showdown.pick_none') }}</p>
+                <template v-if="sentence">
+                    <button type="button" class="sd-action" @click="copy">{{ $t(copied ? 'showdown.copied' : 'showdown.copy') }}</button>
+                    <button type="button" class="sd-action" @click="picked = []">{{ $t('showdown.clear') }}</button>
+                </template>
+            </div>
+        </section>
+
         <section class="sd-section">
             <h2>{{ $t('showdown.how') }}</h2>
             <ol class="sd-steps">
@@ -83,9 +104,30 @@ export default {
             url,
             cursor: JSON.stringify({ mcpServers: { showdown: { url } } }, null, 2),
             vscode: JSON.stringify({ servers: { showdown: { type: 'http', url } } }, null, 2),
+            fighters: [],
+            picked: [],
+            copied: false,
             scoreboard: [],
             matches: [],
             loaded: false
+        }
+    },
+    computed: {
+        groups() {
+            return ['history', 'cartoon', 'movie', 'book', 'comic'].map((category) => ({
+                category,
+                fighters: this.fighters.filter((fighter) => fighter.category === category)
+            }))
+        },
+        sentence() {
+            const [a, b] = this.picked
+            if (!a) return ''
+            return this.$t(b ? 'showdown.pick_two' : 'showdown.pick_one', { a, b })
+        }
+    },
+    watch: {
+        picked() {
+            this.copied = false
         }
     },
     async mounted() {
@@ -97,7 +139,17 @@ export default {
         }
     },
     methods: {
-        avatar: drawAvatar
+        avatar: drawAvatar,
+        // At most two fighters: a third replaces the one picked longest ago
+        toggle(name) {
+            this.picked = this.picked.includes(name)
+                ? this.picked.filter((other) => other !== name)
+                : [...this.picked, name].slice(-2)
+        },
+        async copy() {
+            await navigator.clipboard.writeText(this.sentence)
+            this.copied = true
+        }
     }
 }
 </script>
@@ -124,5 +176,14 @@ pre { margin: .5rem 0 1.25rem; padding: .9rem 1rem; background: #121a23; border-
 .sd-card { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; background: #121a23; border: 1px solid #2e3d4f; overflow-wrap: anywhere; }
 .sd-card:hover { border-color: #ff7a1a; }
 .sd-pair { display: flex; justify-content: center; gap: 1.5rem; }
+.sd-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; }
+.sd-pick { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .4rem; padding: .75rem .25rem; background: #121a23; border: 2px solid #2e3d4f; color: #fff; font-size: .8rem; line-height: 1.25; cursor: pointer; }
+/* The layout restyles every button on hover; these cards keep their own colours */
+.sd-pick:hover { background: #212e3c !important; color: #fff !important; border-color: #6f8196 !important; }
+.sd-pick.on, .sd-pick.on:hover { border-color: #ff7a1a !important; background: #3a2a1e !important; }
+.sd-choice { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; padding: .9rem 1rem; background: #121a23; border-top: 3px solid #ff7a1a; }
+.sd-choice p { flex: 1 1 16rem; margin: 0; color: #fff; }
+.sd-action { padding: .5rem .9rem; background: transparent; border: 1px solid #ff7a1a; color: #ff7a1a; font-weight: 700; cursor: pointer; }
+.sd-action:hover { background: #ff7a1a !important; color: #121a23 !important; border-color: #ff7a1a !important; }
 .sd-section .sd-rules { margin-top: 2rem; font-size: .85rem; }
 </style>
