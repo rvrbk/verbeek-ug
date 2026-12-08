@@ -2,7 +2,7 @@
   "hero": {
     "subtitle": "Software para empresas de todo o mundo, com foco em África",
     "title": "Deixe a IA tirar-lhe o trabalho repetitivo",
-    "description": "Ligamos assistentes de IA aos seus próprios sistemas (com MCP), para que a sua equipa obtenha respostas e avance bastando perguntar. E resolvemos o que o atrasa: dados dispersos, seguimentos à mão, pagamentos e processos que ninguém vigia.",
+    "description": "Ligamos assistentes de IA aos seus próprios sistemas (com MCP) e resolvemos o que atrasa a sua empresa.",
     "steps_label": "Como trabalhamos",
     "steps": [
       "Ouvimos as suas necessidades",
@@ -13,7 +13,7 @@
   },
   "work_intro": "Conheça algumas plataformas que criámos e gerimos: um gerador de prompts de IA para empreendedores, um assistente de procura de emprego e um guia para se orientar nos aeroportos.",
   "chat": {
-    "title": "Exemplo: pergunte à sua empresa",
+    "headline": "Obtenha respostas bastando perguntar",
     "items": [
       {
         "q": "Quem ainda nos deve dinheiro?",
@@ -22,10 +22,6 @@
       {
         "q": "O que está quase a esgotar?",
         "a": "Dois produtos, esta semana. Preparo a encomenda?"
-      },
-      {
-        "q": "Regista a visita de hoje ao cliente.",
-        "a": "Feito. Fica um seguimento para sexta-feira."
       }
     ],
     "note": "Quem manda é você: aprova o que importa."
@@ -43,8 +39,7 @@
     }
   ],
   "slides": {
-    "label": "Exemplos",
-    "show": "Ver exemplo",
+    "label": "O que podemos resolver por si",
     "items": [
       {
         "headline": "Pagamentos por dinheiro móvel que se conferem sozinhos",

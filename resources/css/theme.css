@@ -429,12 +429,8 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 .hb-site-wrapper .hb-hero-section { border-bottom: 1px solid rgba(169, 183, 198, 0.14); }
 .hb-site-wrapper .hb-hero-title { font-size: clamp(2.8rem, 6.8vw, 5.8rem) !important; }
 
-/* Home hero fills the first screen, with a product collage on the right */
-.hb-site-wrapper #hero.hb-hero-section { min-height: min(100vh, 880px) !important; padding-bottom: 5rem !important; align-items: center; }
-.hb-collage { position: absolute; right: 3rem; top: 52%; width: 520px; display: flex; justify-content: center; translate: 0 -50%; z-index: 1; pointer-events: none; }
-@media (max-width: 1320px) { .hb-collage { right: 0; scale: 0.82; transform-origin: right center; } }
-@media (max-width: 1100px) { .hb-collage { display: none; } .hb-site-wrapper #hero.hb-hero-section { min-height: 0 !important; } }
-
+/* Home hero fills the first screen, with the examples on the right */
+.hb-site-wrapper #hero.hb-hero-section { min-height: min(100vh, 880px) !important; padding-bottom: 5rem !important; align-items: flex-start; }
 /* =====================  TILE HOVER: orange fill wipe  =====================
    No movement: an orange panel rises from the bottom edge and the text flips to dark. */
 .hb-site-wrapper .hb-main .hb-feature-card,
@@ -586,9 +582,9 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 .hb-site-wrapper .hb-main .hb-about-card:hover .hb-btn *,
 .hb-site-wrapper .hb-main .hb-service-card:hover .hb-btn * { color: inherit !important; }
 
-/* Home hero: a full sentence as headline, and the process in one line */
+/* Home hero: a full sentence as headline, and the process in one line below it */
 .hb-site-wrapper #hero .hb-hero-title { font-size: clamp(2.2rem, 4.2vw, 3.6rem) !important; line-height: 1.1; max-width: 18ch; }
-.hb-hero-steps { max-width: 40rem; margin-top: 1.75rem; }
+.hb-hero-steps { position: relative; z-index: 1; padding: 1.5rem 0; border-bottom: 1px solid rgba(169, 183, 198, 0.14); }
 .hb-hero-steps p { margin: 0 0 0.5rem; color: var(--orange); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
 .hb-hero-steps ol { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: step; color: #fff; font-size: 0.95rem; }
 .hb-hero-steps li { counter-increment: step; }
@@ -599,11 +595,11 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 @media (max-width: 1100px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) { .hb-overview-grid.hb-overview-grid-3 { grid-template-columns: minmax(0, 1fr); } }
 
-/* Home hero slides share one cell, so the buttons below stay put */
-.hb-hero-slides { display: grid; }
-.hb-hero-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
-.hb-hero-slide.on { opacity: 1; visibility: visible; }
-.hb-hero-dots { display: flex; gap: 0.4rem; margin-top: 1.25rem; }
-.hb-hero-dots button { width: 2.5rem; height: 1.5rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.hb-hero-dots button::before { content: ''; display: block; height: 4px; border-radius: 2px; background: rgba(169, 183, 198, 0.4); }
-.hb-hero-dots button.on::before { background: var(--orange); }
+/* Home hero: text and examples side by side. Top aligned, so opening an example never moves the text */
+.hb-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 4rem; align-items: start; }
+@media (max-width: 1000px) {
+    .hb-hero-split { grid-template-columns: minmax(0, 36rem); gap: 2.5rem; }
+    .hb-site-wrapper #hero.hb-hero-section { min-height: 0 !important; }
+    /* Stacked, the examples are read while scrolling, so the hero must not fade out */
+    .hb-site-wrapper #hero .hb-hero-content { animation: none; translate: none; }
+}

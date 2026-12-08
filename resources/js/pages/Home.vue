@@ -21,36 +21,29 @@
                     <circle cx="1440" cy="600" r="8" fill="#f5ab8b"/>
                 </svg>
             </div>
-            <div class="hb-hero-content text-center relative z-10">
-                <p class="hb-hero-subtitle text-sm tracking-widest uppercase">
-                    {{ $t('hero.subtitle') }}
-                </p>
-                <div class="hb-hero-slides" @mouseenter="paused = true" @mouseleave="paused = false">
-                    <div v-for="n in 4" :key="n" class="hb-hero-slide" :class="{ on: slide === n - 1 }">
-                        <component :is="n === 1 ? 'h1' : 'h2'" class="hb-hero-title">
-                            {{ n === 1 ? $t('hero.title') : $t('home.slides.items.' + (n - 2) + '.headline') }}
-                        </component>
-                        <p class="hb-hero-description">
-                            {{ n === 1 ? $t('hero.description') : $t('home.slides.items.' + (n - 2) + '.text') }}
-                        </p>
+            <div class="hb-hero-content hb-hero-split relative z-10">
+                <div>
+                    <p class="hb-hero-subtitle text-sm tracking-widest uppercase">{{ $t('hero.subtitle') }}</p>
+                    <h1 class="hb-hero-title">{{ $t('hero.title') }}</h1>
+                    <p class="hb-hero-description">{{ $t('hero.description') }}</p>
+                    <div class="hb-hero-actions">
+                        <router-link to="/contact" class="hb-btn hb-btn-primary">{{ $t('common.free_consultation') }}</router-link>
+                        <router-link to="/portfolio" class="hb-btn hb-btn-ghost">{{ $t('common.view_portfolio') }}</router-link>
                     </div>
                 </div>
-                <div class="hb-hero-dots" role="group" :aria-label="$t('home.slides.label')">
-                    <button v-for="n in 4" :key="n" type="button" :class="{ on: slide === n - 1 }" :aria-label="$t('home.slides.show') + ' ' + n" :aria-current="slide === n - 1" @click="select(n - 1)"></button>
-                </div>
-                <div class="hb-hero-steps">
-                    <p>{{ $t('hero.steps_label') }}</p>
-                    <ol>
-                        <li v-for="n in 4" :key="n">{{ $t('hero.steps.' + (n - 1)) }}</li>
-                    </ol>
-                </div>
-                <div class="hb-hero-actions">
-                    <router-link to="/contact" class="hb-btn hb-btn-primary">{{ $t('common.free_consultation') }}</router-link>
-                    <router-link to="/portfolio" class="hb-btn hb-btn-ghost">{{ $t('common.view_portfolio') }}</router-link>
-                </div>
+                <HeroExamples />
             </div>
-            <div class="hb-collage" @mouseenter="paused = true" @mouseleave="paused = false"><HeroSlides :current="slide" /></div>
         </section>
+
+        <!-- How we work, in one line -->
+        <div class="hb-hero-steps">
+            <div class="hb-container">
+                <p>{{ $t('hero.steps_label') }}</p>
+                <ol>
+                    <li v-for="n in 4" :key="n">{{ $t('hero.steps.' + (n - 1)) }}</li>
+                </ol>
+            </div>
+        </div>
 
         <!-- Solutions -->
         <section class="hb-section hb-overview">
@@ -210,7 +203,7 @@
 </template>
 
 <script>
-import HeroSlides from '../components/HeroSlides.vue'
+import HeroExamples from '../components/HeroExamples.vue'
 import ShowdownArena from '../components/ShowdownArena.vue'
 import PromptVisual from '../components/PromptVisual.vue'
 import AirportVisual from '../components/AirportVisual.vue'
@@ -219,27 +212,10 @@ import solutions from '../i18n/solutions.en.json'
 
 export default {
     name: 'Home',
-    components: { HeroSlides, ShowdownArena, PromptVisual, AirportVisual, JobVisual },
+    components: { HeroExamples, ShowdownArena, PromptVisual, AirportVisual, JobVisual },
     data() {
         // The job search assistant is for job seekers, not businesses; it stays in the portfolio and on /solutions
-        return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant'), slide: 0, paused: false }
-    },
-    mounted() {
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            this.timer = setInterval(() => {
-                if (!this.paused) this.slide = (this.slide + 1) % 4
-            }, 7000)
-        }
-    },
-    beforeUnmount() {
-        clearInterval(this.timer)
-    },
-    methods: {
-        // Choosing a slide yourself stops the rotation
-        select(index) {
-            this.slide = index
-            clearInterval(this.timer)
-        }
+        return { solutionSlugs: solutions.order.filter((slug) => slug !== 'job-search-and-cv-assistant') }
     }
 }
 </script>

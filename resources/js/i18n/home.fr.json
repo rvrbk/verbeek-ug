@@ -2,7 +2,7 @@
   "hero": {
     "subtitle": "Logiciels pour les entreprises du monde entier, surtout en Afrique",
     "title": "Laissez l'IA vous débarrasser des tâches répétitives",
-    "description": "Nous connectons des assistants IA à vos propres systèmes (avec MCP) : votre équipe obtient des réponses et avance simplement en demandant. Et nous réglons ce qui vous freine : données éparpillées, relances manuelles, paiements et processus que personne ne surveille.",
+    "description": "Nous connectons des assistants IA à vos propres systèmes (avec MCP) et réglons ce qui freine votre entreprise.",
     "steps_label": "Notre méthode",
     "steps": [
       "Nous vous écoutons",
@@ -13,7 +13,7 @@
   },
   "work_intro": "Découvrez quelques plateformes que nous avons créées et que nous exploitons : un générateur de prompts d'IA pour entrepreneurs, un assistant de recherche d'emploi et un guide d'orientation dans les aéroports.",
   "chat": {
-    "title": "Exemple : interrogez votre entreprise",
+    "headline": "Obtenez des réponses en demandant",
     "items": [
       {
         "q": "Qui nous doit encore de l'argent ?",
@@ -22,10 +22,6 @@
       {
         "q": "Qu'est-ce qui va bientôt manquer ?",
         "a": "Deux produits, cette semaine. Je prépare la commande ?"
-      },
-      {
-        "q": "Note la visite client d'aujourd'hui.",
-        "a": "C'est fait. Un suivi est prévu vendredi."
       }
     ],
     "note": "Vous gardez la main : vous validez ce qui compte."
@@ -43,8 +39,7 @@
     }
   ],
   "slides": {
-    "label": "Exemples",
-    "show": "Voir l'exemple",
+    "label": "Ce que nous pouvons régler pour vous",
     "items": [
       {
         "headline": "Des paiements mobile money qui se vérifient tout seuls",

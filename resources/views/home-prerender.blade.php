@@ -1,7 +1,7 @@
 <h1>{{ $home['hero']['title'] }}</h1>
 <p>{{ $home['hero']['subtitle'] }}</p>
 <p>{{ $home['hero']['description'] }}</p>
-<h2>{{ $home['chat']['title'] }}</h2>
+<h2>{{ $home['chat']['headline'] }}</h2>
 <dl>
 @foreach ($home['chat']['items'] as $item)
     <dt>{{ $item['q'] }}</dt>
