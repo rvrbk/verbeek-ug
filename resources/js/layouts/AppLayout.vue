@@ -567,13 +567,12 @@ export default {
   }
   
   .hb-footer-right {
-    gap: 0.5rem;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
   }
-  
+
   .hb-footer-copyright {
     margin-left: 0;
-    margin-top: 0.5rem;
-    display: block;
   }
 }
 
