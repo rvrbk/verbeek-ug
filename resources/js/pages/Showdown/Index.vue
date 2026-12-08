@@ -168,15 +168,16 @@ export default {
 pre { margin: .5rem 0 1.25rem; padding: .9rem 1rem; background: #121a23; border-left: 3px solid #ff7a1a; overflow-x: auto; font-size: .875rem; }
 .sd-score { width: 100%; max-width: 36rem; border-collapse: collapse; text-align: left; }
 .sd-score th, .sd-score td { padding: .5rem; border-bottom: 1px solid #2e3d4f; }
-.sd-face { display: inline-block; width: 40px; vertical-align: middle; margin-right: .6rem; }
-.sd-face-large { width: 80px; margin: 0; }
+.sd-face { display: inline-block; width: 76px; vertical-align: middle; margin-right: .6rem; }
+.sd-face-large { width: 118px; margin: 0; }
 .sd-face :deep(svg) { display: block; width: 100%; }
 .sd-face :deep(.sd-bob) { animation: none; }
 .sd-replays { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .sd-card { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; background: #121a23; border: 1px solid #2e3d4f; overflow-wrap: anywhere; }
 .sd-card:hover { border-color: #ff7a1a; }
-.sd-pair { display: flex; justify-content: center; gap: 1.5rem; }
-.sd-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; }
+.sd-pair { display: flex; justify-content: center; gap: .75rem; }
+.sd-pair .sd-face { width: 104px; }
+.sd-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; }
 .sd-pick { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .4rem; padding: .75rem .25rem; background: #121a23; border: 2px solid #2e3d4f; color: #fff; font-size: .8rem; line-height: 1.25; cursor: pointer; }
 /* The layout restyles every button on hover; these cards keep their own colours */
 .sd-pick:hover { background: #212e3c !important; color: #fff !important; border-color: #6f8196 !important; }
