@@ -59,8 +59,8 @@ class ShowdownGameTest extends TestCase
 
     public function test_the_writer_is_told_who_each_character_is(): void
     {
-        ShowdownServer::tool(StartMatchTool::class, ['fighters' => [['name' => 'yoda'], ['name' => 'Moby Dick']]])
-            ->assertSee(Roster::personality('Yoda'))
+        ShowdownServer::tool(StartMatchTool::class, ['fighters' => [['name' => 'dracula'], ['name' => 'Moby Dick']]])
+            ->assertSee(Roster::personality('Dracula'))
             ->assertSee('Moby Dick (b): not a built-in character');
     }
 
@@ -182,7 +182,7 @@ class ShowdownGameTest extends TestCase
     {
         $match = ShowdownMatch::factory()->create();
 
-        $this->get('/fr/showdown')->assertOk()->assertSee('Showdown : duels', false)->assertSee('og-showdown.jpg?v=4', false)->assertSee('VideoGame', false);
+        $this->get('/fr/showdown')->assertOk()->assertSee('Showdown : duels', false)->assertSee('og-showdown.jpg?v=5', false)->assertSee('VideoGame', false);
         $this->get('/showdown/match/'.$match->code)->assertOk()->assertSee('Cleopatra vs Sherlock Holmes', false)->assertSee('noindex', false);
         $this->get('/sitemap.xml')->assertSee('https://verbeek.ug/pt/showdown', false)->assertDontSee('showdown/match', false);
     }

@@ -62,10 +62,10 @@ Showdown lets two historical figures or characters from cartoons, films, books a
 - Tools: start-match (pick zero, one or two fighters; the rest are random and the game decides the winner), play-match (send the dialogue; shows the arena and returns a replay link), list-fighters, scoreboard
 - Built-in characters (browse and pick them on the page; any other historical figure or fictional character works too):
  - History: Cleopatra, Julius Caesar, Napoleon Bonaparte, Albert Einstein, Marie Curie, William Shakespeare, Genghis Khan, Ada Lovelace, Leonardo da Vinci, Mansa Musa, Queen Nzinga, Nikola Tesla
- - Cartoon: Mickey Mouse, Bugs Bunny, Donald Duck, Homer Simpson, SpongeBob SquarePants, Tom the Cat, Popeye, Scooby-Doo
- - Movie: Darth Vader, Yoda, James Bond, Indiana Jones, The Terminator, Mary Poppins, Jack Sparrow, E.T.
+ - Cartoon: Bugs Bunny, SpongeBob SquarePants, Tom the Cat, Popeye, Scooby-Doo
+ - Movie: James Bond, The Terminator, E.T.
  - Book: Sherlock Holmes, Dracula, Don Quixote, Alice, Gandalf, Harry Potter, Captain Hook, Elizabeth Bennet
- - Comic: Batman, Superman, Wonder Woman, Spider-Man, The Hulk, Asterix, Tintin, Catwoman
+ - Comic: Batman, Superman, Wonder Woman, Asterix, Tintin, Catwoman
 - Apps that support MCP Apps show the arena in the chat; others get a replay link
 - Page: https://verbeek.ug/showdown (also /fr/showdown, /es/showdown, /pt/showdown)
 

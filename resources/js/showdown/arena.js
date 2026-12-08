@@ -118,6 +118,34 @@ function details(detail, face) {
     return ''
 }
 
+const HEAD = 'translate(60 78) scale(.74) translate(-60 -97)'
+
+/* A closed hand, knuckles up; "point" sticks the index finger out at the viewer. */
+function hand(x, y, skin, angle = 0, point = false) {
+    const finger = point ? `<path d="M-9 -4Q-20 -8 -23 0Q-22 8 -13 7L-6 4Z" fill="${skin}"/>${ink('M-19 -1Q-17 2 -18 5', 1)}` : ''
+    return `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M-11 -7Q-11 -13 -4 -12Q0 -15 4 -12Q9 -13 11 -8L12 6Q8 13 -3 12L-11 7Z" fill="${skin}"/>${shade('M4 -12Q9 -13 11 -8L12 6Q8 13 -3 12Q8 7 4 -12Z')}${ink('M-4 -12L-3 -3M3 -12L4 -3M-11 -1Q-3 3 6 -2', 1.2)}${finger}</g>`
+}
+
+/* Arms are what turn a head shot into a poster: the expression decides the pose. */
+function arms(mood, huge, skin, outfit) {
+    const sleeve = (d, fold) => `<path d="${d}" fill="${outfit}"/>${shade(d, 0.14)}${ink(fold, 1.6, 0.7)}`
+    const thick = huge ? 1.12 : 1
+    const pose = {
+        scowl: () => sleeve('M4 118Q26 108 70 124L92 118L96 134Q70 150 30 142Q4 138 4 118Z', 'M20 122Q40 126 58 134')
+            + sleeve('M116 116Q94 108 54 128L30 122L24 138Q52 152 92 144Q118 138 116 116Z', 'M100 122Q80 128 64 138')
+            + hand(30, 128, skin, -70) + hand(90, 124, skin, 70),
+        cocky: () => sleeve('M92 100Q116 112 112 142H84Q92 124 70 126L52 122L58 102Q74 108 92 100Z', 'M96 114Q88 120 72 116')
+            + hand(46, 112, skin, -8, true),
+        grin: () => sleeve('M92 104Q122 112 116 134Q110 146 96 142L80 96L100 82Q98 104 110 118Q104 110 92 104Z', 'M100 130Q104 120 98 110')
+            + hand(90, 82, skin, -20),
+        smirk: () => sleeve('M6 116Q30 110 68 126L94 120L96 136Q70 150 34 144Q6 140 6 116Z', 'M22 122Q42 128 56 136')
+            + sleeve('M114 114Q94 110 60 130L40 126L36 140Q62 152 94 144Q116 136 114 114Z', 'M100 122Q82 130 70 140')
+            + hand(40, 132, skin, -75),
+        calm: () => ink('M24 112Q20 128 24 142M96 112Q100 128 96 142', 2.4),
+    }[mood]
+    return `<g transform="translate(60 142) scale(${thick}) translate(-60 -142)">${pose()}</g>`
+}
+
 /**
  * An SVG avatar built from a look (see App\Support\Showdown\Look), inked and cel shaded like
  * the poster art of open-world crime games. Unknown values draw nothing, and looks saved
@@ -165,8 +193,8 @@ export function drawAvatar(look = {}) {
 
     return `<svg viewBox="0 -12 120 152" aria-hidden="true">
 <g class="sd-bob" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-${animal ? '' : HAIR_BACK[look.hair]?.(hair) ?? ''}
-<path d="${huge ? 'M40 76H80L88 100H32Z' : soft ? 'M50 82H70L72 104H48Z' : 'M46 80H74L77 104H43Z'}" fill="${skin}"/>${shade('M46 84Q60 108 74 84V80H46Z', 0.4)}${soft ? '' : ink('M49 94L54 104M71 94L66 104', 1.2, 0.6)}
+<g transform="${HEAD}" stroke-width="3">${animal ? '' : HAIR_BACK[look.hair]?.(hair) ?? ''}</g>
+<g transform="translate(60 142) scale(1 1.22) translate(-60 -142)">
 <path d="${TORSOS[look.build] ?? TORSOS.average}" fill="${outfit}"/>
 ${shade('M74 94L87 101Q112 110 115 142H84Q94 116 74 94Z')}${shade('M18 142L26 120L30 142Z M98 116L90 126L96 142Z', 0.22)}
 <path d="M46 94L60 124L74 94L66 98L60 105L54 98Z" fill="${shirt}"/>${shade('M60 105L66 98L74 94L60 124Z', 0.22)}
@@ -174,6 +202,9 @@ ${shade('M74 94L87 101Q112 110 115 142H84Q94 116 74 94Z')}${shade('M18 142L26 12
 ${shade('M46 93L60 124L43 118L48 111L34 101Z M74 93L60 124L77 118L72 111L86 101Z', 0.22)}
 ${ink('M60 124V142', 1.6)}
 ${gleam('M13 136Q17 114 31 107', 3)}
+</g>
+<g transform="${HEAD}" stroke-width="3">
+<path d="${huge ? 'M40 76H80L88 100H32Z' : soft ? 'M50 82H70L72 104H48Z' : 'M46 80H74L77 104H43Z'}" fill="${skin}"/>${shade('M46 84Q60 108 74 84V80H46Z', 0.4)}${soft ? '' : ink('M49 94L54 104M71 94L66 104', 1.2, 0.6)}
 ${ears(species, skin)}
 ${head}
 ${animal ? '' : HAIR_FRONT[look.hair]?.(hair) ?? ''}
@@ -190,6 +221,8 @@ ${facial}
 <g class="sd-mouth sd-win"><path d="M45 79Q60 84 76 76Q73 93 59 94Q49 92 45 79Z" fill="#fff"/>${ink('M48 85Q60 89 73 83', 1.2)}</g>
 ${eyewear}
 ${HEADWEAR[look.headwear]?.(hair, outfit) ?? ''}
+</g>
+${arms(mood, huge, skin, outfit)}
 </g></svg>`
 }
 
