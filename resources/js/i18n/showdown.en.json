@@ -58,5 +58,6 @@
     "pick_two": "Start a showdown: {a} against {b}.",
     "copy": "Copy",
     "copied": "Copied",
-    "clear": "Clear"
+    "clear": "Clear",
+    "surprise": "Surprise me"
 }

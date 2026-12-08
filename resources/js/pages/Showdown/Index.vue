@@ -22,7 +22,9 @@
                 </div>
             </div>
             <div class="sd-choice">
+                <span v-for="(fighter, i) in chosen" :key="fighter.key" class="sd-face sd-portrait" :class="{ 'sd-cool': i === 1 }" v-html="avatar(fighter.look)"></span>
                 <p aria-live="polite">{{ sentence || $t('showdown.pick_none') }}</p>
+                <button type="button" class="sd-action" @click="surprise">{{ $t('showdown.surprise') }}</button>
                 <template v-if="sentence">
                     <button type="button" class="sd-action" @click="copy">{{ $t(copied ? 'showdown.copied' : 'showdown.copy') }}</button>
                     <button type="button" class="sd-action" @click="picked = []">{{ $t('showdown.clear') }}</button>
@@ -120,6 +122,9 @@ export default {
                 fighters: this.fighters.filter((fighter) => fighter.category === category)
             }))
         },
+        chosen() {
+            return this.picked.map((name) => this.fighters.find((fighter) => fighter.name === name))
+        },
         sentence() {
             const [a, b] = this.picked
             if (!a) return ''
@@ -146,6 +151,12 @@ export default {
             this.picked = this.picked.includes(name)
                 ? this.picked.filter((other) => other !== name)
                 : [...this.picked, name].slice(-2)
+        },
+        surprise() {
+            const first = Math.floor(Math.random() * this.fighters.length)
+            // A step of at least one around the list, so nobody ends up fighting themselves
+            const second = (first + 1 + Math.floor(Math.random() * (this.fighters.length - 1))) % this.fighters.length
+            this.picked = [this.fighters[first].name, this.fighters[second].name]
         },
         async copy() {
             await navigator.clipboard.writeText(this.sentence)
@@ -182,7 +193,8 @@ export default {
 .sd-pick:hover { background: #212e3c !important; color: #fff !important; border-color: #6f8196 !important; }
 .sd-pick.on, .sd-pick.on:hover { border-color: #ff7a1a !important; background: #3a2a1e !important; }
 .sd-choice { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; padding: .9rem 1rem; background: #121a23; border-top: 3px solid #ff7a1a; }
-.sd-choice p { flex: 1 1 16rem; margin: 0; color: #fff; }
+.sd-choice .sd-face { width: 52px; margin: 0; }
+.sd-choice p { flex: 1 1 14rem; margin: 0; color: #fff; }
 .sd-action { padding: .5rem .9rem; background: transparent; border: 1px solid #ff7a1a; color: #ff7a1a; font-weight: 700; cursor: pointer; }
 .sd-action:hover { background: #ff7a1a !important; color: #121a23 !important; border-color: #ff7a1a !important; }
 .sd-section .sd-rules { margin-top: 2rem; font-size: .85rem; }
