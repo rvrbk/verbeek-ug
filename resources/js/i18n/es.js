@@ -21,7 +21,7 @@ export default {
     },
 
     seo: {
-        home: { title: 'verbeek.ug | IA y software a medida para su empresa', description: 'IA en sus sistemas (MCP), dinero móvil, menús SMS y software que aguanta una mala conexión. En todo el mundo, con foco en África.' },
+        home: { title: 'verbeek.ug | Software a medida y automatización para su empresa', description: 'Software a medida, automatización, dinero móvil, menús SMS e IA conectada a sus propios sistemas. Para empresas de todo el mundo, especialmente de África.' },
         services: { title: 'Servicios | verbeek.ug software solutions', description: 'Automatización de procesos, soluciones de IA, plataformas comunitarias colaborativas y consultoría de software independiente, adaptadas a su negocio.' },
         services_ai: { title: "Escaneo e implementación de IA | verbeek.ug software solutions", description: "Descubra dónde rinde la IA en su negocio con un escaneo, compruébelo en un piloto y luego impleméntelo y opérelo. Así trabajamos, paso a paso." },
         portfolio: { title: 'Portafolio | verbeek.ug software solutions', description: 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, en desarrollo.' },

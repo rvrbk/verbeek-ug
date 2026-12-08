@@ -2,11 +2,7 @@
     <div class="he">
         <p class="he-title">{{ $t('home.slides.label') }}</p>
         <!-- Sharing a name keeps one example open at a time -->
-        <details name="hero-example" class="he-item" open>
-            <summary>{{ $t('home.chat.headline') }}</summary>
-            <div class="he-body"><ChatVisual /></div>
-        </details>
-        <details v-for="(item, i) in $tm('home.slides.items')" :key="i" name="hero-example" class="he-item">
+        <details v-for="(item, i) in $tm('home.slides.items')" :key="i" name="hero-example" class="he-item" :open="i === 0">
             <summary>{{ $t('home.slides.items.' + i + '.headline') }}</summary>
             <div class="he-body">
                 <p>{{ $t('home.slides.items.' + i + '.text') }}</p>
@@ -15,6 +11,10 @@
                 </ul>
                 <p class="he-gain">{{ $t('home.slides.items.' + i + '.gain') }}</p>
             </div>
+        </details>
+        <details name="hero-example" class="he-item">
+            <summary>{{ $t('home.chat.headline') }}</summary>
+            <div class="he-body"><ChatVisual /></div>
         </details>
     </div>
 </template>

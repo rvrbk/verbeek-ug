@@ -1,14 +1,6 @@
 <h1>{{ $home['hero']['title'] }}</h1>
 <p>{{ $home['hero']['subtitle'] }}</p>
 <p>{{ $home['hero']['description'] }}</p>
-<h2>{{ $home['chat']['headline'] }}</h2>
-<dl>
-@foreach ($home['chat']['items'] as $item)
-    <dt>{{ $item['q'] }}</dt>
-    <dd>{{ $item['a'] }}</dd>
-@endforeach
-</dl>
-<p>{{ $home['chat']['note'] }}</p>
 @foreach ($home['slides']['items'] as $slide)
 <h2>{{ $slide['headline'] }}</h2>
 <p>{{ $slide['text'] }}</p>
@@ -19,6 +11,14 @@
 </ul>
 <p>{{ $slide['gain'] }}</p>
 @endforeach
+<h2>{{ $home['chat']['headline'] }}</h2>
+<dl>
+@foreach ($home['chat']['items'] as $item)
+    <dt>{{ $item['q'] }}</dt>
+    <dd>{{ $item['a'] }}</dd>
+@endforeach
+</dl>
+<p>{{ $home['chat']['note'] }}</p>
 @foreach ($home['gains'] as $gain)
 <h2>{{ $gain['title'] }}</h2>
 <p>{{ $gain['text'] }}</p>

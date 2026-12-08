@@ -23,7 +23,7 @@ export default {
     
     // SEO (page titles and descriptions)
     seo: {
-        home: { title: 'verbeek.ug | AI and Custom Software for Your Business', description: 'AI for your own systems (MCP), mobile money, SMS menus and software that copes with bad internet. Worldwide, with a focus on Africa.' },
+        home: { title: 'verbeek.ug | Custom Software and Automation for Your Business', description: 'Custom software, automation, mobile money, SMS menus and AI connected to your own systems. Built for businesses worldwide, with a focus on Africa.' },
         services: { title: 'Services | verbeek.ug software solutions', description: 'Business automation, AI solutions, community crowd sourced platforms and independent software consultancy, tailored to your business.' },
         services_ai: { title: "AI Scan & Implementation | verbeek.ug software solutions", description: "Find out where AI pays off in your business with an AI Scan, prove it in a pilot, then have it built and run. See how we work, step by step." },
         portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, currently in development.' },

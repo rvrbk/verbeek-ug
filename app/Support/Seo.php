@@ -20,7 +20,7 @@ class Seo
         'pt' => 'Software inteligente para empresas inteligentes',
     ];
 
-    private const IMAGE_ALT = 'verbeek.ug: let AI take the busywork out of your business, plus mobile money, SMS menus and software for bad internet. Software for businesses worldwide, with a focus on Africa.';
+    private const IMAGE_ALT = 'verbeek.ug: smart software for smart businesses. Software that takes the busywork out of your business: custom software, automation, mobile money, SMS menus and AI.';
 
     /** Languages: English has no URL prefix, the others live under /fr, /es and /pt. */
     public const LANGS = ['en', 'fr', 'es', 'pt'];
@@ -30,7 +30,7 @@ class Seo
     /** Titles and descriptions of the plain pages in the other languages (mirrors the seo block of resources/js/i18n/*.js). */
     private const PAGES_TRANSLATED = [
         'fr' => [
-            '' => ['title' => 'verbeek.ug | IA et logiciels sur mesure pour votre entreprise', 'description' => 'IA reliée à vos systèmes (MCP), mobile money, menus SMS et logiciels adaptés aux mauvaises connexions. Partout, surtout en Afrique.'],
+            '' => ['title' => 'verbeek.ug | Logiciels sur mesure et automatisation', 'description' => 'Logiciels sur mesure, automatisation, mobile money, menus SMS et IA reliée à vos propres systèmes. Pour les entreprises du monde entier, surtout en Afrique.'],
             'services' => ['title' => 'Services | verbeek.ug software solutions', 'description' => 'Automatisation des processus, solutions d\'IA, plateformes communautaires participatives et conseil logiciel indépendant, adaptés à votre entreprise.'],
             'services/ai' => ['title' => 'Scan et mise en œuvre de l\'IA | verbeek.ug software solutions', 'description' => 'Découvrez où l\'IA est rentable dans votre entreprise grâce à un scan, validez-la en pilote, puis mettez-la en œuvre et exploitez-la. Notre méthode.'],
             'portfolio' => ['title' => 'Réalisations | verbeek.ug software solutions', 'description' => 'Les plateformes que nous avons créées et que nous exploitons : Prompt a Tool, Crowded Airport, Job Scout et Lore, ainsi que MyCanopy, des annonces immobilières pour l\'Ouganda, en cours de développement.'],
@@ -39,7 +39,7 @@ class Seo
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Articles et actualités de verbeek.ug software solutions.'],
         ],
         'es' => [
-            '' => ['title' => 'verbeek.ug | IA y software a medida para su empresa', 'description' => 'IA en sus sistemas (MCP), dinero móvil, menús SMS y software que aguanta una mala conexión. En todo el mundo, con foco en África.'],
+            '' => ['title' => 'verbeek.ug | Software a medida y automatización para su empresa', 'description' => 'Software a medida, automatización, dinero móvil, menús SMS e IA conectada a sus propios sistemas. Para empresas de todo el mundo, especialmente de África.'],
             'services' => ['title' => 'Servicios | verbeek.ug software solutions', 'description' => 'Automatización de procesos, soluciones de IA, plataformas comunitarias colaborativas y consultoría de software independiente, adaptadas a su negocio.'],
             'services/ai' => ['title' => 'Escaneo e implementación de IA | verbeek.ug software solutions', 'description' => 'Descubra dónde rinde la IA en su negocio con un escaneo, compruébelo en un piloto y luego impleméntelo y opérelo. Así trabajamos, paso a paso.'],
             'portfolio' => ['title' => 'Portafolio | verbeek.ug software solutions', 'description' => 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, en desarrollo.'],
@@ -48,7 +48,7 @@ class Seo
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Artículos y novedades de verbeek.ug software solutions.'],
         ],
         'pt' => [
-            '' => ['title' => 'verbeek.ug | IA e software à medida para a sua empresa', 'description' => 'IA nos seus sistemas (MCP), dinheiro móvel, menus SMS e software que resiste a internet fraca. Em todo o mundo, com foco em África.'],
+            '' => ['title' => 'verbeek.ug | Software à medida e automação para a sua empresa', 'description' => 'Software à medida, automação, dinheiro móvel, menus SMS e IA ligada aos seus próprios sistemas. Para empresas de todo o mundo, com foco em África.'],
             'services' => ['title' => 'Serviços | verbeek.ug software solutions', 'description' => 'Automação de processos, soluções de IA, plataformas comunitárias colaborativas e consultoria de software independente, adaptadas ao seu negócio.'],
             'services/ai' => ['title' => 'Scan e implementação de IA | verbeek.ug software solutions', 'description' => 'Descubra onde a IA compensa no seu negócio com um scan, comprove-a num piloto e depois implemente-a e opere-a. Veja como trabalhamos, passo a passo.'],
             'portfolio' => ['title' => 'Portefólio | verbeek.ug software solutions', 'description' => 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, em desenvolvimento.'],
@@ -60,8 +60,8 @@ class Seo
 
     private const PAGES = [
         '' => [
-            'title' => 'verbeek.ug | AI and Custom Software for Your Business',
-            'description' => 'AI for your own systems (MCP), mobile money, SMS menus and software that copes with bad internet. Worldwide, with a focus on Africa.',
+            'title' => 'verbeek.ug | Custom Software and Automation for Your Business',
+            'description' => 'Custom software, automation, mobile money, SMS menus and AI connected to your own systems. Built for businesses worldwide, with a focus on Africa.',
         ],
         'services' => [
             'title' => 'Services | verbeek.ug software solutions',
@@ -206,7 +206,7 @@ class Seo
             'title' => $page['title'],
             'description' => $page['description'],
             'canonical' => $canonical,
-            'image' => self::SITE . (str_starts_with($key, 'showdown') ? '/images/og-showdown.jpg?v=5' : '/images/og-image.jpg?v=5'),
+            'image' => self::SITE . (str_starts_with($key, 'showdown') ? '/images/og-showdown.jpg?v=5' : '/images/og-image.jpg?v=6'),
             'imageAlt' => str_starts_with($key, 'showdown') ? $page['alt'] : self::IMAGE_ALT,
             'robots' => $robots,
             'status' => $status,
@@ -331,7 +331,7 @@ class Seo
             'name' => self::NAME,
             'alternateName' => 'verbeek.ug',
             'slogan' => self::SLOGANS[$lang],
-            'description' => 'AI connected to your own systems with MCP, custom software, business automation, community platforms and consultancy for businesses worldwide, with a focus on Africa.',
+            'description' => 'Custom software, business automation, mobile money, SMS menus, AI connected to your own systems with MCP, community platforms and consultancy for businesses worldwide, with a focus on Africa.',
             'url' => self::SITE,
             'logo' => self::SITE . '/logo.png',
             'email' => 'info@verbeek.ug',

@@ -23,7 +23,7 @@ class HomeSeoTest extends TestCase
 
     public function test_share_image_is_versioned_so_social_networks_fetch_the_new_one(): void
     {
-        $this->get('/')->assertSee('content="https://verbeek.ug/images/og-image.jpg?v=5"', false);
+        $this->get('/')->assertSee('content="https://verbeek.ug/images/og-image.jpg?v=6"', false);
     }
 
     public function test_structured_data_says_worldwide_with_africa(): void

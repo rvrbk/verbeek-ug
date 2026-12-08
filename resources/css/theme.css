@@ -424,6 +424,7 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 /* Hero runs underneath the fixed header so the two read as one surface */
 .hb-site-wrapper .hb-main:has(.hb-hero-section) { padding-top: 0 !important; }
 .hb-site-wrapper .hb-hero-section { padding-top: 9.5rem !important; padding-bottom: 6.5rem !important; }
+@media (max-width: 992px) { .hb-site-wrapper .hb-hero-section { padding-top: 6.5rem !important; } }
 .hb-site-wrapper .hb-header { background: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
 .hb-site-wrapper .hb-header.hb-header-scrolled { background: rgba(18, 26, 35, 0.94) !important; backdrop-filter: blur(12px) !important; border-bottom-color: rgba(169, 183, 198, 0.14) !important; }
 .hb-site-wrapper .hb-hero-section { border-bottom: 1px solid rgba(169, 183, 198, 0.14); }

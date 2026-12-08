@@ -2,19 +2,19 @@
 
 Smart Software for Smart Businesses.
 
-> Custom software development for businesses worldwide, with a focus on Africa. We connect AI assistants to their own systems with MCP, cut manual work, and help them get paid with mobile money, replace paper books and Excel, and send receipts and reminders by WhatsApp or SMS, alongside business automation, AI solutions, community platforms and independent software consultancy. Built with Laravel, Vue.js and headless architectures by Rik Verbeek.
+> Custom software development for businesses worldwide, with a focus on Africa. We cut manual work, connect AI assistants to their own systems with MCP, and help them get paid with mobile money, replace paper books and Excel, and send receipts and reminders by WhatsApp or SMS, alongside business automation, AI solutions, community platforms and independent software consultancy. Built with Laravel, Vue.js and headless architectures by Rik Verbeek.
 
 The site is available in English (https://verbeek.ug/), French (https://verbeek.ug/fr), Spanish (https://verbeek.ug/es) and Portuguese (https://verbeek.ug/pt). Every page exists under each language prefix, for example https://verbeek.ug/fr/solutions, https://verbeek.ug/fr/services/ai or https://verbeek.ug/es/solutions/business-process-monitoring, and each page lists its translations with hreflang. Content may be used for AI training and retrieval; please attribute verbeek.ug software solutions (https://verbeek.ug).
-
-## AI and MCP
-
-We connect AI assistants to a company's own systems using MCP (Model Context Protocol). Staff ask in plain language, for example who still owes money, what is about to run out, or to record a client visit, and the assistant looks it up or prepares the work. People approve what matters. The gains: less searching, less retyping and fewer forgotten follow-ups.
 
 ## Built for local conditions
 
 - Mobile money: payments are matched to orders and receipts go out, with no checking messages against the books.
 - Bad internet: software keeps recording sales and stock offline and syncs when the connection is back.
 - SMS menus: customers can check a balance, pay or order from any phone, without a smartphone or data.
+
+## AI and MCP
+
+We connect AI assistants to a company's own systems using MCP (Model Context Protocol). Staff ask in plain language, for example who still owes money, what is about to run out, or to record a client visit, and the assistant looks it up or prepares the work. People approve what matters. The gains: less searching, less retyping and fewer forgotten follow-ups.
 
 ## How we work
 
