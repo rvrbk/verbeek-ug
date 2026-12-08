@@ -178,6 +178,13 @@ class ShowdownGameTest extends TestCase
         $this->assertStringContainsString('function createArena', $response->json('result.contents.0.text'));
     }
 
+    public function test_the_showdown_headline_is_not_replaced_by_a_help_answer(): void
+    {
+        $this->get('/showdown')->assertOk()
+            ->assertSee('<h1>Pick two characters. Let them fight it out.</h1>', false)
+            ->assertSee('Some AI apps cannot show the animation in the chat.', false);
+    }
+
     public function test_showdown_pages_have_their_own_seo_and_replays_stay_out_of_the_index(): void
     {
         $match = ShowdownMatch::factory()->create();

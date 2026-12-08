@@ -21,7 +21,7 @@
     <h2>{{ $text['help'] }}</h2>
     @for ($n = 1; $n <= 6; $n++)
         <h3>{{ $text['q' . $n] }}</h3>
-        <p>{{ $text['h' . $n] }}</p>
+        <p>{{ $text['answer' . $n] }}</p>
     @endfor
     <p>{{ $text['rules'] }}</p>
     <p><a href="{{ \App\Support\Seo::url('privacy', $lang) }}">{{ $text['privacy'] }}</a></p>

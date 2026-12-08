@@ -23,10 +23,19 @@
             </div>
             <div class="sd-choice">
                 <span v-for="(fighter, i) in chosen" :key="fighter.key" class="sd-face sd-portrait" :class="{ 'sd-cool': i === 1 }" v-html="avatar(fighter.look)"></span>
-                <p aria-live="polite">{{ sentence || $t('showdown.pick_none') }}</p>
+                <div class="sd-next" aria-live="polite">
+                    <template v-if="sentence">
+                        <p class="sd-sentence">{{ sentence }}</p>
+                        <p>{{ $t(copied ? 'showdown.next_copied' : 'showdown.next') }}</p>
+                        <a href="#connect">{{ $t('showdown.first_time') }} &darr;</a>
+                    </template>
+                    <p v-else>{{ $t('showdown.pick_none') }}</p>
+                </div>
+                <template v-if="sentence">
+                    <button type="button" class="sd-action sd-primary" @click="copy">{{ $t(copied ? 'showdown.copied' : 'showdown.copy_sentence') }}</button>
+                </template>
                 <button type="button" class="sd-action" @click="surprise">{{ $t('showdown.surprise') }}</button>
                 <template v-if="sentence">
-                    <button type="button" class="sd-action" @click="copy">{{ $t(copied ? 'showdown.copied' : 'showdown.copy') }}</button>
                     <button type="button" class="sd-action" @click="picked = []">{{ $t('showdown.clear') }}</button>
                 </template>
             </div>
@@ -39,7 +48,7 @@
             </ol>
         </section>
 
-        <section class="sd-section">
+        <section id="connect" class="sd-section">
             <h2>{{ $t('showdown.play') }}</h2>
             <p>{{ $t('showdown.play_text') }}</p>
             <CodeBlock :code="url" />
@@ -61,7 +70,7 @@
             <h2>{{ $t('showdown.help') }}</h2>
             <template v-for="n in 6" :key="n">
                 <h3>{{ $t(`showdown.q${n}`) }}</h3>
-                <p>{{ $tm(`showdown.h${n}`) }}</p>
+                <p>{{ $tm(`showdown.answer${n}`) }}</p>
             </template>
             <p><router-link to="/privacy">{{ $t('showdown.privacy') }}</router-link></p>
         </section>
@@ -203,8 +212,12 @@ export default {
 .sd-pick.on, .sd-pick.on:hover { border-color: #ff7a1a !important; background: #3a2a1e !important; }
 .sd-choice { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; padding: .9rem 1rem; background: #121a23; border-top: 3px solid #ff7a1a; }
 .sd-choice .sd-face { width: 52px; margin: 0; }
-.sd-choice p { flex: 1 1 14rem; margin: 0; color: #fff; }
+.sd-next { flex: 1 1 14rem; }
+.sd-choice p { margin: 0; color: #fff; }
+.sd-choice .sd-sentence { font-weight: 700; font-size: 1.05rem; }
+.sd-next a { color: #ff7a1a; font-size: .85rem; text-decoration: underline; }
 .sd-action { padding: .5rem .9rem; background: transparent; border: 1px solid #ff7a1a; color: #ff7a1a; font-weight: 700; cursor: pointer; }
 .sd-action:hover { background: #ff7a1a !important; color: #121a23 !important; border-color: #ff7a1a !important; }
+.sd-action.sd-primary { background: #ff7a1a; color: #121a23; }
 .sd-section .sd-rules { margin-top: 2rem; font-size: .85rem; }
 </style>
