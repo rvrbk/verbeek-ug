@@ -47,8 +47,8 @@
     "show": "Ver ejemplo",
     "items": [
       {
-        "headline": "Cobre con dinero móvil sin revisar a mano",
-        "text": "Conectamos el dinero móvil con su web o sistema: cada pago encuentra su pedido y el recibo sale solo.",
+        "headline": "Pagos con dinero móvil que se comprueban solos",
+        "text": "Conectamos el dinero móvil con su web o sistema. Cada pago se asigna al pedido correcto y su cliente recibe el recibo automáticamente.",
         "lines": [
           "Pago recibido del pedido n.º 1042",
           "Pedido marcado como pagado",

@@ -47,8 +47,8 @@
     "show": "Voir l'exemple",
     "items": [
       {
-        "headline": "Encaissez par mobile money sans tout vérifier",
-        "text": "Nous connectons le mobile money à votre site ou votre système : chaque paiement retrouve sa commande et le reçu part tout seul.",
+        "headline": "Des paiements mobile money qui se vérifient tout seuls",
+        "text": "Nous connectons le mobile money à votre site ou votre système. Chaque paiement est associé à la bonne commande et votre client reçoit son reçu automatiquement.",
         "lines": [
           "Paiement reçu pour la commande n° 1042",
           "Commande marquée comme payée",

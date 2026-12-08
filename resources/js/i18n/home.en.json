@@ -47,8 +47,8 @@
     "show": "Show example",
     "items": [
       {
-        "headline": "Get paid by mobile money without the checking",
-        "text": "We connect mobile money to your website or system, so every payment finds its order and the receipt goes out by itself.",
+        "headline": "Mobile money payments that check themselves",
+        "text": "We connect mobile money to your website or system. Each payment is matched to the right order and your customer gets a receipt automatically.",
         "lines": [
           "Payment received for order #1042",
           "Order marked as paid",
