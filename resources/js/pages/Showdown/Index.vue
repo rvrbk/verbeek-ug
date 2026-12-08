@@ -40,13 +40,13 @@
         <section class="sd-section">
             <h2>{{ $t('showdown.play') }}</h2>
             <p>{{ $t('showdown.play_text') }}</p>
-            <pre><code>{{ url }}</code></pre>
+            <CodeBlock :code="url" />
             <p>{{ $t('showdown.claude_web') }}</p>
             <p>{{ $t('showdown.claude_code') }}</p>
-            <pre><code>claude mcp add --transport http showdown {{ url }}</code></pre>
+            <CodeBlock :code="`claude mcp add --transport http showdown ${url}`" />
             <p>{{ $t('showdown.editors') }}</p>
-            <pre><code>{{ cursor }}</code></pre>
-            <pre><code>{{ vscode }}</code></pre>
+            <CodeBlock label="Cursor" :code="cursor" />
+            <CodeBlock label="VS Code" :code="vscode" />
             <h3>{{ $t('showdown.others') }}</h3>
             <p>{{ $t('showdown.others_text') }} {{ $t('showdown.apps_note') }}</p>
             <h3>{{ $t('showdown.try_title') }}</h3>
@@ -91,6 +91,7 @@
 </template>
 
 <script>
+import CodeBlock from '../../components/CodeBlock.vue'
 import ShowdownArena from '../../components/ShowdownArena.vue'
 import { drawAvatar } from '../../showdown/arena'
 
@@ -98,7 +99,7 @@ const url = 'https://verbeek.ug/mcp/showdown'
 
 export default {
     name: 'Showdown',
-    components: { ShowdownArena },
+    components: { CodeBlock, ShowdownArena },
     data() {
         return {
             url,
@@ -165,7 +166,6 @@ export default {
 .sd-section p, .sd-section li { color: #a9b7c6; }
 .sd-steps { list-style: decimal; padding-left: 1.25rem; }
 .sd-prompts { list-style: '→ '; padding-left: 1.25rem; }
-pre { margin: .5rem 0 1.25rem; padding: .9rem 1rem; background: #121a23; border-left: 3px solid #ff7a1a; overflow-x: auto; font-size: .875rem; }
 .sd-score { width: 100%; max-width: 36rem; border-collapse: collapse; text-align: left; }
 .sd-score th, .sd-score td { padding: .5rem; border-bottom: 1px solid #2e3d4f; }
 .sd-face { display: inline-block; width: 40px; vertical-align: middle; margin-right: .6rem; }
