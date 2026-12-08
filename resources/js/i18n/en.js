@@ -106,7 +106,7 @@ export default {
     about: {
         hero_subtitle: 'About Us',
         hero_title: 'Who We Are',
-        hero_description: "We specialize in building smart software solutions that solve real business problems.",
+        hero_description: 'Smart Software for Smart Businesses',
         
         story_title: 'Our Story',
         story_text1: 'With several years of experience in web development, we\'ve worked with businesses to create smart software solutions. Our journey started with a passion for solving problems through technology, and we\'ve since helped numerous clients transform their operations through tailored web applications.',
@@ -128,7 +128,7 @@ export default {
     services: {
         hero_subtitle: 'Services',
         hero_title: 'How We Can Help Your Business',
-        hero_description: 'We build smart software solutions tailored to your business needs.',
+        hero_description: 'Smart Software for Smart Businesses',
         
         cta_text: 'Let\'s discuss which service is right for your business. First consultation is always free.',
         cta_button: 'Get a Free Consultation',
@@ -279,7 +279,6 @@ export default {
         form_description: 'Fill out the form below and we\'ll get back to you within 24 hours.',
         
         connect_title: 'Connect',
-        location: 'Worldwide Service',
         
         success_message: 'Thank you! We will get back to you within 24 hours.'
     },
@@ -301,7 +300,6 @@ export default {
     contact_info: {
         email: 'Email',
         whatsapp: 'WhatsApp',
-        location: 'Worldwide Service',
         linkedin: 'LinkedIn',
         github: 'GitHub'
     },
@@ -366,7 +364,7 @@ export default {
     
     // Footer
     footer: {
-        tagline: 'Smart software solutions for businesses',
+        tagline: 'Smart Software for Smart Businesses',
         copyright: 'All rights reserved.'
     },
     

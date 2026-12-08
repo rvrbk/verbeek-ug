@@ -125,13 +125,6 @@
                                     </svg>
                                     <a :href="bookingUrl" target="_blank" rel="noopener" class="hb-contact-link" @click.prevent="openBooking">{{ $t('common.book_a_call') }}</a>
                                 </div>
-                                <div class="hb-contact-method">
-                                    <svg class="hb-contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    </svg>
-                                    <span class="hb-contact-text">{{ $t('contact.location') }}</span>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -269,7 +262,6 @@ export default {
 .hb-contact-icon { width: 24px; height: 24px; color: var(--hb-accent); }
 .hb-contact-link { color: var(--hb-text-muted); transition: color 0.2s ease; text-decoration: none; }
 .hb-contact-link:hover { color: var(--hb-accent); }
-.hb-contact-text { color: var(--hb-text-muted); }
 .hb-social-links { display: flex; gap: 1rem; margin-top: 2rem; }
 .hb-social-link { color: var(--hb-text-muted); transition: color 0.2s ease; }
 .hb-social-link:hover { color: var(--hb-accent); }

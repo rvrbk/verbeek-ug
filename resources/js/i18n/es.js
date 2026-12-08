@@ -96,7 +96,7 @@ export default {
     about: {
         hero_subtitle: 'Sobre nosotros',
         hero_title: 'Quiénes somos',
-        hero_description: 'Nos especializamos en crear soluciones de software inteligentes que resuelven problemas reales de negocio.',
+        hero_description: 'Software inteligente para empresas inteligentes',
 
         story_title: 'Nuestra historia',
         story_text1: 'Con varios años de experiencia en desarrollo web, hemos trabajado con empresas para crear soluciones de software inteligentes. Nuestro camino empezó con la pasión por resolver problemas con tecnología, y desde entonces hemos ayudado a numerosos clientes a transformar sus operaciones con aplicaciones web a medida.',
@@ -117,7 +117,7 @@ export default {
     services: {
         hero_subtitle: 'Servicios',
         hero_title: 'Cómo podemos ayudar a su negocio',
-        hero_description: 'Creamos soluciones de software inteligentes adaptadas a las necesidades de su negocio.',
+        hero_description: 'Software inteligente para empresas inteligentes',
 
         cta_text: 'Hablemos de qué servicio es el adecuado para su negocio. La primera consulta es siempre gratuita.',
         cta_button: 'Solicitar una consulta gratuita',
@@ -265,7 +265,6 @@ export default {
         form_description: 'Rellene el formulario y le responderemos en un plazo de 24 horas.',
 
         connect_title: 'Conectemos',
-        location: 'Servicio en todo el mundo',
 
         success_message: '¡Gracias! Le responderemos en un plazo de 24 horas.'
     },
@@ -285,7 +284,6 @@ export default {
     contact_info: {
         email: 'Correo electrónico',
         whatsapp: 'WhatsApp',
-        location: 'Servicio en todo el mundo',
         linkedin: 'LinkedIn',
         github: 'GitHub'
     },
@@ -348,7 +346,7 @@ export default {
     },
 
     footer: {
-        tagline: 'Soluciones de software inteligentes para empresas',
+        tagline: 'Software inteligente para empresas inteligentes',
         copyright: 'Todos los derechos reservados.'
     },
 

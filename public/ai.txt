@@ -25,6 +25,7 @@ Email: info@verbeek.ug
 Website: https://verbeek.ug
 
 # Site Description
+Smart Software for Smart Businesses.
 Custom software development for businesses worldwide, with a focus on Africa:
 AI assistants connected to your own systems with MCP, mobile money integration, SMS menus, software that works with bad internet, replacing paper books and Excel, WhatsApp and SMS
 automation, AI solutions and consultancy.

@@ -567,7 +567,6 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-form-label,
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-form-input { color: #fff !important; }
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-contact-card-description,
-.hb-site-wrapper .hb-main .hb-contact-card:hover .hb-contact-text,
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-contact-link { color: var(--slate-300) !important; }
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-contact-icon,
 .hb-site-wrapper .hb-main .hb-contact-card:hover .hb-contact-icon * { color: var(--orange) !important; }

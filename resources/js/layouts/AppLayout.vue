@@ -66,8 +66,10 @@
         <div class="hb-footer-left">
           <p>verbeek.ug</p>
           <p>{{ $t('footer.tagline') }}</p>
-          <p><router-link to="/showdown" class="hb-footer-link">Showdown</router-link></p>
-          <p><router-link to="/privacy" class="hb-footer-link">{{ $t('showdown.privacy') }}</router-link></p>
+          <nav class="hb-footer-links">
+            <router-link to="/showdown" class="hb-footer-link">Showdown</router-link>
+            <router-link to="/privacy" class="hb-footer-link">{{ $t('showdown.privacy') }}</router-link>
+          </nav>
         </div>
         <div class="hb-footer-right">
           <a href="mailto:info@verbeek.ug" class="hb-footer-link">info@verbeek.ug</a>
@@ -479,6 +481,16 @@ export default {
 .hb-footer-left p:first-child {
   color: var(--hb-text);
   font-weight: 500;
+}
+
+.hb-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.875rem;
 }
 
 .hb-footer-right {

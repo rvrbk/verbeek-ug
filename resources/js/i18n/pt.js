@@ -96,7 +96,7 @@ export default {
     about: {
         hero_subtitle: 'Sobre nós',
         hero_title: 'Quem somos',
-        hero_description: 'Especializamo-nos em criar soluções de software inteligentes que resolvem problemas reais de negócio.',
+        hero_description: 'Software inteligente para empresas inteligentes',
 
         story_title: 'A nossa história',
         story_text1: 'Com vários anos de experiência em desenvolvimento web, trabalhámos com empresas para criar soluções de software inteligentes. O nosso percurso começou com a paixão por resolver problemas através da tecnologia, e desde então ajudámos muitos clientes a transformar as suas operações com aplicações web à medida.',
@@ -117,7 +117,7 @@ export default {
     services: {
         hero_subtitle: 'Serviços',
         hero_title: 'Como podemos ajudar o seu negócio',
-        hero_description: 'Criamos soluções de software inteligentes adaptadas às necessidades do seu negócio.',
+        hero_description: 'Software inteligente para empresas inteligentes',
 
         cta_text: 'Vamos ver que serviço é o certo para o seu negócio. A primeira consulta é sempre gratuita.',
         cta_button: 'Pedir uma consulta gratuita',
@@ -265,7 +265,6 @@ export default {
         form_description: 'Preencha o formulário abaixo e responderemos no prazo de 24 horas.',
 
         connect_title: 'Vamos ligar-nos',
-        location: 'Serviço em todo o mundo',
 
         success_message: 'Obrigado! Responderemos no prazo de 24 horas.'
     },
@@ -285,7 +284,6 @@ export default {
     contact_info: {
         email: 'E-mail',
         whatsapp: 'WhatsApp',
-        location: 'Serviço em todo o mundo',
         linkedin: 'LinkedIn',
         github: 'GitHub'
     },
@@ -348,7 +346,7 @@ export default {
     },
 
     footer: {
-        tagline: 'Soluções de software inteligentes para empresas',
+        tagline: 'Software inteligente para empresas inteligentes',
         copyright: 'Todos os direitos reservados.'
     },
 

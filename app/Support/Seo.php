@@ -13,6 +13,13 @@ class Seo
     public const SITE = 'https://verbeek.ug';
     public const NAME = 'verbeek.ug software solutions';
 
+    private const SLOGANS = [
+        'en' => 'Smart Software for Smart Businesses',
+        'fr' => 'Des logiciels intelligents pour des entreprises intelligentes',
+        'es' => 'Software inteligente para empresas inteligentes',
+        'pt' => 'Software inteligente para empresas inteligentes',
+    ];
+
     private const IMAGE_ALT = 'verbeek.ug: let AI take the busywork out of your business, plus mobile money, SMS menus and software for bad internet. Software for businesses worldwide, with a focus on Africa.';
 
     /** Languages: English has no URL prefix, the others live under /fr, /es and /pt. */
@@ -278,7 +285,13 @@ class Seo
 
         $file = resource_path('js/pages/' . (self::SOURCES[str_starts_with($key, 'blog/') ? 'blog' : $key] ?? self::SOURCES['']));
 
-        return date('Y-m-d', is_file($file) ? filemtime($file) : time());
+        $files = [$file];
+
+        if ($key === 'about' || $key === 'services') {
+            $files = [$file, ...array_map(fn ($lang) => resource_path('js/i18n/' . $lang . '.js'), self::LANGS)];
+        }
+
+        return date('Y-m-d', is_file($file) ? max(array_map('filemtime', $files)) : time());
     }
 
     /** Sitemap entries: [url, lastmod, changefreq, priority, alternates]. Every page is listed once per language. */
@@ -317,6 +330,7 @@ class Seo
             '@id' => self::SITE . '/#organization',
             'name' => self::NAME,
             'alternateName' => 'verbeek.ug',
+            'slogan' => self::SLOGANS[$lang],
             'description' => 'AI connected to your own systems with MCP, custom software, business automation, community platforms and consultancy for businesses worldwide, with a focus on Africa.',
             'url' => self::SITE,
             'logo' => self::SITE . '/logo.png',

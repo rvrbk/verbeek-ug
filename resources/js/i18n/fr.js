@@ -96,7 +96,7 @@ export default {
     about: {
         hero_subtitle: 'À propos de nous',
         hero_title: 'Qui nous sommes',
-        hero_description: 'Nous sommes spécialisés dans la création de solutions logicielles intelligentes qui résolvent de vrais problèmes d\'entreprise.',
+        hero_description: 'Des logiciels intelligents pour des entreprises intelligentes',
 
         story_title: 'Notre histoire',
         story_text1: 'Forts de plusieurs années d\'expérience en développement web, nous avons travaillé avec des entreprises pour créer des solutions logicielles intelligentes. Notre parcours est né d\'une passion pour résoudre des problèmes grâce à la technologie, et nous avons depuis aidé de nombreux clients à transformer leurs activités grâce à des applications web sur mesure.',
@@ -117,7 +117,7 @@ export default {
     services: {
         hero_subtitle: 'Services',
         hero_title: 'Comment nous pouvons aider votre entreprise',
-        hero_description: 'Nous créons des solutions logicielles intelligentes adaptées aux besoins de votre entreprise.',
+        hero_description: 'Des logiciels intelligents pour des entreprises intelligentes',
 
         cta_text: 'Voyons quel service convient à votre entreprise. La première consultation est toujours gratuite.',
         cta_button: 'Obtenir une consultation gratuite',
@@ -265,7 +265,6 @@ export default {
         form_description: 'Remplissez le formulaire ci-dessous et nous vous répondrons sous 24 heures.',
 
         connect_title: 'Restons en contact',
-        location: 'Service dans le monde entier',
 
         success_message: 'Merci ! Nous vous répondrons sous 24 heures.'
     },
@@ -285,7 +284,6 @@ export default {
     contact_info: {
         email: 'E-mail',
         whatsapp: 'WhatsApp',
-        location: 'Service dans le monde entier',
         linkedin: 'LinkedIn',
         github: 'GitHub'
     },
@@ -348,7 +346,7 @@ export default {
     },
 
     footer: {
-        tagline: 'Des solutions logicielles intelligentes pour les entreprises',
+        tagline: 'Des logiciels intelligents pour des entreprises intelligentes',
         copyright: 'Tous droits réservés.'
     },
 
