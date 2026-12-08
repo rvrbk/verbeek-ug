@@ -182,7 +182,7 @@ class ShowdownGameTest extends TestCase
     {
         $match = ShowdownMatch::factory()->create();
 
-        $this->get('/fr/showdown')->assertOk()->assertSee('Showdown : duels', false)->assertSee('og-showdown.jpg', false)->assertSee('VideoGame', false);
+        $this->get('/fr/showdown')->assertOk()->assertSee('Showdown : duels', false)->assertSee('og-showdown.jpg?v=2', false)->assertSee('VideoGame', false);
         $this->get('/showdown/match/'.$match->code)->assertOk()->assertSee('Cleopatra vs Sherlock Holmes', false)->assertSee('noindex', false);
         $this->get('/sitemap.xml')->assertSee('https://verbeek.ug/pt/showdown', false)->assertDontSee('showdown/match', false);
     }

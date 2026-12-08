@@ -54,7 +54,7 @@ class Roster
         'The Hulk' => ['comic', 'human', 'green', 'short', 'black', 'none', 'none', 'none', 'purple'],
         'Asterix' => ['comic', 'human', 'light', 'short', 'blonde', 'helmet', 'mustache', 'none', 'black'],
         'Tintin' => ['comic', 'human', 'light', 'spiky', 'orange', 'none', 'none', 'none', 'blue'],
-        'Catwoman' => ['comic', 'human', 'light', 'none', 'black', 'cowl', 'none', 'mask', 'black'],
+        'Catwoman' => ['comic', 'human', 'light', 'long', 'black', 'cowl', 'none', 'mask', 'black'],
     ];
 
     /** How each of them really thinks and talks, for whoever writes their lines. */

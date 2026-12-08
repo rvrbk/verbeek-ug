@@ -16,7 +16,7 @@
                 <h3>{{ $t(`showdown.cat_${group.category}`) }}</h3>
                 <div class="sd-roster">
                     <button v-for="fighter in group.fighters" :key="fighter.key" type="button" class="sd-pick" :class="{ on: picked.includes(fighter.name) }" :aria-pressed="picked.includes(fighter.name)" @click="toggle(fighter.name)">
-                        <span class="sd-face sd-face-large" v-html="avatar(fighter.look)"></span>
+                        <span class="sd-face sd-face-large sd-portrait" v-html="avatar(fighter.look)"></span>
                         {{ fighter.name }}
                     </button>
                 </div>
@@ -65,7 +65,7 @@
                 <tbody>
                     <tr v-for="(row, i) in scoreboard" :key="row.key">
                         <td>{{ i + 1 }}</td>
-                        <td><span class="sd-face" v-html="avatar(row.look)"></span>{{ row.name }}</td>
+                        <td><span class="sd-face sd-portrait" v-html="avatar(row.look)"></span>{{ row.name }}</td>
                         <td>{{ row.wins }}</td>
                         <td>{{ row.losses }}</td>
                     </tr>
@@ -79,7 +79,7 @@
             <div v-else class="sd-replays">
                 <router-link v-for="match in matches" :key="match.code" :to="`/showdown/match/${match.code}`" class="sd-card">
                     <span class="sd-pair">
-                        <span v-for="(fighter, i) in match.fighters" :key="i" class="sd-face sd-face-large" v-html="avatar(fighter.look)"></span>
+                        <span v-for="(fighter, i) in match.fighters" :key="i" class="sd-face sd-face-large sd-portrait" :class="{ 'sd-cool': i === 1 }" v-html="avatar(fighter.look)"></span>
                     </span>
                     <strong>{{ match.fighters[0].name }} vs {{ match.fighters[1].name }}</strong>
                     <span v-if="match.topic">{{ match.topic }}</span>

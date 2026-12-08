@@ -55,12 +55,19 @@ function ears(species, skin) {
 }
 
 function muzzle(species) {
-    if (species === 'duck') return `<ellipse cx="60" cy="77" rx="22" ry="8" fill="#f29f2e"/>`
-    if (['mouse', 'cat', 'dog', 'bear', 'rabbit'].includes(species)) return `<ellipse cx="60" cy="76" rx="19" ry="14" fill="#f3e3d3"/><ellipse cx="60" cy="68" rx="6" ry="4" fill="${INK}"/>`
-    return `<path d="M60 62q4 9-3 9" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2" stroke-linecap="round"/>`
+    if (species === 'duck') return `<path d="M36 74Q60 66 84 74Q76 90 60 89Q44 90 36 74Z" fill="#f29f2e"/><path d="M40 77Q60 82 80 77" fill="none" stroke-width="1.8"/>`
+    if (['mouse', 'cat', 'dog', 'bear', 'rabbit'].includes(species)) return `<ellipse cx="60" cy="78" rx="19" ry="14" fill="#f3e3d3"/><path d="M52 67Q60 63 68 67Q66 74 60 74Q54 74 52 67Z" fill="${INK}"/>`
+    return `<path d="M62 58L66 71Q62 75 56 73" fill="none" stroke-width="2.2"/><path d="M62 60L66 71L61 73Z" fill="#000" opacity=".22" stroke="none"/>`
 }
 
-/** An SVG avatar built from a look (see App\Support\Showdown\Look). Unknown values draw nothing. */
+/* Cel shading: flat, hard-edged shadows on the side away from the light, no gradients. */
+const shade = (d, opacity = 0.26) => `<path d="${d}" fill="#000" opacity="${opacity}" stroke="none"/>`
+const gleam = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".4"/>`
+
+/**
+ * An SVG avatar built from a look (see App\Support\Showdown\Look), inked and cel shaded like
+ * the poster art of open-world crime games. Unknown values draw nothing.
+ */
 export function drawAvatar(look = {}) {
     const skin = SKIN[look.skin] ?? SKIN.light
     const hair = HAIR[look.hair_color] ?? HAIR.brown
@@ -68,41 +75,61 @@ export function drawAvatar(look = {}) {
     const species = look.species
     const animal = species && species !== 'human'
     const dark = look.skin === 'black' || look.eyewear === 'mask'
-    const eye = (x) => `<circle cx="${x}" cy="58" r="6" fill="#fff"/><circle cx="${x + (x < 60 ? 1 : -1)}" cy="59" r="3.2" fill="${INK}"/>`
-    const eyewear = {
-        glasses: `<g fill="none" stroke="${INK}" stroke-width="2.5"><circle cx="48" cy="58" r="10"/><circle cx="72" cy="58" r="10"/><path d="M58 58h4"/></g>`,
-        monocle: `<g fill="none" stroke="#f6c445" stroke-width="2.5"><circle cx="72" cy="58" r="10"/><path d="M80 65L86 100" stroke-width="1.5"/></g>`,
-        shades: `<path d="M35 52H85L82 66Q72 70 63 62H57Q48 70 38 66Z" fill="${INK}"/>`,
-        eyepatch: `<path d="M33 46L87 66" stroke="${INK}" stroke-width="2.5"/><ellipse cx="72" cy="59" rx="10" ry="9" fill="${INK}"/>`,
-    }[look.eyewear] ?? ''
-    const mask = look.eyewear === 'mask' ? `<path d="M33 50Q46 44 60 53Q74 44 87 50Q88 66 76 68Q66 68 60 61Q54 68 44 68Q32 66 33 50Z" fill="${INK}"/>` : ''
-    const mouthColor = dark && look.eyewear !== 'mask' ? '#eef0f2' : INK
-    const facial = {
-        beard: `<path d="M34 66Q38 118 60 118Q82 118 86 66Q76 78 70 76Q60 70 50 76Q44 78 34 66Z" fill="${hair}"/>`,
-        mustache: `<path d="M60 74Q50 68 40 80Q52 84 60 77Q68 84 80 80Q70 68 60 74Z" fill="${hair}"/>`,
-        goatee: `<path d="M50 90Q60 86 70 90Q68 104 60 108Q52 104 50 90Z" fill="${hair}"/>`,
-    }[look.facial_hair] ?? ''
-    const head = species === 'robot'
-        ? `<rect x="31" y="30" width="58" height="62" rx="12" fill="${skin}" stroke="#8d97a6" stroke-width="3"/>`
-        : `<ellipse cx="60" cy="62" rx="28" ry="32" fill="${skin}"/>`
+    const line = dark && look.eyewear !== 'mask' ? '#eef0f2' : INK
+    const shirt = look.outfit === 'white' ? '#3b3f4a' : '#eeeae0'
+    // Long and tied-up styles without facial hair get a tapered chin, fine brows and painted lips
+    const soft = !animal && look.facial_hair === 'none' && ['long', 'bob', 'bun', 'curly'].includes(look.hair)
 
-    return `<svg viewBox="0 -6 120 146" aria-hidden="true">
-<g class="sd-bob">
+    // Narrowed eyes under a heavy lid
+    const eye = (x, flip) => `<g transform="translate(${x} 59) scale(${flip} 1)"><path d="M-9 0Q-1 -7 9 -1Q2 6 -9 0Z" fill="#fff" stroke-width="1.4"/><circle cx="1" cy="-.5" r="3.1" fill="${INK}" stroke="none"/><circle cx="2.2" cy="-1.8" r="1" fill="#fff" stroke="none"/><path d="M-10 -1Q-1 -8 10 -2" fill="none" stroke-width="2.8"/></g>`
+    const browColor = ['white', 'grey', 'blonde'].includes(look.hair_color) ? hair : INK
+    const brows = animal && species !== 'alien' ? '' : soft ? `<path d="M38 49Q46 44 56 50M82 49Q74 44 64 50" fill="none" stroke="${browColor}" stroke-width="2.4"/>` : `<path d="M37 49L56 53L55 49L39 45Z M83 49L64 53L65 49L81 45Z" fill="${browColor}" stroke-width="1"/>`
+
+    const eyewear = {
+        glasses: `<g fill="none" stroke="${INK}" stroke-width="3"><path d="M37 53H56L54 65Q46 69 39 64Z M64 53H83L81 64Q74 69 66 65Z M56 55H64"/></g>`,
+        monocle: `<g fill="none" stroke="#f6c445" stroke-width="2.8"><circle cx="72" cy="59" r="11"/><path d="M80 67L86 104" stroke-width="1.6"/></g>`,
+        shades: `<path d="M34 51H86L84 63Q74 72 64 61H56Q46 72 36 63Z" fill="${INK}"/>${gleam('M40 55L52 55M68 55L80 55')}`,
+        eyepatch: `<path d="M32 45L88 67" stroke="${INK}" stroke-width="3"/><path d="M62 52L83 55L80 66Q72 71 64 65Z" fill="${INK}"/>`,
+    }[look.eyewear] ?? ''
+    const mask = look.eyewear === 'mask' ? `<path d="M32 49Q46 43 60 53Q74 43 88 49Q89 66 76 69Q66 69 60 62Q54 69 44 69Q31 66 32 49Z" fill="${INK}"/>` : ''
+    const facial = {
+        beard: `<path d="M33 66Q36 112 60 120Q84 112 87 66L76 78Q60 70 44 78Z" fill="${hair}"/>${shade('M87 66Q84 112 60 120Q76 100 76 78Z')}`,
+        mustache: `<path d="M60 74Q50 69 39 82Q51 83 60 78Q69 83 81 82Q70 69 60 74Z" fill="${hair}"/>`,
+        goatee: `<path d="M49 90Q60 86 71 90L66 105L60 110L54 105Z" fill="${hair}"/>`,
+    }[look.facial_hair] ?? ''
+
+    const head = species === 'robot'
+        ? `<path d="M31 40L40 30H80L89 40V82L78 94H42L31 82Z" fill="${skin}"/>${shade('M76 30H80L89 40V82L78 94H66Q80 70 76 30Z')}`
+        : animal
+            ? `<ellipse cx="60" cy="62" rx="29" ry="32" fill="${skin}"/>${shade('M72 33Q89 44 89 62Q89 86 64 94Q80 74 72 33Z')}`
+            : soft
+            ? `<path d="M33 49C33 24 87 24 87 49Q87 72 76 85Q68 95 60 96Q52 95 44 85Q33 72 33 49Z" fill="${skin}"/>${shade('M75 32Q87 38 87 49Q87 72 76 85Q68 95 60 96Q76 82 78 62Q80 44 75 32Z')}${gleam('M39 66Q41 74 45 79')}`
+            // A hard jaw and a square chin
+            : `<path d="M32 49C32 24 88 24 88 49L87 69L80 84L69 96H51L40 84L33 69Z" fill="${skin}"/>${shade('M75 32Q88 38 88 49L87 69L80 84L69 96H62L74 81Q80 60 75 32Z')}${gleam('M38 66L42 78')}`
+
+    return `<svg viewBox="0 -12 120 152" aria-hidden="true">
+<g class="sd-bob" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
 ${animal ? '' : HAIR_BACK[look.hair]?.(hair) ?? ''}
-<path d="M18 140Q20 98 46 92H74Q100 98 102 140Z" fill="${outfit}"/>
-<path d="M46 92L60 108L74 92Z" fill="${skin}"/>
+<path d="M47 80H73L75 104H45Z" fill="${skin}"/>${shade('M47 86Q60 102 73 86V80H47Z', 0.34)}
+<path d="M2 142Q5 108 33 100L46 94L60 116L74 94L87 100Q115 108 118 142Z" fill="${outfit}"/>
+${shade('M74 94L87 100Q115 108 118 142H90Q96 114 74 94Z')}
+<path d="M46 94L60 122L74 94L66 98L60 106L54 98Z" fill="${shirt}"/>
+<path d="M46 94L60 122L44 118L48 110L36 102Z M74 94L60 122L76 118L72 110L84 102Z" fill="${outfit}"/>
+${shade('M46 94L60 122L44 118L48 110L36 102Z M74 94L60 122L76 118L72 110L84 102Z', 0.18)}
+${gleam('M14 134Q17 114 32 107')}
 ${ears(species, skin)}
 ${head}
 ${animal ? '' : HAIR_FRONT[look.hair]?.(hair) ?? ''}
 ${mask}
-<g class="sd-eyes">${eye(48)}${eye(72)}</g>
-<g class="sd-ko" stroke="${mouthColor}" stroke-width="3" stroke-linecap="round"><path d="M43 53l10 10M53 53l-10 10M67 53l10 10M77 53l-10 10"/></g>
+<g class="sd-eyes">${eye(47, 1)}${eye(73, -1)}</g>
+${brows}
+<g class="sd-ko" stroke="${line}" stroke-width="3.4"><path d="M42 54l11 10M53 54l-11 10M67 54l11 10M78 54l-11 10"/></g>
 ${muzzle(species)}
 ${facial}
-<path class="sd-mouth sd-calm" d="M50 82Q60 86 70 82" fill="none" stroke="${mouthColor}" stroke-width="3" stroke-linecap="round"/>
-<ellipse class="sd-mouth sd-talk" cx="60" cy="83" rx="8" ry="6" fill="#5c1f24"/>
-<path class="sd-mouth sd-hurt" d="M49 86Q60 77 71 86" fill="none" stroke="${mouthColor}" stroke-width="3" stroke-linecap="round"/>
-<path class="sd-mouth sd-win" d="M46 79Q60 98 74 79Z" fill="#5c1f24"/>
+${soft ? `<path class="sd-mouth sd-calm" d="M50 83Q55 79 60 82Q65 79 71 81Q66 90 59 89Q53 89 50 83Z" fill="#b83a4b" stroke-width="1.8"/>` : `<path class="sd-mouth sd-calm" d="M49 84Q59 86 72 80" fill="none" stroke="${line}" stroke-width="3"/>`}
+<path class="sd-mouth sd-talk" d="M49 80Q60 77 71 79Q68 91 59 91Q52 90 49 80Z" fill="#4a1519"/>
+<path class="sd-mouth sd-hurt" d="M48 88Q60 78 72 86" fill="none" stroke="${line}" stroke-width="3.2"/>
+<g class="sd-mouth sd-win"><path d="M45 79Q60 84 76 77Q72 93 59 94Q49 92 45 79Z" fill="#fff"/><path d="M48 85Q60 89 73 83" fill="none" stroke-width="1.4"/></g>
 ${eyewear}
 ${HEADWEAR[look.headwear]?.(hair, outfit) ?? ''}
 </g></svg>`
@@ -144,7 +171,7 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
     sides.forEach((side, i) => {
         const fighter = match.fighters[i]
         const box = element('div', `sd-fighter sd-${side}`)
-        const avatar = element('div', 'sd-avatar')
+        const avatar = element('div', 'sd-avatar sd-portrait')
         avatar.innerHTML = drawAvatar(fighter.look)
         const bar = element('div', 'sd-hp')
         bar.setAttribute('role', 'meter')
