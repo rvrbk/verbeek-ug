@@ -395,13 +395,13 @@
         },
         "business-process-monitoring": {
             "card_title": "Gestione y supervise los procesos de su negocio",
-            "summary": "Una herramienta para gestionar y ver los procesos propios de su empresa: procedimientos, tareas y plazos en un solo lugar, con comprobaciones y alertas sobre aquello de lo que dependen. Construimos solo lo que su negocio necesita.",
+            "summary": "Una sola herramienta para el funcionamiento de su negocio: procedimientos, tareas, comprobaciones y alertas, y si las necesita horas y facturas, al alcance de su asistente de IA.",
             "seo": {
                 "title": "Software de gestión de procesos de negocio, Lore | verbeek.ug",
-                "description": "Lore es un software para gestionar y ver los procesos de su empresa: procedimientos, tareas, plazos, alertas y páginas de estado, a medida de su negocio."
+                "description": "Lore, la navaja suiza de sus procesos: tareas, comprobaciones, alertas, horas y facturas, utilizable desde Claude y a medida de su negocio."
             },
             "h1": "Gestione y vea cómo funciona su negocio, en un solo lugar",
-            "lead": "La mayoría de las pequeñas empresas funcionan con procesos repartidos entre distintas herramientas, bandejas de entrada y cabezas. Lore es una herramienta para gestionar y ver los procesos propios de su empresa: reúne procedimientos, tareas y plazos en un solo lugar, vigila aquello de lo que dependen y le avisa en cuanto uno falla. Lo adaptamos a su negocio.",
+            "lead": "La mayoría de las pequeñas empresas funcionan con procesos repartidos entre distintas herramientas, bandejas de entrada y cabezas. Lore es su navaja suiza: reúne procedimientos, tareas y plazos en un solo lugar, vigila aquello de lo que dependen, le avisa en cuanto uno falla y también puede llevar horas, facturas y contabilidad. Conéctelo a Claude y podrá pedir las cosas en un chat. Lo adaptamos a su negocio.",
             "problem": {
                 "paragraphs": [
                     "Un negocio funciona con muchos procesos pequeños: el sitio web que recibe los pedidos, el servidor que lo sostiene, el certificado y el dominio que hay que renovar, la publicación del viernes, el seguimiento prometido a un cliente. Cada uno vive en una herramienta distinta, en una bandeja de entrada distinta o en la cabeza de alguien.",
@@ -440,6 +440,14 @@
                         "text": "Inicie un análisis posterior (post-mortem) de una incidencia con lo que Lore ya sabe rellenado, y consérvelo en la base de conocimiento junto a sus procedimientos, para que el próximo problema se resuelva más rápido."
                     },
                     {
+                        "title": "Llevar la administración junto al trabajo",
+                        "text": "Registre las horas trabajadas, conviértalas en un borrador de factura y anote ingresos y gastos en la misma herramienta. Nuestra propia configuración lleva contabilidad por partida doble para un autónomo neerlandés; la suya seguiría sus propias reglas."
+                    },
+                    {
+                        "title": "Pedirlo a su asistente de IA",
+                        "text": "Lore tiene un servidor MCP, así que se conecta a claude.ai iniciando sesión. Después pida en un chat normal registrar horas, preparar un borrador de factura, crear un recordatorio, añadir una tarea o guardar una decisión como página."
+                    },
+                    {
                         "title": "Añadir solo las herramientas que necesita",
                         "text": "Alrededor de la supervisión elige entre el resto: un tablero de tareas con tareas recurrentes, recordatorios y un resumen matutino, despliegues, analítica de visitas, una página de reservas, una base de conocimiento. Una tienda, una escuela y un equipo de software necesitan combinaciones distintas, así que construimos la suya."
                     }
@@ -453,6 +461,7 @@
                     "Comprobaciones programadas, por ejemplo disponibilidad, salud del servidor, caducidad de certificados y dominios, o sus propias reglas de negocio",
                     "Alertas por Telegram y en la aplicación, con incidencias agrupadas para que no le saturen",
                     "Una base de conocimiento en Markdown con historial de revisiones, etiquetas y búsqueda, para procedimientos y análisis posteriores",
+                    "Un servidor MCP con inicio de sesión OAuth, para que un asistente de IA como Claude pueda leer y actualizar su espacio de trabajo",
                     "Funciona en su propio servidor con PostgreSQL y copias de seguridad diarias de la base de datos, para que sus datos sigan siendo suyos"
                 ]
             },
@@ -480,6 +489,14 @@
                 {
                     "q": "¿Pueden mis clientes ver si mi servicio está en línea?",
                     "a": "Sí, si lo desea. Puede activar una página de estado pública por servicio. Solo muestra si está en línea y su historial reciente."
+                },
+                {
+                    "q": "¿Puedo usar Lore desde Claude?",
+                    "a": "Sí. Lore tiene un servidor MCP al que claude.ai se conecta después de que usted inicie sesión. Desde un chat puede trabajar con páginas, el tablero de tareas, recordatorios, horas, facturas, contabilidad y archivos."
+                },
+                {
+                    "q": "¿Hace facturación y contabilidad?",
+                    "a": "El nuestro sí: registro de horas, facturas en borrador y numeradas, y contabilidad por partida doble para un autónomo neerlandés. Lore no envía las facturas por usted. Las normas fiscales cambian según el país, así que revisamos las suyas antes de construir nada."
                 },
                 {
                     "q": "¿Es Lore un producto al que puedo suscribirme?",

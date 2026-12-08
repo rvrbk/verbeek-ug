@@ -395,13 +395,13 @@
         },
         "business-process-monitoring": {
             "card_title": "Gérez et surveillez vos processus d'entreprise",
-            "summary": "Un outil pour gérer et visualiser les processus propres à votre entreprise : procédures, tâches et échéances au même endroit, avec vérifications et alertes sur ce dont ils dépendent. Nous ne construisons que ce dont votre entreprise a besoin.",
+            "summary": "Un seul outil pour le fonctionnement de votre entreprise : procédures, tâches, vérifications et alertes, et au besoin heures et factures, à portée de votre assistant IA.",
             "seo": {
                 "title": "Logiciel de gestion des processus d'entreprise, Lore | verbeek.ug",
-                "description": "Lore est un logiciel pour gérer et visualiser les processus de votre entreprise : procédures, tâches, échéances, alertes et pages de statut, sur mesure."
+                "description": "Lore, le couteau suisse de vos processus : tâches, vérifications, alertes, heures et factures, utilisable depuis Claude, sur mesure."
             },
             "h1": "Gérez et visualisez le fonctionnement de votre entreprise, au même endroit",
-            "lead": "La plupart des petites entreprises fonctionnent avec des processus dispersés entre plusieurs outils, boîtes mail et têtes. Lore est un outil pour gérer et visualiser les processus propres à votre entreprise : il réunit procédures, tâches et échéances au même endroit, surveille ce dont ils dépendent et vous alerte dès que l'un d'eux échoue. Nous l'adaptons à votre entreprise.",
+            "lead": "La plupart des petites entreprises fonctionnent avec des processus dispersés entre plusieurs outils, boîtes mail et têtes. Lore est leur couteau suisse : il réunit procédures, tâches et échéances au même endroit, surveille ce dont ils dépendent, vous alerte dès que l'un d'eux échoue et peut aussi gérer les heures, les factures et la comptabilité. Reliez-le à Claude et vous pouvez tout demander dans une conversation. Nous l'adaptons à votre entreprise.",
             "problem": {
                 "paragraphs": [
                     "Une entreprise fonctionne grâce à de nombreux petits processus : le site web qui prend les commandes, le serveur qui le fait tourner, le certificat et le domaine à renouveler, la mise en production de vendredi, le suivi promis à un client. Chacun vit dans un outil différent, une boîte mail différente ou dans la tête de quelqu'un.",
@@ -440,6 +440,14 @@
                         "text": "Lancez un post-mortem pour un incident avec ce que Lore sait déjà prérempli, et gardez-le dans la base de connaissances à côté de vos procédures, pour que le prochain problème soit réglé plus vite."
                     },
                     {
+                        "title": "Garder l'administratif près du travail",
+                        "text": "Notez les heures travaillées, transformez-les en brouillon de facture et enregistrez recettes et dépenses dans le même outil. Notre propre configuration tient une comptabilité en partie double pour une entreprise individuelle néerlandaise ; la vôtre suivrait vos propres règles."
+                    },
+                    {
+                        "title": "Demander à votre assistant IA",
+                        "text": "Lore dispose d'un serveur MCP : vous le reliez à claude.ai en vous connectant. Demandez ensuite, dans une simple conversation, de noter des heures, préparer un brouillon de facture, créer un rappel, ajouter une tâche ou consigner une décision dans une page."
+                    },
+                    {
                         "title": "Ajouter seulement les outils dont vous avez besoin",
                         "text": "Autour du suivi, vous choisissez parmi le reste : un tableau de tâches avec tâches récurrentes, des rappels et un résumé du matin, des déploiements, des statistiques de visites, une page de réservation, une base de connaissances. Une boutique, une école et une équipe de développement n'ont pas besoin du même assortiment, alors nous construisons le vôtre."
                     }
@@ -453,6 +461,7 @@
                     "Des vérifications planifiées, par exemple disponibilité, santé du serveur, expiration des certificats et des domaines, ou vos propres règles métier",
                     "Des alertes par Telegram et dans l'application, avec des incidents regroupés pour que vous ne soyez pas submergé",
                     "Une base de connaissances en Markdown avec historique des révisions, étiquettes et recherche, pour les procédures et les post-mortems",
+                    "Un serveur MCP avec connexion OAuth, pour qu'un assistant IA comme Claude puisse lire et mettre à jour votre espace de travail",
                     "Fonctionne sur votre propre serveur avec PostgreSQL et des sauvegardes quotidiennes de la base de données, pour que vos données restent les vôtres"
                 ]
             },
@@ -480,6 +489,14 @@
                 {
                     "q": "Mes clients peuvent-ils voir si mon service est en ligne ?",
                     "a": "Oui, si vous le souhaitez. Vous pouvez activer une page de statut publique par service. Elle n'indique que s'il est en ligne et son historique récent."
+                },
+                {
+                    "q": "Puis-je utiliser Lore depuis Claude ?",
+                    "a": "Oui. Lore dispose d'un serveur MCP auquel claude.ai se connecte après votre authentification. Depuis une conversation, vous travaillez avec les pages, le tableau de tâches, les rappels, les heures, les factures, la comptabilité et les fichiers."
+                },
+                {
+                    "q": "Gère-t-il la facturation et la comptabilité ?",
+                    "a": "Le nôtre, oui : suivi des heures, factures en brouillon puis numérotées, et comptabilité en partie double pour une entreprise individuelle néerlandaise. Lore n'envoie pas les factures à votre place. Les règles fiscales varient d'un pays à l'autre, nous examinons donc les vôtres avant de construire quoi que ce soit."
                 },
                 {
                     "q": "Lore est-il un produit auquel je peux m'abonner ?",

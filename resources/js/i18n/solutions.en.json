@@ -395,13 +395,13 @@
         },
         "business-process-monitoring": {
             "card_title": "Manage and monitor your business processes",
-            "summary": "A tool to manage and view your company's own processes: procedures, tasks and deadlines in one place, with checks and alerts on what they depend on. We build only what your business needs.",
+            "summary": "One tool for how your business runs: procedures, tasks, checks and alerts, plus hours and invoices if you need them, within reach of your AI assistant.",
             "seo": {
                 "title": "Business Process Management Software, Lore | verbeek.ug",
-                "description": "Lore is software to manage and view your company's own processes: procedures, tasks, deadlines, checks, alerts and status pages, tailored to your business."
+                "description": "Lore is a Swiss Army knife for your business processes: tasks, checks, alerts, hours and invoices, usable from Claude, tailored to your business."
             },
             "h1": "Manage and see how your business runs, in one place",
-            "lead": "Most small businesses run on processes that live in different tools, inboxes and heads. Lore is a tool to manage and view your company's own processes: it keeps procedures, tasks and deadlines in one place, watches the things those processes depend on, and alerts you the moment one fails. We tailor it to your business.",
+            "lead": "Most small businesses run on processes that live in different tools, inboxes and heads. Lore is a Swiss Army knife for them: it keeps procedures, tasks and deadlines in one place, watches the things those processes depend on, alerts you the moment one fails, and can handle hours, invoices and bookkeeping too. Connect it to Claude and you can ask for things in a chat. We tailor it to your business.",
             "problem": {
                 "paragraphs": [
                     "A business runs on many small processes: the website that takes orders, the server behind it, the certificate and domain that must be renewed, the release that goes out on Friday, the follow-up someone promised a customer. Each one lives in a different tool, a different inbox or somebody's head.",
@@ -440,6 +440,14 @@
                         "text": "Start a post-mortem for an incident with what Lore already knows filled in, and keep it in the knowledge base next to your procedures, so the next problem is faster to fix."
                     },
                     {
+                        "title": "Keep the admin next to the work",
+                        "text": "Log the hours you worked, turn them into a draft invoice and book income and expenses in the same tool. Our own setup does double-entry bookkeeping for a Dutch sole proprietorship; yours would follow your own rules."
+                    },
+                    {
+                        "title": "Ask your AI assistant",
+                        "text": "Lore has an MCP server, so you can connect it to claude.ai by signing in. Then ask in a normal chat to log hours, prepare a draft invoice, set a reminder, add a task or write down a decision as a page."
+                    },
+                    {
                         "title": "Add only the tools you need",
                         "text": "Around the monitoring you pick from the rest: a task board with recurring tasks, reminders and a morning digest, deploys, visitor analytics, a booking page, a knowledge base. A shop, a school and a software team need different mixes, so we build yours."
                     }
@@ -453,6 +461,7 @@
                     "Scheduled checks, for example uptime, server health, certificate and domain expiry, or your own business rules",
                     "Alerts by Telegram and in the app, with incidents grouped so you are not spammed",
                     "A Markdown knowledge base with revision history, tags and search for procedures and post-mortems",
+                    "An MCP server with OAuth sign-in, so an AI assistant such as Claude can read and update your workspace",
                     "Runs on your own server with PostgreSQL and daily database backups, so your data stays yours"
                 ]
             },
@@ -480,6 +489,14 @@
                 {
                     "q": "Can my customers see whether my service is up?",
                     "a": "Yes, if you want that. You can switch on a public status page per service. It shows only whether it is up and its recent history."
+                },
+                {
+                    "q": "Can I use Lore from Claude?",
+                    "a": "Yes. Lore has an MCP server that claude.ai connects to after you sign in. From a chat you can work with pages, the task board, reminders, hours, invoices, bookkeeping and files."
+                },
+                {
+                    "q": "Does it do invoicing and bookkeeping?",
+                    "a": "Ours does: hour registration, draft and numbered invoices, and double-entry bookkeeping for a Dutch sole proprietorship. Lore does not send invoices for you. Tax rules differ per country, so we look at yours before building anything."
                 },
                 {
                     "q": "Is Lore a product I can sign up for?",

@@ -226,11 +226,11 @@ export default {
             lore: {
                 title: 'Lore',
                 tagline: 'Un outil pour gérer et visualiser les processus propres à votre entreprise',
-                description: 'Lore est un outil pour gérer et visualiser les processus propres à une entreprise. Il réunit procédures, tâches et échéances au même endroit, surveille ce dont ces processus dépendent et vous prévient dès que l\'un d\'eux échoue. Il est modulaire et sur mesure : notre propre configuration surveille des sites web et des serveurs, suit l\'expiration des certificats et des domaines, envoie des alertes Telegram et garde à côté des tâches, des déploiements et une base de connaissances. Une boutique, une école ou une ferme obtiendrait un assortiment différent, construit autour de ce qui compte pour elle.',
+                description: 'Lore est un outil pour gérer et visualiser les processus propres à une entreprise. Il réunit procédures, tâches et échéances au même endroit, surveille ce dont ces processus dépendent et vous prévient dès que l\'un d\'eux échoue. Il est modulaire et sur mesure : notre propre configuration surveille des sites web et des serveurs, suit l\'expiration des certificats et des domaines, envoie des alertes Telegram et garde à côté des tâches, des déploiements et une base de connaissances. Une boutique, une école ou une ferme obtiendrait un assortiment différent, construit autour de ce qui compte pour elle. Il contient aussi nos heures, nos factures et notre comptabilité, et nous pouvons travailler avec tout cela depuis Claude.',
                 features: [
                     'Vérifications, alertes et outils choisis pour chaque entreprise, pas un produit figé',
                     'Incidents, post-mortems et pages de statut publiques en option',
-                    'Notre propre configuration n\'est qu\'un exemple : disponibilité, serveurs, tâches, déploiements et base de connaissances'
+                    'Heures, factures et comptabilité, aussi depuis une conversation avec Claude'
                 ],
                 tags: ['Suivi', 'Sur mesure', 'Laravel']
             },

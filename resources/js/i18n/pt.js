@@ -226,11 +226,11 @@ export default {
             lore: {
                 title: 'Lore',
                 tagline: 'Uma ferramenta para gerir e ver os processos próprios da sua empresa',
-                description: 'O Lore é uma ferramenta para gerir e ver os processos próprios de uma empresa. Reúne procedimentos, tarefas e prazos num só lugar, vigia aquilo de que esses processos dependem e avisa-o assim que um falha. É modular e à medida: a nossa própria configuração monitoriza sites e servidores, acompanha a expiração de certificados e domínios, envia alertas por Telegram e mantém ao lado tarefas, implementações e uma base de conhecimento. Uma loja, uma escola ou uma quinta teria uma combinação diferente, construída em torno do que lhe importa.',
+                description: 'O Lore é uma ferramenta para gerir e ver os processos próprios de uma empresa. Reúne procedimentos, tarefas e prazos num só lugar, vigia aquilo de que esses processos dependem e avisa-o assim que um falha. É modular e à medida: a nossa própria configuração monitoriza sites e servidores, acompanha a expiração de certificados e domínios, envia alertas por Telegram e mantém ao lado tarefas, implementações e uma base de conhecimento. Uma loja, uma escola ou uma quinta teria uma combinação diferente, construída em torno do que lhe importa. Também guarda as nossas horas, faturas e contabilidade, e podemos trabalhar com tudo isso a partir do Claude.',
                 features: [
                     'Verificações, alertas e ferramentas escolhidos para cada negócio, não um produto fixo',
                     'Incidentes, análises posteriores e páginas de estado públicas opcionais',
-                    'A nossa própria configuração é apenas um exemplo: disponibilidade, servidores, tarefas, implementações e uma base de conhecimento'
+                    'Horas, faturas e contabilidade, também numa conversa com o Claude'
                 ],
                 tags: ['Monitorização', 'À medida', 'Laravel']
             },

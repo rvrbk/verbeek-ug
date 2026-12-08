@@ -239,11 +239,11 @@ export default {
             lore: {
                 title: 'Lore',
                 tagline: 'A tool to manage and view your company\'s own processes',
-                description: 'Lore is a tool to manage and view a company\'s own processes. It keeps procedures, tasks and deadlines in one place, watches what those processes depend on and tells you the moment one of them fails. It is modular and tailored: our own setup monitors websites and servers, tracks certificate and domain expiry, sends Telegram alerts and keeps tasks, deploys and a knowledge base alongside. A shop, a school or a farm would get a different mix, built around what matters to them.',
+                description: 'Lore is a tool to manage and view a company\'s own processes. It keeps procedures, tasks and deadlines in one place, watches what those processes depend on and tells you the moment one of them fails. It is modular and tailored: our own setup monitors websites and servers, tracks certificate and domain expiry, sends Telegram alerts and keeps tasks, deploys and a knowledge base alongside. A shop, a school or a farm would get a different mix, built around what matters to them. It also holds our hours, invoices and bookkeeping, and we can work with all of that from Claude.',
                 features: [
                     'Checks, alerts and tools chosen per business, not a fixed product',
                     'Incidents, post-mortems and optional public status pages',
-                    'Our own setup is one example: uptime, servers, tasks, deploys and a knowledge base'
+                    'Hours, invoices and bookkeeping, also from a Claude chat'
                 ],
                 tags: ['Monitoring', 'Tailored', 'Laravel']
             },
