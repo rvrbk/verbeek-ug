@@ -327,31 +327,37 @@ export default {
 .mobile-menu-btn {
   display: none;
   position: relative;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 40px;
   height: 40px;
   border: none;
-  border-radius: 4px;
+  background: transparent;
   cursor: pointer;
-  padding: 6px;
+  padding: 0;
   z-index: 1001;
 }
 
+/* No grey box: beats the layout's translucent button hover, which sticks after a tap */
+.hb-header .mobile-menu-btn:not(:disabled):hover {
+  background-color: transparent !important;
+}
+
 .hamburger-line {
-  display: block;
+  position: absolute;
+  left: 8px;
   width: 24px;
   height: 2px;
   background: #fff;
-  margin: 4px 0;
   border-radius: 2px;
-  transition: all 0.25s ease;
-  position: relative;
+  transition: top 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
 }
 
+.hamburger-line-1 { top: 12px; }
+.hamburger-line-2 { top: 19px; }
+.hamburger-line-3 { top: 26px; }
+
 .mobile-menu-btn-open .hamburger-line-1 {
-  transform: rotate(45deg) translate(5px, 5px);
+  top: 19px;
+  transform: rotate(45deg);
 }
 
 .mobile-menu-btn-open .hamburger-line-2 {
@@ -359,7 +365,8 @@ export default {
 }
 
 .mobile-menu-btn-open .hamburger-line-3 {
-  transform: rotate(-45deg) translate(5px, -5px);
+  top: 19px;
+  transform: rotate(-45deg);
 }
 
 .mobile-menu {
