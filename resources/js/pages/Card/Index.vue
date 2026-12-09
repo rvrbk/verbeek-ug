@@ -27,7 +27,7 @@
                     <p class="card-intro">{{ $t('card.intro') }}</p>
                     <div class="card-actions">
                         <a href="/card/contact.vcf" class="hb-btn hb-btn-accent">{{ $t('card.add_contact') }}</a>
-                        <a :href="bookingUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light" @click.prevent="openBooking">{{ $t('common.book_a_call') }}</a>
+                        <a :href="bookingUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light">{{ $t('common.book_a_call') }}</a>
                         <a v-if="details.phone" :href="'tel:' + details.phone" class="hb-btn hb-btn-light">{{ $t('card.call') }}</a>
                         <a v-if="details.whatsapp" :href="details.whatsapp" rel="noopener" class="hb-btn hb-btn-light">WhatsApp</a>
                         <a href="mailto:info@verbeek.ug" class="hb-btn hb-btn-light">info@verbeek.ug</a>
@@ -38,38 +38,18 @@
             </div>
         </section>
 
-        <!-- Pointy booking pop-up, the same one the contact page uses -->
-        <Teleport to="body">
-            <div v-if="bookingOpen" class="hb-booking-overlay" role="dialog" aria-modal="true" :aria-label="$t('common.book_a_call')" @click.self="closeBooking">
-                <div class="hb-booking-modal">
-                    <button type="button" class="hb-booking-close" :aria-label="$t('common.close')" @click="closeBooking">&times;</button>
-                    <iframe :src="bookingUrl" class="hb-booking-frame" :title="$t('common.book_a_call')"></iframe>
-                </div>
-            </div>
-        </Teleport>
     </div>
 </template>
 
 <script>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted } from 'vue'
 
 export default {
     name: 'Card',
     setup() {
+        // The booking page opens in its own window, so visitors keep this card open behind it
         const bookingUrl = 'https://lore.verbeek.ug/pointy/introduction?site=verbeek-ug'
-        const bookingOpen = ref(false)
         const details = ref({ phone: null, whatsapp: null })
-        const onKey = (event) => { if (event.key === 'Escape') closeBooking() }
-        const openBooking = () => {
-            bookingOpen.value = true
-            document.body.style.overflow = 'hidden'
-            window.addEventListener('keydown', onKey)
-        }
-        const closeBooking = () => {
-            bookingOpen.value = false
-            document.body.style.overflow = ''
-            window.removeEventListener('keydown', onKey)
-        }
         onMounted(async () => {
             try {
                 details.value = await (await fetch('/api/card')).json()
@@ -77,9 +57,8 @@ export default {
                 // Without the phone number the page simply shows no call buttons
             }
         })
-        onBeforeUnmount(closeBooking)
 
-        return { bookingUrl, bookingOpen, details, openBooking, closeBooking }
+        return { bookingUrl, details }
     }
 }
 </script>
@@ -95,11 +74,4 @@ export default {
 .card-hero .hb-hero-title { margin-bottom: .25rem; font-size: clamp(1.75rem, 4vw, 2.5rem); }
 .card-hero .hb-hero-description { font-size: 1rem; }
 .hb-site-wrapper .hb-section.card-section { padding: .75rem 0 1.5rem !important; }
-.hb-booking-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(18, 26, 35, 0.8); backdrop-filter: blur(4px); }
-.hb-booking-modal { position: relative; width: 100%; max-width: 760px; height: min(860px, 100%); background: #18222d; border: 1px solid rgba(169, 183, 198, 0.25); border-radius: 2px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
-.hb-booking-frame { display: block; width: 100%; height: 100%; border: 0; border-radius: 2px; background: #18222d; }
-.hb-booking-close { position: absolute; top: 0.25rem; right: 0.75rem; z-index: 1; background: none; border: 0; color: #a9b7c6; font-size: 2rem; line-height: 1; cursor: pointer; }
-.hb-booking-close:hover { color: #ff7a1a; }
-@media (max-width: 768px) { .hb-booking-overlay { padding: 0; } .hb-booking-modal { height: 100%; border: 0; } }
-
 </style>
