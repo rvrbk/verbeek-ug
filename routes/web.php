@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BusinessCardController;
 use App\Http\Controllers\ShowdownController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
@@ -92,6 +93,10 @@ Route::middleware('signed')->group(function () {
 Route::get('/sitemap.xml', function () {
     return response()->view('sitemap', ['urls' => \App\Support\Seo::sitemap()])->header('Content-Type', 'application/xml');
 });
+
+// Digital business card, the target of the QR code on the printed card. Kept out of search engines and the sitemap.
+Route::get('/card', [BusinessCardController::class, 'show'])->name('card');
+Route::get('/card/contact.vcf', [BusinessCardController::class, 'vcard'])->name('card.vcard');
 
 // Catch all routes for Vue SPA
 Route::get('/{any?}', function (Request $request, ?string $any = null) {
