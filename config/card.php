@@ -14,6 +14,5 @@ return [
     'links' => [
         ['label' => 'Send a message', 'url' => 'https://verbeek.ug/contact'],
         ['label' => 'See our work', 'url' => 'https://verbeek.ug/portfolio'],
-        ['label' => 'GitHub', 'url' => 'https://github.com/rvrbk'],
     ],
 ];
