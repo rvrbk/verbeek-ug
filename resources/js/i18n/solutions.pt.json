@@ -20,7 +20,7 @@
     "index": {
         "seo": {
             "title": "Soluções de software com foco em África | verbeek.ug",
-            "description": "Dinheiro móvel, stock, WhatsApp e SMS, assistente de emprego e monitorização de processos. Em todo o mundo, com foco em África."
+            "description": "Dinheiro móvel, stock, WhatsApp e SMS, assistente de emprego, monitorização de processos e cartão de visita digital. Em todo o mundo, com foco em África."
         },
         "hero_subtitle": "Soluções",
         "hero_title": "Problemas reais, resolvidos com software",
@@ -32,7 +32,8 @@
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
-        "business-process-monitoring"
+        "business-process-monitoring",
+        "digital-business-card"
     ],
     "pages": {
         "mobile-money-integration": {
@@ -308,7 +309,8 @@
             "related": [
                 "mobile-money-integration",
                 "inventory-and-records-software",
-                "job-search-and-cv-assistant"
+                "job-search-and-cv-assistant",
+                "digital-business-card"
             ]
         },
         "job-search-and-cv-assistant": {
@@ -507,6 +509,97 @@
                 "whatsapp-and-sms-automation",
                 "inventory-and-records-software",
                 "job-search-and-cv-assistant"
+            ]
+        },
+        "digital-business-card": {
+            "card_title": "Cartão de visita digital com código QR",
+            "summary": "Uma página atrás de um código QR no seu cartão impresso: digitaliza-se, guardam-se os seus dados no telemóvel e marca-se uma chamada, no seu idioma.",
+            "seo": {
+                "title": "Cartão de visita digital com código QR | verbeek.ug",
+                "description": "Um cartão de visita digital no seu próprio site: digitalize um código QR, guarde o contacto, marque uma chamada ou envie uma mensagem. Ao seu estilo."
+            },
+            "h1": "Um cartão de visita que as pessoas realmente guardam",
+            "lead": "Um cartão de papel acaba numa gaveta. Um código QR nele abre uma página do seu próprio site, onde o visitante guarda os seus dados nos contactos do telemóvel com um toque, marca uma chamada ou lhe escreve, no seu idioma.",
+            "problem": {
+                "paragraphs": [
+                    "Os cartões de visita distribuem-se em eventos, reuniões e balcões, e depois desaparecem. Alguém tem de copiar o número para o telemóvel mais tarde, e a maioria nunca o faz. O contacto que estava caloroso no evento arrefece uma semana depois.",
+                    "Os dados impressos também ficam desatualizados: um número novo, um cargo novo ou uma ligação nova obriga a reimprimir todos os cartões. E um cartão não diz como dar o passo seguinte, como marcar um momento para falar."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Contactos que nunca são guardados no telemóvel",
+                    "Potenciais clientes que arrefecem entre a reunião e o seguimento",
+                    "Reimprimir cartões sempre que muda um número ou um cargo",
+                    "E-mails de um lado para o outro só para encontrar um momento para falar",
+                    "Um cartão que não se parece nada com o seu site"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Decidir o que o cartão deve fazer",
+                        "text": "Guardar o contacto, marcar uma chamada, ligar, escrever por WhatsApp ou enviar-lhe uma mensagem: uma destas ações ou todas. Ficamos pelo que um visitante precisa num único ecrã de telemóvel."
+                    },
+                    {
+                        "title": "Criar a página ao seu estilo",
+                        "text": "O cartão é uma página do seu próprio site, com as suas cores e tipos de letra e em todos os idiomas do seu site, para parecer parte do seu negócio e não um modelo genérico."
+                    },
+                    {
+                        "title": "Guardar o contacto com um toque",
+                        "text": "Um ficheiro de contacto (vCard) com o seu nome, empresa, cargo, e-mail, telefone e site abre-se na agenda de um iPhone ou de um telemóvel Android."
+                    },
+                    {
+                        "title": "Ligar a sua página de marcações",
+                        "text": "Um botão abre a sua agenda online, para que o visitante escolha uma hora sem trocar um único e-mail."
+                    },
+                    {
+                        "title": "Imprimir o código QR",
+                        "text": "Recebe o código QR em SVG, nítido em qualquer tamanho, para um cartão, um folheto ou um ecrã. Contém o endereço da página, por isso pode alterar os seus dados mais tarde sem reimprimir."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "O que isto costuma incluir:",
+                "items": [
+                    "Uma página no seu próprio site, em todos os seus idiomas",
+                    "Um ficheiro de contacto vCard que o iPhone e o Android abrem na agenda",
+                    "Um código QR em SVG, nítido em qualquer tamanho de impressão",
+                    "Ligações para ligar, enviar e-mail ou mensagem de WhatsApp com um toque",
+                    "Uma ligação para a sua página de marcações",
+                    "Fora dos motores de pesquisa, porque é algo entregue em mão e não uma página de destino"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Posso ver um exemplo?",
+                    "a": "Sim, o nosso está em verbeek.ug/card. Digitalize com o telemóvel o código QR de verbeek.ug/card/qr para ver como funciona."
+                },
+                {
+                    "q": "Os visitantes precisam de instalar uma aplicação?",
+                    "a": "Não. Digitalizam o código com a câmara do telemóvel, a página abre no navegador e um botão guarda os seus dados nos contactos."
+                },
+                {
+                    "q": "Posso alterar os meus dados depois de imprimir os cartões?",
+                    "a": "Sim. O código QR só contém o endereço da página, por isso um número ou cargo novo altera-se na página, sem reimprimir os cartões."
+                },
+                {
+                    "q": "Funciona em iPhone e em Android?",
+                    "a": "Sim. O ficheiro de contacto é um vCard padrão que ambos conseguem importar. Alguns telemóveis Android primeiro transferem o ficheiro e pedem para o abrir."
+                },
+                {
+                    "q": "Pode ir para a Apple Wallet?",
+                    "a": "Um passe Wallet a sério tem de ser assinado com um certificado de uma conta paga de Apple Developer. Se quiser, podemos configurá-lo. Sem isso, os visitantes podem adicionar a página ao ecrã principal."
+                },
+                {
+                    "q": "É muito trabalho?",
+                    "a": "Para um negócio pequeno é um trabalho pequeno: uma página, um ficheiro de contacto e um código QR. Diga-nos o que o cartão deve fazer e dizemos-lhe o que isso implica."
+                }
+            ],
+            "related": [
+                "whatsapp-and-sms-automation",
+                "business-process-monitoring",
+                "mobile-money-integration"
             ]
         }
     }

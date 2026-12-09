@@ -20,7 +20,7 @@
     "index": {
         "seo": {
             "title": "Business Software Solutions, Focused on Africa | verbeek.ug",
-            "description": "Mobile money, inventory software, WhatsApp and SMS automation, a job search assistant and process monitoring. Worldwide, with a focus on Africa."
+            "description": "Mobile money, inventory software, WhatsApp and SMS automation, a job search assistant, process monitoring and a digital business card. Worldwide, with a focus on Africa."
         },
         "hero_subtitle": "Solutions",
         "hero_title": "Real problems, solved with software",
@@ -32,7 +32,8 @@
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
-        "business-process-monitoring"
+        "business-process-monitoring",
+        "digital-business-card"
     ],
     "pages": {
         "mobile-money-integration": {
@@ -308,7 +309,8 @@
             "related": [
                 "mobile-money-integration",
                 "inventory-and-records-software",
-                "job-search-and-cv-assistant"
+                "job-search-and-cv-assistant",
+                "digital-business-card"
             ]
         },
         "job-search-and-cv-assistant": {
@@ -507,6 +509,97 @@
                 "whatsapp-and-sms-automation",
                 "inventory-and-records-software",
                 "job-search-and-cv-assistant"
+            ]
+        },
+        "digital-business-card": {
+            "card_title": "Digital business card with a QR code",
+            "summary": "A page behind a QR code on your printed card: people scan it, save your details to their phone and book a call, in their own language.",
+            "seo": {
+                "title": "Digital Business Card with QR Code | verbeek.ug",
+                "description": "A digital business card on your own website: scan a QR code, save the contact to the phone, book a call or send a message. Built in your style."
+            },
+            "h1": "A business card that people actually save",
+            "lead": "A paper card ends up in a drawer. A QR code on it opens a page on your own website, where the visitor saves your details into their phone's contacts in one tap, books a call with you or sends you a message, in their own language.",
+            "problem": {
+                "paragraphs": [
+                    "Business cards are handed out at events, in meetings and across counters, and then they disappear. Someone has to type the number into a phone later, and most people never do. The contact that was warm at the event is cold a week later.",
+                    "Printed details also go stale: a new number, a new job title or a new link means reprinting every card. And a card cannot say how to take the next step, such as booking a time to talk."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Contacts who never get typed into a phone",
+                    "Leads that go cold between the meeting and the follow-up",
+                    "Reprinting cards every time a number or title changes",
+                    "Emails back and forth just to find a time to talk",
+                    "A card that looks nothing like your website"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Decide what the card should do",
+                        "text": "Save the contact, book a call, call, send a WhatsApp message or write to you: one or all of them. We keep it to what a visitor needs on one phone screen."
+                    },
+                    {
+                        "title": "Build the page in your own style",
+                        "text": "The card is a page on your own website, in your colours and fonts and in every language your site has, so it looks like part of your business and not like a template."
+                    },
+                    {
+                        "title": "Make saving the contact one tap",
+                        "text": "A contact file (vCard) with your name, company, title, email, phone and website opens in the address book of an iPhone or Android phone."
+                    },
+                    {
+                        "title": "Connect your booking page",
+                        "text": "A button opens your scheduling page, so a visitor can pick a time without a single email."
+                    },
+                    {
+                        "title": "Print the QR code",
+                        "text": "You get the QR code as an SVG that stays sharp at any size, for a card, a flyer or a screen. It holds the page address, so you can change your details later without reprinting."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "What this usually involves:",
+                "items": [
+                    "A page on your own website, in every language it has",
+                    "A vCard contact file that iPhone and Android open in the address book",
+                    "A QR code as SVG, sharp at any print size",
+                    "Tap-to-call, email and WhatsApp links",
+                    "A link to your booking page",
+                    "Kept out of search engines, because it is a handout and not a landing page"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Can I see an example?",
+                    "a": "Yes, ours is at verbeek.ug/card. Scan the QR code on verbeek.ug/card/qr with your phone to see how it feels."
+                },
+                {
+                    "q": "Do visitors need to install an app?",
+                    "a": "No. They scan the code with the phone camera, the page opens in the browser and one button saves your details to their contacts."
+                },
+                {
+                    "q": "Can I change my details after the cards are printed?",
+                    "a": "Yes. The QR code only holds the page address, so a new phone number or job title means editing the page, not reprinting the cards."
+                },
+                {
+                    "q": "Does it work on both iPhone and Android?",
+                    "a": "Yes. The contact file is a standard vCard that both can import. Some Android phones first download the file and ask you to open it."
+                },
+                {
+                    "q": "Can it go into Apple Wallet?",
+                    "a": "A real Wallet pass has to be signed with a certificate from a paid Apple Developer account. If you want that, we can set it up. Without it, visitors can add the page to their home screen."
+                },
+                {
+                    "q": "Is it a lot of work?",
+                    "a": "For a small business it is a small job: one page, one contact file and one QR code. Tell us what the card should do and we will say what it involves."
+                }
+            ],
+            "related": [
+                "whatsapp-and-sms-automation",
+                "business-process-monitoring",
+                "mobile-money-integration"
             ]
         }
     }

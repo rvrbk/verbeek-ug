@@ -20,7 +20,7 @@
     "index": {
         "seo": {
             "title": "Soluciones de software con foco en África | verbeek.ug",
-            "description": "Dinero móvil, inventario, WhatsApp y SMS, asistente de empleo y supervisión de procesos. En todo el mundo, con foco en África."
+            "description": "Dinero móvil, inventario, WhatsApp y SMS, asistente de empleo, supervisión de procesos y tarjeta de visita digital. En todo el mundo, con foco en África."
         },
         "hero_subtitle": "Soluciones",
         "hero_title": "Problemas reales, resueltos con software",
@@ -32,7 +32,8 @@
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
-        "business-process-monitoring"
+        "business-process-monitoring",
+        "digital-business-card"
     ],
     "pages": {
         "mobile-money-integration": {
@@ -308,7 +309,8 @@
             "related": [
                 "mobile-money-integration",
                 "inventory-and-records-software",
-                "job-search-and-cv-assistant"
+                "job-search-and-cv-assistant",
+                "digital-business-card"
             ]
         },
         "job-search-and-cv-assistant": {
@@ -507,6 +509,97 @@
                 "whatsapp-and-sms-automation",
                 "inventory-and-records-software",
                 "job-search-and-cv-assistant"
+            ]
+        },
+        "digital-business-card": {
+            "card_title": "Tarjeta de visita digital con código QR",
+            "summary": "Una página tras un código QR en su tarjeta impresa: se escanea, se guardan sus datos en el teléfono y se reserva una llamada, en su propio idioma.",
+            "seo": {
+                "title": "Tarjeta de visita digital con código QR | verbeek.ug",
+                "description": "Una tarjeta de visita digital en su propia web: escanee un código QR, guarde el contacto, reserve una llamada o envíe un mensaje. A su estilo."
+            },
+            "h1": "Una tarjeta de visita que la gente sí guarda",
+            "lead": "Una tarjeta de papel acaba en un cajón. Un código QR en ella abre una página de su propia web, donde el visitante guarda sus datos en los contactos del teléfono con un toque, reserva una llamada o le escribe, en su propio idioma.",
+            "problem": {
+                "paragraphs": [
+                    "Las tarjetas de visita se reparten en eventos, reuniones y mostradores, y después desaparecen. Alguien tiene que copiar el número en el teléfono más tarde, y la mayoría nunca lo hace. El contacto que estaba cálido en el evento se enfría una semana después.",
+                    "Los datos impresos también se quedan viejos: un número nuevo, un cargo nuevo o un enlace nuevo obliga a reimprimir todas las tarjetas. Y una tarjeta no dice cómo dar el siguiente paso, como reservar un momento para hablar."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Contactos que nunca se guardan en el teléfono",
+                    "Clientes potenciales que se enfrían entre la reunión y el seguimiento",
+                    "Reimprimir tarjetas cada vez que cambia un número o un cargo",
+                    "Correos de ida y vuelta solo para encontrar un momento para hablar",
+                    "Una tarjeta que no se parece en nada a su web"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Decidir qué debe hacer la tarjeta",
+                        "text": "Guardar el contacto, reservar una llamada, llamar, escribir por WhatsApp o enviarle un mensaje: una de estas acciones o todas. Nos quedamos con lo que un visitante necesita en una sola pantalla de teléfono."
+                    },
+                    {
+                        "title": "Crear la página a su estilo",
+                        "text": "La tarjeta es una página de su propia web, con sus colores y tipografías y en todos los idiomas de su sitio, para que parezca parte de su negocio y no una plantilla."
+                    },
+                    {
+                        "title": "Guardar el contacto con un toque",
+                        "text": "Un archivo de contacto (vCard) con su nombre, empresa, cargo, correo, teléfono y web se abre en la agenda de un iPhone o de un teléfono Android."
+                    },
+                    {
+                        "title": "Conectar su página de reservas",
+                        "text": "Un botón abre su agenda online, para que el visitante elija una hora sin enviar un solo correo."
+                    },
+                    {
+                        "title": "Imprimir el código QR",
+                        "text": "Recibe el código QR en SVG, nítido a cualquier tamaño, para una tarjeta, un folleto o una pantalla. Contiene la dirección de la página, así que puede cambiar sus datos después sin reimprimir."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "Lo que suele incluir:",
+                "items": [
+                    "Una página en su propia web, en todos sus idiomas",
+                    "Un archivo de contacto vCard que iPhone y Android abren en la agenda",
+                    "Un código QR en SVG, nítido a cualquier tamaño de impresión",
+                    "Enlaces para llamar, escribir un correo o un mensaje de WhatsApp con un toque",
+                    "Un enlace a su página de reservas",
+                    "Fuera de los buscadores, porque es algo que se entrega en mano y no una página de destino"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "¿Puedo ver un ejemplo?",
+                    "a": "Sí, la nuestra está en verbeek.ug/card. Escanee con su teléfono el código QR de verbeek.ug/card/qr para ver cómo se siente."
+                },
+                {
+                    "q": "¿Los visitantes tienen que instalar una aplicación?",
+                    "a": "No. Escanean el código con la cámara del teléfono, la página se abre en el navegador y un botón guarda sus datos en sus contactos."
+                },
+                {
+                    "q": "¿Puedo cambiar mis datos después de imprimir las tarjetas?",
+                    "a": "Sí. El código QR solo contiene la dirección de la página, así que un número o un cargo nuevo se cambia en la página, sin reimprimir las tarjetas."
+                },
+                {
+                    "q": "¿Funciona en iPhone y en Android?",
+                    "a": "Sí. El archivo de contacto es una vCard estándar que ambos pueden importar. Algunos teléfonos Android primero descargan el archivo y piden abrirlo."
+                },
+                {
+                    "q": "¿Se puede añadir a Apple Wallet?",
+                    "a": "Un pase de Wallet de verdad debe firmarse con un certificado de una cuenta de pago de Apple Developer. Si lo desea, podemos configurarlo. Sin él, los visitantes pueden añadir la página a su pantalla de inicio."
+                },
+                {
+                    "q": "¿Es mucho trabajo?",
+                    "a": "Para un negocio pequeño es un trabajo pequeño: una página, un archivo de contacto y un código QR. Cuéntenos qué debe hacer la tarjeta y le diremos qué implica."
+                }
+            ],
+            "related": [
+                "whatsapp-and-sms-automation",
+                "business-process-monitoring",
+                "mobile-money-integration"
             ]
         }
     }

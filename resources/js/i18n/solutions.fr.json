@@ -20,7 +20,7 @@
     "index": {
         "seo": {
             "title": "Solutions logicielles, axées sur l'Afrique | verbeek.ug",
-            "description": "Mobile money, stocks, WhatsApp et SMS, assistant d'emploi et suivi des processus. Dans le monde entier, avec un accent sur l'Afrique."
+            "description": "Mobile money, stocks, WhatsApp et SMS, assistant d'emploi, suivi des processus et carte de visite numérique. Dans le monde entier, avec un accent sur l'Afrique."
         },
         "hero_subtitle": "Solutions",
         "hero_title": "De vrais problèmes, résolus par le logiciel",
@@ -32,7 +32,8 @@
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
-        "business-process-monitoring"
+        "business-process-monitoring",
+        "digital-business-card"
     ],
     "pages": {
         "mobile-money-integration": {
@@ -308,7 +309,8 @@
             "related": [
                 "mobile-money-integration",
                 "inventory-and-records-software",
-                "job-search-and-cv-assistant"
+                "job-search-and-cv-assistant",
+                "digital-business-card"
             ]
         },
         "job-search-and-cv-assistant": {
@@ -507,6 +509,97 @@
                 "whatsapp-and-sms-automation",
                 "inventory-and-records-software",
                 "job-search-and-cv-assistant"
+            ]
+        },
+        "digital-business-card": {
+            "card_title": "Carte de visite numérique avec code QR",
+            "summary": "Une page derrière un code QR sur votre carte imprimée : on le scanne, on enregistre vos coordonnées dans son téléphone et on réserve un appel, dans sa langue.",
+            "seo": {
+                "title": "Carte de visite numérique avec code QR | verbeek.ug",
+                "description": "Une carte de visite numérique sur votre site : scannez un code QR, enregistrez le contact, réservez un appel ou écrivez un message. À votre image."
+            },
+            "h1": "Une carte de visite que l'on enregistre vraiment",
+            "lead": "Une carte en papier finit dans un tiroir. Un code QR dessus ouvre une page de votre propre site, où le visiteur enregistre vos coordonnées dans ses contacts en un geste, réserve un appel ou vous écrit, dans sa langue.",
+            "problem": {
+                "paragraphs": [
+                    "Les cartes de visite se distribuent lors d'événements, de rendez-vous ou au comptoir, puis elles disparaissent. Il faut ensuite recopier le numéro dans un téléphone, et la plupart des gens ne le font jamais. Le contact chaleureux de l'événement est froid une semaine plus tard.",
+                    "Les coordonnées imprimées vieillissent aussi : un nouveau numéro, un nouveau titre ou un nouveau lien oblige à réimprimer toutes les cartes. Et une carte ne dit pas comment passer à l'étape suivante, par exemple réserver un moment pour discuter."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Des contacts qui ne sont jamais enregistrés dans un téléphone",
+                    "Des prospects qui refroidissent entre la rencontre et la relance",
+                    "Des cartes à réimprimer à chaque changement de numéro ou de titre",
+                    "Des échanges d'e-mails rien que pour trouver un créneau",
+                    "Une carte qui ne ressemble en rien à votre site"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Décider ce que la carte doit faire",
+                        "text": "Enregistrer le contact, réserver un appel, appeler, écrire sur WhatsApp ou vous envoyer un message : une de ces actions ou toutes. Nous nous limitons à ce qu'un visiteur attend sur un seul écran de téléphone."
+                    },
+                    {
+                        "title": "Créer la page à votre image",
+                        "text": "La carte est une page de votre propre site, à vos couleurs et dans toutes les langues de votre site, pour qu'elle fasse partie de votre entreprise et non d'un modèle générique."
+                    },
+                    {
+                        "title": "Enregistrer le contact en un geste",
+                        "text": "Un fichier de contact (vCard) avec votre nom, entreprise, fonction, e-mail, téléphone et site s'ouvre dans le carnet d'adresses d'un iPhone ou d'un téléphone Android."
+                    },
+                    {
+                        "title": "Relier votre page de réservation",
+                        "text": "Un bouton ouvre votre agenda en ligne, pour que le visiteur choisisse un créneau sans échanger un seul e-mail."
+                    },
+                    {
+                        "title": "Imprimer le code QR",
+                        "text": "Vous recevez le code QR en SVG, net à toutes les tailles, pour une carte, un flyer ou un écran. Il contient l'adresse de la page : vous pouvez modifier vos coordonnées plus tard sans réimprimer."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "Ce que cela comprend en général :",
+                "items": [
+                    "Une page sur votre propre site, dans toutes ses langues",
+                    "Un fichier de contact vCard que l'iPhone et Android ouvrent dans le carnet d'adresses",
+                    "Un code QR en SVG, net à toutes les tailles d'impression",
+                    "Des liens pour appeler, écrire un e-mail ou un message WhatsApp en un geste",
+                    "Un lien vers votre page de réservation",
+                    "Exclue des moteurs de recherche, car c'est un support remis en main propre et non une page d'atterrissage"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Puis-je voir un exemple ?",
+                    "a": "Oui, la nôtre est sur verbeek.ug/card. Scannez avec votre téléphone le code QR de verbeek.ug/card/qr pour voir ce que cela donne."
+                },
+                {
+                    "q": "Les visiteurs doivent-ils installer une application ?",
+                    "a": "Non. Ils scannent le code avec l'appareil photo, la page s'ouvre dans le navigateur et un bouton enregistre vos coordonnées dans leurs contacts."
+                },
+                {
+                    "q": "Puis-je modifier mes coordonnées une fois les cartes imprimées ?",
+                    "a": "Oui. Le code QR ne contient que l'adresse de la page : un nouveau numéro ou une nouvelle fonction se modifie sur la page, sans réimprimer les cartes."
+                },
+                {
+                    "q": "Cela fonctionne-t-il sur iPhone et sur Android ?",
+                    "a": "Oui. Le fichier de contact est une vCard standard que les deux savent importer. Certains téléphones Android téléchargent d'abord le fichier et demandent de l'ouvrir."
+                },
+                {
+                    "q": "Peut-on l'ajouter à Apple Wallet ?",
+                    "a": "Un vrai pass Wallet doit être signé avec un certificat d'un compte Apple Developer payant. Si vous le souhaitez, nous pouvons le mettre en place. Sans cela, les visiteurs peuvent ajouter la page à leur écran d'accueil."
+                },
+                {
+                    "q": "Est-ce beaucoup de travail ?",
+                    "a": "Pour une petite entreprise, c'est un petit chantier : une page, un fichier de contact et un code QR. Dites-nous ce que la carte doit faire et nous vous dirons ce que cela implique."
+                }
+            ],
+            "related": [
+                "whatsapp-and-sms-automation",
+                "business-process-monitoring",
+                "mobile-money-integration"
             ]
         }
     }
