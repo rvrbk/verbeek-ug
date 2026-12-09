@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
-use Illuminate\View\View;
 
-/** The page a scanned business card QR code leads to, and the contact file it offers. */
+/** The data and contact file behind the business card page (the page itself is Vue, see resources/js/pages/Card). */
 class BusinessCardController extends Controller
 {
-    public function show(): View
+    /** The details the card page cannot know at build time: the phone number is set per server, and is optional. */
+    public function details(): JsonResponse
     {
-        $card = config('card');
-        $phone = filled($card['phone']) ? preg_replace('/[^0-9+]/', '', $card['phone']) : null;
+        $phone = filled(config('card.phone')) ? preg_replace('/[^0-9+]/', '', config('card.phone')) : null;
 
-        return view('card', [
-            'card' => $card,
+        return response()->json([
             'phone' => $phone,
             'whatsapp' => $phone && str_starts_with($phone, '+') ? 'https://wa.me/'.ltrim($phone, '+') : null,
         ]);

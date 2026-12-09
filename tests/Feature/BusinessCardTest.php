@@ -6,25 +6,29 @@ use Tests\TestCase;
 
 class BusinessCardTest extends TestCase
 {
-    public function test_the_card_page_links_to_contact_booking_and_the_site_and_stays_out_of_search(): void
+    public function test_the_card_pages_are_kept_out_of_search_in_every_language(): void
     {
-        config(['card.phone' => '+31 6 12345678']);
+        foreach (['/card', '/card/qr', '/fr/card', '/es/card/qr', '/pt/card'] as $path) {
+            $this->get($path)->assertOk()->assertSee('<meta name="robots" content="noindex, follow">', false);
+        }
 
-        $this->get('/card')->assertOk()
-            ->assertSee('<meta name="robots" content="noindex">', false)
-            ->assertSee('Add to contacts')
-            ->assertSee('https://lore.verbeek.ug/pointy/introduction?site=verbeek-ug', false)
-            ->assertSee('mailto:info@verbeek.ug', false)
-            ->assertSee('tel:+31612345678', false)
-            ->assertSee('https://wa.me/31612345678', false)
-            ->assertSee('href="https://verbeek.ug"', false);
+        $this->get('/fr/card')->assertSee('<title>Carte de visite | verbeek.ug software solutions</title>', false)
+            ->assertSee('<link rel="canonical" href="https://verbeek.ug/fr/card">', false);
+        $this->get('/card/qr')->assertSee('<title>Business card | verbeek.ug software solutions</title>', false);
     }
 
-    public function test_the_phone_buttons_are_left_out_when_no_phone_is_set(): void
+    public function test_the_card_is_not_in_the_sitemap(): void
+    {
+        $this->get('/sitemap.xml')->assertOk()->assertDontSee('/card');
+    }
+
+    public function test_the_phone_buttons_need_a_phone_number(): void
     {
         config(['card.phone' => null]);
+        $this->getJson('/api/card')->assertOk()->assertExactJson(['phone' => null, 'whatsapp' => null]);
 
-        $this->get('/card')->assertOk()->assertDontSee('tel:', false)->assertDontSee('wa.me', false);
+        config(['card.phone' => '+31 6 12345678']);
+        $this->getJson('/api/card')->assertExactJson(['phone' => '+31612345678', 'whatsapp' => 'https://wa.me/31612345678']);
     }
 
     public function test_the_contact_file_holds_name_email_website_and_phone(): void
@@ -38,10 +42,5 @@ class BusinessCardTest extends TestCase
         $this->assertStringContainsString("EMAIL;TYPE=INTERNET,WORK:info@verbeek.ug\r\n", $text);
         $this->assertStringContainsString("TEL;TYPE=CELL,VOICE:+31612345678\r\n", $text);
         $this->assertStringContainsString("URL:https://verbeek.ug\r\n", $text);
-    }
-
-    public function test_the_card_is_not_in_the_sitemap(): void
-    {
-        $this->get('/sitemap.xml')->assertOk()->assertDontSee('/card');
     }
 }

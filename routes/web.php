@@ -95,7 +95,7 @@ Route::get('/sitemap.xml', function () {
 });
 
 // Digital business card, the target of the QR code on the printed card. Kept out of search engines and the sitemap.
-Route::get('/card', [BusinessCardController::class, 'show'])->name('card');
+Route::get('/api/card', [BusinessCardController::class, 'details']);
 Route::get('/card/contact.vcf', [BusinessCardController::class, 'vcard'])->name('card.vcard');
 
 // Catch all routes for Vue SPA

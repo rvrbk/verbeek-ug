@@ -29,6 +29,7 @@ export default {
         portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, currently in development.' },
         about: { title: 'About | verbeek.ug software solutions', description: 'Who we are and how we work: software that solves real business problems for companies around the world, with a focus on Africa.' },
         contact: { title: 'Contact | verbeek.ug software solutions', description: 'Get in touch for a free first consultation about your software project.' },
+        card: { title: "Business card | verbeek.ug software solutions", description: "Save Rik Verbeek's contact details, book an introduction call or send a message." },
         blog: { title: 'Blog | verbeek.ug software solutions', description: 'Articles and updates from verbeek.ug software solutions.' }
     },
 
@@ -287,6 +288,21 @@ export default {
         success_message: 'Thank you! We will get back to you within 24 hours.'
     },
     
+    card: {
+        subtitle: "Business card",
+        role: "Founder and software developer",
+        intro: "Custom software, automation, mobile money and AI connected to your own systems.",
+        add_contact: "Add to contacts",
+        call: "Call",
+        message: "Send a message",
+        work: "See our work",
+        qr_title: "Scan to save my contact",
+        qr_hint: "Point your phone camera at the code to open my business card.",
+        qr_alt: "QR code that opens verbeek.ug/card",
+        qr_download: "Download QR code (SVG)",
+        open: "Open the card"
+    },
+
     // Form fields
     form: {
         name: 'Full Name',

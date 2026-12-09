@@ -10,9 +10,4 @@ return [
     'website' => 'https://verbeek.ug',
     // Optional, with the country code (+31…). Without it the page shows no phone number, call or WhatsApp button.
     'phone' => env('CARD_PHONE'),
-    'booking_url' => 'https://lore.verbeek.ug/pointy/introduction?site=verbeek-ug',
-    'links' => [
-        ['label' => 'Send a message', 'url' => 'https://verbeek.ug/contact'],
-        ['label' => 'See our work', 'url' => 'https://verbeek.ug/portfolio'],
-    ],
 ];

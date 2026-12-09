@@ -27,6 +27,7 @@ export default {
         portfolio: { title: 'Portafolio | verbeek.ug software solutions', description: 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, en desarrollo.' },
         about: { title: 'Nosotros | verbeek.ug software solutions', description: 'Quiénes somos y cómo trabajamos: software que resuelve problemas reales de empresas de todo el mundo, con especial atención a África.' },
         contact: { title: 'Contacto | verbeek.ug software solutions', description: 'Póngase en contacto para una primera consulta gratuita sobre su proyecto de software.' },
+        card: { title: "Tarjeta de visita | verbeek.ug software solutions", description: "Guarde los datos de contacto de Rik Verbeek, reserve una llamada de presentación o envíe un mensaje." },
         blog: { title: 'Blog | verbeek.ug software solutions', description: 'Artículos y novedades de verbeek.ug software solutions.' }
     },
 
@@ -271,6 +272,21 @@ export default {
         connect_title: 'Conectemos',
 
         success_message: '¡Gracias! Le responderemos en un plazo de 24 horas.'
+    },
+
+    card: {
+        subtitle: "Tarjeta de visita",
+        role: "Fundador y desarrollador de software",
+        intro: "Software a medida, automatización, dinero móvil e IA conectada a sus propios sistemas.",
+        add_contact: "Añadir a contactos",
+        call: "Llamar",
+        message: "Enviar un mensaje",
+        work: "Ver nuestro trabajo",
+        qr_title: "Escanee para guardar mi contacto",
+        qr_hint: "Apunte la cámara del teléfono al código para abrir mi tarjeta de visita.",
+        qr_alt: "Código QR que abre verbeek.ug/card",
+        qr_download: "Descargar código QR (SVG)",
+        open: "Abrir la tarjeta"
     },
 
     form: {

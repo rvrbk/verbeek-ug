@@ -73,6 +73,18 @@ const routes = [
         meta: { seo: 'contact' }
     },
     {
+        path: '/card',
+        name: 'Card',
+        component: () => import('@/pages/Card/Index.vue'),
+        meta: { seo: 'card' }
+    },
+    {
+        path: '/card/qr',
+        name: 'CardQr',
+        component: () => import('@/pages/Card/Qr.vue'),
+        meta: { seo: 'card' }
+    },
+    {
         path: '/blog',
         name: 'Blog',
         component: () => import('@/pages/Blog/Index.vue'),
