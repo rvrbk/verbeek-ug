@@ -96,4 +96,27 @@ class ShowdownCharacterRequestTest extends TestCase
         $this->get('/showdown')->assertOk()->assertSee('Missing your favourite character?', false);
         $this->getJson('/api/showdown')->assertJsonPath('fighters.0.requested_by', null);
     }
+
+    public function test_a_new_request_is_pushed_to_lore_when_configured(): void
+    {
+        config(['services.lore.url' => 'https://lore.test', 'services.lore.token' => 'secret-token']);
+
+        $this->postJson('/api/showdown/requests', ['character' => 'Poirot', 'note' => 'Belgian', 'display_name' => 'Anna', 'show_name' => true])->assertCreated();
+
+        Http::assertSent(fn ($request) => $request->url() === 'https://lore.test/api/showdown/requests'
+            && $request->hasHeader('Authorization', 'Bearer secret-token')
+            && $request['character'] === 'Poirot'
+            && $request['display_name'] === 'Anna'
+            && $request['show_name'] === true);
+    }
+
+    public function test_a_failing_lore_does_not_break_the_request(): void
+    {
+        config(['services.lore.url' => 'https://lore.test', 'services.lore.token' => 'secret-token']);
+        Http::fake(['lore.test/*' => Http::response([], 500)]);
+
+        $this->postJson('/api/showdown/requests', ['character' => 'Poirot'])->assertCreated();
+
+        $this->assertDatabaseCount('showdown_character_requests', 1);
+    }
 }

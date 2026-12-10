@@ -28,6 +28,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'lore' => [
+        // Where new Showdown character requests are also pushed, as todo cards on the owner's Kanban board.
+        'url' => env('LORE_URL', 'https://lore.verbeek.ug'),
+        'token' => env('LORE_TOKEN'),
+    ],
+
     'telegram' => [
         'bot_token' => env('TELEGRAM_BOT_TOKEN'),
         'chat_id' => env('TELEGRAM_CHAT_ID'),

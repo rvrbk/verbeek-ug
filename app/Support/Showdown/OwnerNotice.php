@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 
-/** Sends the owner a Telegram message: a signed link to publish or remove a new match, or a new character request. */
+/** Sends the owner a Telegram message: a signed link to publish or remove a new match, or a new character request (also pushed to Lore). */
 class OwnerNotice
 {
     private const PER_DAY = 20;
@@ -29,6 +29,33 @@ class OwnerNotice
         self::deliver('showdown-request-notice', "New Showdown character request{$by}: {$request->character}"
             .($request->note ? "\n{$request->note}" : '')
             ."\nReview with: php artisan showdown:requests");
+
+        self::pushToLore($request);
+    }
+
+    /** Adds the request to the owner's Kanban board in Lore; skipped when Lore is not configured. */
+    private static function pushToLore(ShowdownCharacterRequest $request): void
+    {
+        $url = config('services.lore.url');
+        $token = config('services.lore.token');
+
+        if (! $url || ! $token) {
+            return;
+        }
+
+        try {
+            Http::timeout(5)
+                ->withToken($token)
+                ->post(rtrim($url, '/').'/api/showdown/requests', [
+                    'character' => $request->character,
+                    'note' => $request->note,
+                    'display_name' => $request->display_name,
+                    'show_name' => $request->show_name,
+                ])
+                ->throw();
+        } catch (\Throwable $e) {
+            Log::error('Failed to push a Showdown request to Lore: '.class_basename($e));
+        }
     }
 
     private static function deliver(string $limiterKey, string $text): void
