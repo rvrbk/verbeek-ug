@@ -280,7 +280,6 @@ export default {
         intro: "Logiciels sur mesure, automatisation, mobile money et IA reliée à vos propres systèmes.",
         add_contact: "Ajouter aux contacts",
         call: "Appeler",
-        message: "Envoyer un message",
         work: "Voir nos réalisations",
         qr_title: "Scannez pour enregistrer mon contact",
         qr_hint: "Pointez l'appareil photo de votre téléphone sur le code pour ouvrir ma carte de visite.",

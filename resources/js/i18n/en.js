@@ -294,7 +294,6 @@ export default {
         intro: "Custom software, automation, mobile money and AI connected to your own systems.",
         add_contact: "Add to contacts",
         call: "Call",
-        message: "Send a message",
         work: "See our work",
         qr_title: "Scan to save my contact",
         qr_hint: "Point your phone camera at the code to open my business card.",

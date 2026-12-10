@@ -31,7 +31,6 @@
                         <a v-if="details.phone" :href="'tel:' + details.phone" class="hb-btn hb-btn-light">{{ $t('card.call') }}</a>
                         <a v-if="details.whatsapp" :href="details.whatsapp" rel="noopener" class="hb-btn hb-btn-light">WhatsApp</a>
                         <a href="mailto:info@verbeek.ug" class="hb-btn hb-btn-light">info@verbeek.ug</a>
-                        <router-link to="/contact" class="hb-btn hb-btn-light">{{ $t('card.message') }}</router-link>
                         <a :href="linkedinUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light">LinkedIn</a>
                         <router-link to="/portfolio" class="hb-btn hb-btn-light">{{ $t('card.work') }}</router-link>
                     </div>
