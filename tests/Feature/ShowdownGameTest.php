@@ -327,6 +327,19 @@ class ShowdownGameTest extends TestCase
         $this->assertNotNull($match->fresh()->published_at);
     }
 
+    public function test_both_play_tools_point_at_the_current_fingerprinted_arena(): void
+    {
+        $uri = (new ArenaApp)->uri();
+        $this->assertMatchesRegularExpression('#^ui://resources/arena-app-[0-9a-f]{8}$#', $uri);
+
+        $tools = $this->postJson('/mcp/showdown', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'], ['Origin' => 'https://example.com'])
+            ->assertOk()
+            ->json('result.tools');
+        $arenaTools = collect($tools)->filter(fn (array $tool) => isset($tool['_meta']['ui']))->mapWithKeys(fn (array $tool) => [$tool['name'] => $tool['_meta']['ui']['resourceUri']]);
+
+        $this->assertSame(['play-round' => $uri, 'play-match' => $uri], $arenaTools->all());
+    }
+
     public function test_the_mcp_endpoint_serves_the_arena_app_without_sign_in(): void
     {
         $response = $this->postJson('/mcp/showdown', [
