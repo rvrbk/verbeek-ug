@@ -42,5 +42,6 @@ class BusinessCardTest extends TestCase
         $this->assertStringContainsString("EMAIL;TYPE=INTERNET,WORK:info@verbeek.ug\r\n", $text);
         $this->assertStringContainsString("TEL;TYPE=CELL,VOICE:+31612345678\r\n", $text);
         $this->assertStringContainsString("URL:https://verbeek.ug\r\n", $text);
+        $this->assertStringContainsString("X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/rik-verbeek-5b145b5/\r\n", $text);
     }
 }

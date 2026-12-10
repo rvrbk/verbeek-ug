@@ -8,6 +8,7 @@ return [
     'tagline' => 'Smart software for smart businesses: custom software, automation, mobile money and AI connected to your own systems.',
     'email' => 'info@verbeek.ug',
     'website' => 'https://verbeek.ug',
+    'linkedin' => 'https://www.linkedin.com/in/rik-verbeek-5b145b5/',
     // Optional, with the country code (+31…). Without it the page shows no phone number, call or WhatsApp button.
     'phone' => env('CARD_PHONE'),
 ];

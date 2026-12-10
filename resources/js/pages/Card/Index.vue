@@ -32,6 +32,7 @@
                         <a v-if="details.whatsapp" :href="details.whatsapp" rel="noopener" class="hb-btn hb-btn-light">WhatsApp</a>
                         <a href="mailto:info@verbeek.ug" class="hb-btn hb-btn-light">info@verbeek.ug</a>
                         <router-link to="/contact" class="hb-btn hb-btn-light">{{ $t('card.message') }}</router-link>
+                        <a :href="linkedinUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light">LinkedIn</a>
                         <router-link to="/portfolio" class="hb-btn hb-btn-light">{{ $t('card.work') }}</router-link>
                     </div>
                 </div>
@@ -49,6 +50,7 @@ export default {
     setup() {
         // The booking page opens in its own window, so visitors keep this card open behind it
         const bookingUrl = 'https://lore.verbeek.ug/pointy/introduction?site=verbeek-ug'
+        const linkedinUrl = 'https://www.linkedin.com/in/rik-verbeek-5b145b5/'
         const details = ref({ phone: null, whatsapp: null })
         onMounted(async () => {
             try {
@@ -58,7 +60,7 @@ export default {
             }
         })
 
-        return { bookingUrl, details }
+        return { bookingUrl, linkedinUrl, details }
     }
 }
 </script>

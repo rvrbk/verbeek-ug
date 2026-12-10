@@ -48,6 +48,7 @@ class BusinessCardController extends Controller
         }
 
         $lines[] = 'URL:'.$card['website'];
+        $lines[] = 'X-SOCIALPROFILE;TYPE=linkedin:'.$card['linkedin'];
         $lines[] = 'NOTE:'.$escape($card['tagline']);
         $lines[] = 'END:VCARD';
 

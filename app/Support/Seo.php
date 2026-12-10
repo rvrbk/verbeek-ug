@@ -365,7 +365,7 @@ class Seo
             'name' => 'Rik Verbeek',
             'jobTitle' => 'Founder and software developer',
             'worksFor' => ['@id' => self::SITE . '/#organization'],
-            'sameAs' => ['https://github.com/rvrbk'],
+            'sameAs' => ['https://github.com/rvrbk', 'https://www.linkedin.com/in/rik-verbeek-5b145b5/'],
         ];
 
         $webpage = [
