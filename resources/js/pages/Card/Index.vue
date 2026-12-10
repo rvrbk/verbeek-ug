@@ -26,7 +26,7 @@
                 <div class="card-panel">
                     <p class="card-intro">{{ $t('card.intro') }}</p>
                     <div class="card-actions">
-                        <a href="/card/contact.vcf" target="_blank" rel="noopener" class="hb-btn hb-btn-accent">{{ $t('card.add_contact') }}</a>
+                        <a href="/card/contact.vcf" class="hb-btn hb-btn-accent">{{ $t('card.add_contact') }}</a>
                         <a :href="bookingUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light">{{ $t('common.book_a_call') }}</a>
                         <a v-if="details.phone" :href="'tel:' + details.phone" class="hb-btn hb-btn-light">{{ $t('card.call') }}</a>
                         <a v-if="details.whatsapp" :href="details.whatsapp" target="_blank" rel="noopener" class="hb-btn hb-btn-light">WhatsApp</a>
