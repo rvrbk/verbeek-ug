@@ -46,6 +46,8 @@
             <ol class="sd-steps">
                 <li v-for="n in 3" :key="n">{{ $t(`showdown.s${n}`) }}</li>
             </ol>
+            <h3>{{ $t('showdown.own_title') }}</h3>
+            <p v-for="n in 3" :key="n">{{ $t(`showdown.own${n}`) }}</p>
         </section>
 
         <section id="connect" class="sd-section">

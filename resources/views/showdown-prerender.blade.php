@@ -14,6 +14,10 @@
         <li>{{ $text['s2'] }}</li>
         <li>{{ $text['s3'] }}</li>
     </ol>
+    <h3>{{ $text['own_title'] }}</h3>
+    <p>{{ $text['own1'] }}</p>
+    <p>{{ $text['own2'] }}</p>
+    <p>{{ $text['own3'] }}</p>
     <h2>{{ $text['play'] }}</h2>
     <p>{{ $text['play_text'] }} {{ \App\Support\Seo::SITE }}/mcp/showdown</p>
     <p>{{ $text['claude_web'] }}</p>
