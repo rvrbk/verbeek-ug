@@ -5,6 +5,7 @@ namespace App\Mcp\Tools;
 use App\Mcp\Resources\ArenaApp;
 use App\Models\ShowdownMatch;
 use App\Support\Showdown\CleanText;
+use App\Support\Showdown\Duel;
 use App\Support\Showdown\OwnerNotice;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
@@ -35,6 +36,10 @@ class PlayMatchTool extends Tool
 
         if ($match->told_at) {
             return Response::error('That match has already been played: '.$match->url());
+        }
+
+        if ($match->interactive && ! Duel::isOver($match->script)) {
+            return Response::error('This match is not over yet. Ask the user for their next move and call play-round.');
         }
 
         $count = count($match->script);

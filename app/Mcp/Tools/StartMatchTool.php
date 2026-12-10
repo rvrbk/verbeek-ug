@@ -4,6 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Models\ShowdownMatch;
 use App\Support\Showdown\CleanText;
+use App\Support\Showdown\Duel;
 use App\Support\Showdown\Look;
 use App\Support\Showdown\Referee;
 use App\Support\Showdown\Roster;
@@ -21,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('start-match')]
 #[Title('Start a match')]
-#[Description('Start a fight or an argument between two characters. Returns the fighters and the round-by-round outcome that your dialogue must follow; then call play-match.')]
+#[Description('Start a fight or an argument between two characters. By default it returns the fighters and the round-by-round outcome that your dialogue must follow; then call play-match. With interactive set to true the user plays the first fighter and chooses a move each round instead.')]
 #[IsDestructive]
 class StartMatchTool extends Tool
 {
@@ -38,6 +39,7 @@ class StartMatchTool extends Tool
             'topic' => ['nullable', 'string', 'max:120', new CleanText],
             'category' => ['nullable', Rule::in(['any', 'fiction', ...Roster::CATEGORIES])],
             'language' => ['nullable', 'string', 'regex:/^[a-z]{2}$/'],
+            'interactive' => ['nullable', 'boolean'],
         ]);
 
         if (! RateLimiter::attempt('showdown-matches', self::MATCHES_PER_DAY, fn () => true, 86400)) {
@@ -58,11 +60,17 @@ class StartMatchTool extends Tool
             $fighters[] = Roster::random($data['category'] ?? null, $fighters[0]['key'] ?? null);
         }
 
-        $roll = Referee::roll();
+        $mode = $data['mode'] ?? ['fight', 'argue'][random_int(0, 1)];
+
+        if ($data['interactive'] ?? false) {
+            return $this->startInteractive($fighters, $mode, $data);
+        }
+
+        $roll = Referee::roll($fighters, $mode);
         $winner = $roll['winner'] === 'a' ? 0 : 1;
 
         $match = ShowdownMatch::create([
-            'mode' => $data['mode'] ?? ['fight', 'argue'][random_int(0, 1)],
+            'mode' => $mode,
             'topic' => $data['topic'] ?? null,
             'language' => $data['language'] ?? 'en',
             'fighters' => $fighters,
@@ -80,14 +88,15 @@ class StartMatchTool extends Tool
             $round['attacker'] === 'a' ? $a['name'] : $b['name'],
             $round['damage'],
             $round['ko'] ? ' and wins by knockout' : '',
-        ), $roll['rounds'], array_keys($roll['rounds']));
+        ).self::traitNote($round), $roll['rounds'], array_keys($roll['rounds']));
 
         $personalities = [
             'a' => Roster::personality($a['name']),
             'b' => Roster::personality($b['name']),
         ];
         $profiles = array_map(fn (string $side, array $fighter) => "{$fighter['name']} ({$side}): ".($personalities[$side]
-            ?? 'not a built-in character, so use what you know of their real personality, speech and habits'), ['a', 'b'], $fighters);
+            ?? 'not a built-in character, so use what you know of their real personality, speech and habits')
+            .(isset($fighter['stats']) ? ' '.Roster::describe($fighter) : ''), ['a', 'b'], $fighters);
 
         $what = $match->mode === 'fight' ? 'fight' : 'argument (a "hit" is the point that lands with the crowd)';
 
@@ -102,8 +111,63 @@ class StartMatchTool extends Tool
             'mode' => $match->mode,
             'fighters' => ['a' => $a['name'], 'b' => $b['name']],
             'personalities' => $personalities,
+            'stats' => ['a' => $a['stats'] ?? null, 'b' => $b['stats'] ?? null],
+            'traits' => ['a' => $a['trait'] ?? null, 'b' => $b['trait'] ?? null],
             'rounds' => $roll['rounds'],
         ]);
+    }
+
+    /**
+     * The player controls fighter a and chooses a move every round with play-round; nothing is rolled yet.
+     *
+     * @param  list<array<string, mixed>>  $fighters
+     * @param  array<string, mixed>  $data
+     */
+    private function startInteractive(array $fighters, string $mode, array $data): Response|ResponseFactory
+    {
+        $match = ShowdownMatch::create([
+            'mode' => $mode,
+            'topic' => $data['topic'] ?? null,
+            'language' => $data['language'] ?? 'en',
+            'fighters' => $fighters,
+            'script' => [],
+            'from_roster' => $fighters[0]['category'] !== 'custom' && $fighters[1]['category'] !== 'custom',
+            'interactive' => true,
+        ]);
+
+        [$a, $b] = $fighters;
+        $moves = Duel::available($a, [], 'a');
+        $profiles = array_map(fn (string $side, array $fighter) => "{$fighter['name']} ({$side}): ".(Roster::personality($fighter['name'])
+            ?? 'not a built-in character, so use what you know of their real personality, speech and habits')
+            .(isset($fighter['stats']) ? ' '.Roster::describe($fighter).' '.Duel::describe($fighter) : ''), ['a', 'b'], $fighters);
+        $what = $mode === 'fight' ? 'fight' : 'argument (a "hit" is the point that lands with the crowd)';
+
+        return Response::make(Response::text(
+            "Interactive match {$match->code}: {$a['name']} (a, played by the user) vs {$b['name']} (b, the computer), a {$what}"
+            .($match->topic ? " about: {$match->topic}" : '').".\n\n"
+            ."Who they are:\n".implode("\n", $profiles)."\n\n"
+            ."Moves: strike beats feint, feint beats guard, guard beats strike; the same move on both sides is a glancing clash. The special move can be used once. Hit points start at 100 and the fight lasts at most 6 rounds.\n\n"
+            ."Show the user the fighters' stats and ask which move they play first: ".implode(', ', $moves).'. Their choice goes to play-round; never choose for them. '
+            .'When the match is over, call play-match with the dialogue.'
+        ))->withStructuredContent([
+            'match' => $match->code,
+            'mode' => $mode,
+            'interactive' => true,
+            'fighters' => ['a' => $a['name'], 'b' => $b['name']],
+            'stats' => ['a' => $a['stats'] ?? null, 'b' => $b['stats'] ?? null],
+            'traits' => ['a' => $a['trait'] ?? null, 'b' => $b['trait'] ?? null],
+            'available' => $moves,
+        ]);
+    }
+
+    /** Tells the writer when a trait changed the hit, so the dialogue can show it. */
+    private static function traitNote(array $round): string
+    {
+        if (empty($round['traits'])) {
+            return '';
+        }
+
+        return ' ['.implode(', ', array_map(fn (string $key) => Referee::TRAITS[$key][0], $round['traits'])).' made the difference: show it]';
     }
 
     public function schema(JsonSchema $schema): array
@@ -125,6 +189,7 @@ class StartMatchTool extends Tool
             'topic' => $schema->string()->max(120)->description('What they argue or fight about. Optional.'),
             'category' => $schema->string()->enum(['any', 'fiction', ...Roster::CATEGORIES])->description('Where random picks come from.'),
             'language' => $schema->string()->description('Two-letter code of the language you will write the dialogue in, e.g. en, fr, es, pt.'),
+            'interactive' => $schema->boolean()->description('Set to true when the user wants to play: they control the first fighter and choose a move every round (play-round). Leave out for a quick match that is decided for them.'),
         ];
     }
 }

@@ -30,6 +30,7 @@ class ShowdownMatch extends Model
             'script' => 'array',
             'story' => 'array',
             'from_roster' => 'boolean',
+            'interactive' => 'boolean',
             'told_at' => 'datetime',
             'published_at' => 'datetime',
         ];

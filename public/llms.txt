@@ -68,7 +68,8 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 Showdown lets two historical figures or characters from cartoons, films, books and comics fight or argue, each speaking with their own personality, with animated avatars, replays and a scoreboard. It is free and needs no account.
 
 - MCP server (remote, Streamable HTTP, no authentication): https://verbeek.ug/mcp/showdown
-- Tools: start-match (pick zero, one or two fighters; the rest are random and the game decides the winner), play-match (send the dialogue; shows the arena and returns a replay link), list-fighters, scoreboard
+- Tools: start-match (pick zero, one or two fighters; the rest are random; the game decides the winner, or with interactive set the player controls the first fighter), play-round (the player picks strike, feint, guard or a once-per-match special move each round), play-match (send the dialogue; shows the arena and returns a replay link), list-fighters (with Might, Wit, Charm and a trait per character), scoreboard
+- Interactive play: strike beats feint, feint beats guard, guard beats strike; each character's trait is a special move, and stats tilt clashes and damage
 - Built-in characters (browse and pick them on the page; any other historical figure or fictional character works too):
  - History: Cleopatra, Julius Caesar, Napoleon Bonaparte, Albert Einstein, Marie Curie, William Shakespeare, Genghis Khan, Ada Lovelace, Leonardo da Vinci, Mansa Musa, Queen Nzinga, Nikola Tesla, Shaka Zulu, Yaa Asantewaa, Queen Amina, Sundiata Keita, Hannibal Barca, King Kabalega
  - Cartoon: Fred Flintstone, SpongeBob SquarePants, Tom the Cat, Popeye, Scooby-Doo, Kirikou, Simba

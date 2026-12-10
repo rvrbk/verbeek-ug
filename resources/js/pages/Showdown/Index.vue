@@ -62,7 +62,7 @@
             <p>{{ $t('showdown.others_text') }} {{ $t('showdown.apps_note') }}</p>
             <h3>{{ $t('showdown.try_title') }}</h3>
             <ul class="sd-prompts">
-                <li v-for="n in 3" :key="n">{{ $t(`showdown.try${n}`) }}</li>
+                <li v-for="n in 4" :key="n">{{ $t(`showdown.try${n}`) }}</li>
             </ul>
         </section>
 

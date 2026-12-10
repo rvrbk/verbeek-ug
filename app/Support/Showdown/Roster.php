@@ -139,6 +139,74 @@ class Roster
         'Aya of Yopougon' => ['soft', 'smirk', 'slim', 'none'],
     ];
 
+    /**
+     * name => [might, wit, charm, trait]. Every character has 17 points to spend, so none is simply the best;
+     * the trait is one of Referee::TRAITS.
+     */
+    private const STATS = [
+        'Cleopatra' => [3, 6, 8, 'dodge'],
+        'Julius Caesar' => [6, 6, 5, 'finisher'],
+        'Napoleon Bonaparte' => [6, 7, 4, 'opener'],
+        'Albert Einstein' => [2, 9, 6, 'underdog'],
+        'Marie Curie' => [3, 8, 6, 'tough'],
+        'William Shakespeare' => [2, 8, 7, 'opener'],
+        'Genghis Khan' => [9, 5, 3, 'brute'],
+        'Ada Lovelace' => [2, 9, 6, 'finisher'],
+        'Leonardo da Vinci' => [3, 9, 5, 'dodge'],
+        'Mansa Musa' => [4, 5, 8, 'tough'],
+        'Queen Nzinga' => [6, 6, 5, 'finisher'],
+        'Nikola Tesla' => [3, 9, 5, 'opener'],
+        'Shaka Zulu' => [9, 5, 3, 'brute'],
+        'Yaa Asantewaa' => [6, 5, 6, 'underdog'],
+        'Queen Amina' => [7, 6, 4, 'opener'],
+        'Sundiata Keita' => [7, 5, 5, 'underdog'],
+        'Hannibal Barca' => [6, 8, 3, 'finisher'],
+        'King Kabalega' => [7, 5, 5, 'tough'],
+        'Fred Flintstone' => [7, 3, 7, 'tough'],
+        'SpongeBob SquarePants' => [3, 4, 10, 'tough'],
+        'Tom the Cat' => [4, 5, 8, 'opener'],
+        'Popeye' => [8, 3, 6, 'underdog'],
+        'Scooby-Doo' => [4, 3, 10, 'dodge'],
+        'Kirikou' => [3, 9, 5, 'underdog'],
+        'Simba' => [7, 4, 6, 'finisher'],
+        'James Bond' => [6, 6, 5, 'opener'],
+        'The Terminator' => [10, 5, 2, 'tough'],
+        'E.T.' => [1, 6, 10, 'dodge'],
+        'Rocky Balboa' => [8, 3, 6, 'underdog'],
+        'Marty McFly' => [4, 6, 7, 'dodge'],
+        'Doc Brown' => [2, 10, 5, 'opener'],
+        'Neo' => [8, 7, 2, 'finisher'],
+        'Sarah Connor' => [7, 6, 4, 'tough'],
+        'Elle Woods' => [2, 7, 8, 'finisher'],
+        'Maverick' => [6, 5, 6, 'opener'],
+        'Shrek' => [9, 3, 5, 'tough'],
+        'Vito Corleone' => [4, 7, 6, 'finisher'],
+        'Forrest Gump' => [6, 2, 9, 'dodge'],
+        'RoboCop' => [9, 5, 3, 'tough'],
+        'Austin Powers' => [3, 4, 10, 'dodge'],
+        'Prince Akeem' => [3, 5, 9, 'opener'],
+        'Sherlock Holmes' => [3, 10, 4, 'finisher'],
+        'Dracula' => [7, 6, 4, 'opener'],
+        'Don Quixote' => [5, 2, 10, 'underdog'],
+        'Alice' => [2, 8, 7, 'dodge'],
+        'Gandalf' => [7, 8, 2, 'finisher'],
+        'Harry Potter' => [5, 6, 6, 'underdog'],
+        'Captain Hook' => [6, 5, 6, 'opener'],
+        'Elizabeth Bennet' => [2, 8, 7, 'opener'],
+        'Anansi' => [3, 8, 6, 'dodge'],
+        'Okonkwo' => [9, 3, 5, 'brute'],
+        'Precious Ramotswe' => [3, 7, 7, 'tough'],
+        'Batman' => [8, 8, 1, 'finisher'],
+        'Superman' => [10, 3, 4, 'tough'],
+        'Wonder Woman' => [8, 5, 4, 'brute'],
+        'Asterix' => [4, 8, 5, 'underdog'],
+        'Tintin' => [3, 7, 7, 'dodge'],
+        'Catwoman' => [5, 6, 6, 'dodge'],
+        'Black Panther' => [7, 7, 3, 'finisher'],
+        'Storm' => [7, 5, 5, 'opener'],
+        'Aya of Yopougon' => [2, 8, 7, 'tough'],
+    ];
+
     /** How each of them really thinks and talks, for whoever writes their lines. */
     private const PERSONALITIES = [
         'Cleopatra' => 'Shrewd, multilingual stateswoman with a theatrical sense of occasion. Charms first, outmanoeuvres second; never forgets she is a queen.',
@@ -204,6 +272,21 @@ class Roster
         'Aya of Yopougon' => 'Level-headed young woman from 1970s Abidjan who wants to be a doctor. Sees through sweet talkers and tidies up everyone else\'s drama.',
     ];
 
+    /** One line of stats and trait for a built-in fighter, for the match brief and the character list. */
+    public static function describe(array $fighter): string
+    {
+        [$label, $effect] = Referee::TRAITS[$fighter['trait']];
+
+        return sprintf(
+            'Might %d, Wit %d, Charm %d; trait %s (%s).',
+            $fighter['stats']['might'],
+            $fighter['stats']['wit'],
+            $fighter['stats']['charm'],
+            $label,
+            $effect,
+        );
+    }
+
     /** The personality of a built-in character, by the name as listed. */
     public static function personality(string $name): ?string
     {
@@ -262,6 +345,8 @@ class Roster
             'key' => self::key($name),
             'name' => $name,
             'category' => $row[0],
+            'stats' => array_combine(Referee::STATS, array_slice(self::STATS[$name], 0, 3)),
+            'trait' => self::STATS[$name][3],
             'look' => array_combine(array_keys(Look::OPTIONS), [...array_slice($row, 1), ...self::FEATURES[$name]]),
         ];
     }
