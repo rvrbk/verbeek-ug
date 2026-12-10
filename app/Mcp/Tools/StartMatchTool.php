@@ -189,7 +189,7 @@ class StartMatchTool extends Tool
             'topic' => $schema->string()->max(120)->description('What they argue or fight about. Optional.'),
             'category' => $schema->string()->enum(['any', 'fiction', ...Roster::CATEGORIES])->description('Where random picks come from.'),
             'language' => $schema->string()->description('Two-letter code of the language you will write the dialogue in, e.g. en, fr, es, pt.'),
-            'interactive' => $schema->boolean()->description('Set to true when the user wants to play: they control the first fighter and choose a move every round (play-round). Leave out for a quick match that is decided for them.'),
+            'interactive' => $schema->boolean()->description('Set to true unless the user clearly only wants to watch: they control the first fighter and choose a move every round (play-round). Leave out only for a watch-only quick match that is decided for them.'),
         ];
     }
 }

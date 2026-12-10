@@ -228,10 +228,10 @@ ${arms(mood, huge, skin, outfit)}
 }
 
 const LABELS = {
-    en: { fight: 'Fight', argue: 'Argument', round: 'Round', ko: 'K.O.!', wins: '{name} wins!', about: 'About', again: 'Play again', skip: 'Skip to the end', open: 'Open replay', fighterHp: 'Health', argueHp: 'Crowd support' },
-    fr: { fight: 'Combat', argue: 'Débat', round: 'Round', ko: 'K.-O. !', wins: 'Victoire de {name} !', about: 'Sujet', again: 'Revoir', skip: 'Aller à la fin', open: 'Ouvrir le replay', fighterHp: 'Santé', argueHp: 'Soutien du public' },
-    es: { fight: 'Pelea', argue: 'Debate', round: 'Asalto', ko: '¡K.O.!', wins: '¡Gana {name}!', about: 'Tema', again: 'Repetir', skip: 'Ir al final', open: 'Abrir repetición', fighterHp: 'Salud', argueHp: 'Apoyo del público' },
-    pt: { fight: 'Luta', argue: 'Debate', round: 'Assalto', ko: 'K.O.!', wins: '{name} vence!', about: 'Tema', again: 'Ver de novo', skip: 'Ir para o fim', open: 'Abrir repetição', fighterHp: 'Saúde', argueHp: 'Apoio do público' },
+    en: { fight: 'Fight', argue: 'Argument', round: 'Round', ko: 'K.O.!', wins: '{name} wins!', about: 'About', again: 'Play again', skip: 'Skip to the end', open: 'Open replay', fighterHp: 'Health', argueHp: 'Crowd support', might: 'Might', wit: 'Wit', charm: 'Charm', clash: 'Clash', moves: { strike: 'Strike', feint: 'Feint', guard: 'Guard', special: 'Special' }, traits: { brute: 'Brute', tough: 'Tough', opener: 'Opener', finisher: 'Finisher', dodge: 'Dodge', underdog: 'Underdog' } },
+    fr: { fight: 'Combat', argue: 'Débat', round: 'Round', ko: 'K.-O. !', wins: 'Victoire de {name} !', about: 'Sujet', again: 'Revoir', skip: 'Aller à la fin', open: 'Ouvrir le replay', fighterHp: 'Santé', argueHp: 'Soutien du public', might: 'Force', wit: 'Esprit', charm: 'Charme', clash: 'Choc', moves: { strike: 'Attaque', feint: 'Feinte', guard: 'Garde', special: 'Spécial' }, traits: { brute: 'Brute', tough: 'Costaud', opener: 'Ouvreur', finisher: 'Finisseur', dodge: 'Esquive', underdog: 'Outsider' } },
+    es: { fight: 'Pelea', argue: 'Debate', round: 'Asalto', ko: '¡K.O.!', wins: '¡Gana {name}!', about: 'Tema', again: 'Repetir', skip: 'Ir al final', open: 'Abrir repetición', fighterHp: 'Salud', argueHp: 'Apoyo del público', might: 'Fuerza', wit: 'Ingenio', charm: 'Encanto', clash: 'Choque', moves: { strike: 'Ataque', feint: 'Finta', guard: 'Guardia', special: 'Especial' }, traits: { brute: 'Bruto', tough: 'Duro', opener: 'Abridor', finisher: 'Rematador', dodge: 'Esquiva', underdog: 'Aspirante' } },
+    pt: { fight: 'Luta', argue: 'Debate', round: 'Assalto', ko: 'K.O.!', wins: '{name} vence!', about: 'Tema', again: 'Ver de novo', skip: 'Ir para o fim', open: 'Abrir repetição', fighterHp: 'Saúde', argueHp: 'Apoio do público', might: 'Força', wit: 'Engenho', charm: 'Encanto', clash: 'Choque', moves: { strike: 'Ataque', feint: 'Finta', guard: 'Guarda', special: 'Especial' }, traits: { brute: 'Brutamontes', tough: 'Duro', opener: 'Abridor', finisher: 'Finalizador', dodge: 'Esquiva', underdog: 'Azarão' } },
 }
 
 function element(tag, className, text) {
@@ -271,7 +271,10 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
         const fill = element('i')
         bar.append(fill)
         const damage = element('div', 'sd-damage')
-        box.append(avatar, damage, element('div', 'sd-name', fighter.name), bar)
+        const stats = fighter.stats
+            ? element('div', 'sd-stats', `${t.might} ${fighter.stats.might} · ${t.wit} ${fighter.stats.wit} · ${t.charm} ${fighter.stats.charm}${fighter.trait ? ` · ${t.traits[fighter.trait] ?? ''}` : ''}`)
+            : null
+        box.append(avatar, damage, element('div', 'sd-name', fighter.name), ...(stats ? [stats] : []), bar)
         fighters[side] = { box, bar, fill, damage, name: fighter.name }
     })
     stage.append(fighters.a.box, element('div', 'sd-vs', 'VS'), fighters.b.box)
@@ -279,11 +282,12 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
     const talk = element('div', 'sd-talkbox')
     talk.setAttribute('aria-live', 'polite')
     const banner = element('div', 'sd-banner')
+    const moves = element('div', 'sd-moves')
     const controls = element('div', 'sd-controls')
 
     arena.append(header)
     if (match.topic) arena.append(element('p', 'sd-topic', `${t.about}: ${match.topic}`))
-    arena.append(stage, banner, talk, controls)
+    arena.append(stage, moves, banner, talk, controls)
     root.replaceChildren(arena)
 
     const setState = (side, state) => { fighters[side].box.dataset.state = state }
@@ -301,6 +305,7 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
         clear()
         talk.replaceChildren()
         banner.textContent = ''
+        moves.textContent = ''
         arena.classList.remove('sd-over')
         roundLabel.textContent = ''
         sides.forEach((side) => { setState(side, 'calm'); setHp(side, 100); fighters[side].box.classList.remove('sd-hit', 'sd-lunge') })
@@ -325,6 +330,9 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
             [() => {
                 roundLabel.textContent = `${t.round} ${i + 1}`
                 banner.textContent = ''
+                moves.textContent = round.moves
+                    ? sides.map((side) => `${fighters[side].name}: ${t.moves[round.moves[side]] ?? round.moves[side]}`).join(' · ') + (round.clash ? ` · ${t.clash}` : '')
+                    : ''
                 talk.replaceChildren()
                 sides.forEach((side) => { setState(side, 'calm'); fighters[side].box.classList.remove('sd-hit', 'sd-lunge') })
             }, 500],
