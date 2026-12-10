@@ -78,6 +78,7 @@ Showdown lets two historical figures or characters from cartoons, films, books a
  - Comic: Batman, Superman, Wonder Woman, Asterix, Tintin, Catwoman, Black Panther, Storm, Aya of Yopougon
 - Apps that support MCP Apps show the arena in the chat; others get a replay link
 - Page: https://verbeek.ug/showdown (also /fr/showdown, /es/showdown, /pt/showdown)
+- Request a character: a form on the Showdown page (https://verbeek.ug/showdown#request) lets visitors suggest historical figures or fictional characters; each request is reviewed, and the visitor's name is shown with the character only if they allow it
 - Troubleshooting: https://verbeek.ug/showdown#help
 - Privacy: https://verbeek.ug/privacy (no account; match text is stored and anyone with a replay link can watch it)
 - Support: info@verbeek.ug

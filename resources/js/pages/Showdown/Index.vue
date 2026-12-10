@@ -18,6 +18,7 @@
                     <button v-for="fighter in group.fighters" :key="fighter.key" type="button" class="sd-pick" :class="{ on: picked.includes(fighter.name) }" :aria-pressed="picked.includes(fighter.name)" @click="toggle(fighter.name)">
                         <span class="sd-face sd-face-large sd-portrait" v-html="avatar(fighter.look)"></span>
                         {{ fighter.name }}
+                        <small v-if="fighter.requested_by" class="sd-credit">{{ $t('showdown.requested_by', { name: fighter.requested_by }) }}</small>
                     </button>
                 </div>
             </div>
@@ -66,6 +67,31 @@
             <ul class="sd-prompts">
                 <li v-for="n in 4" :key="n">{{ $t(`showdown.try${n}`) }}</li>
             </ul>
+        </section>
+
+        <section id="request" class="sd-section">
+            <h2>{{ $t('showdown.req_title') }}</h2>
+            <p>{{ $t('showdown.req_text') }}</p>
+            <p v-if="requestState === 'done'" class="sd-thanks" role="status">{{ $t('showdown.req_thanks') }}</p>
+            <form v-else class="sd-form" @submit.prevent="sendRequest">
+                <label>{{ $t('showdown.req_character') }}
+                    <input v-model.trim="request.character" type="text" maxlength="60" minlength="2" required autocomplete="off">
+                </label>
+                <label>{{ $t('showdown.req_note') }}
+                    <textarea v-model.trim="request.note" maxlength="300" rows="3"></textarea>
+                </label>
+                <label>{{ $t('showdown.req_name') }}
+                    <input v-model.trim="request.display_name" type="text" maxlength="40" autocomplete="off">
+                </label>
+                <label class="sd-check">
+                    <input v-model="request.show_name" type="checkbox" :disabled="!request.display_name">
+                    {{ $t('showdown.req_show') }}
+                </label>
+                <input v-model="request.website" type="text" name="website" class="sd-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="sd-hint">{{ $t('showdown.req_hint') }}</p>
+                <p v-if="requestState === 'error' || requestState === 'limit'" class="sd-error" role="alert">{{ $t(requestState === 'limit' ? 'showdown.req_limit' : 'showdown.req_error') }}</p>
+                <button type="submit" class="sd-action sd-primary" :disabled="requestState === 'sending'">{{ $t(requestState === 'sending' ? 'showdown.req_sending' : 'showdown.req_send') }}</button>
+            </form>
         </section>
 
         <section id="help" class="sd-section">
@@ -132,7 +158,9 @@ export default {
             copied: false,
             scoreboard: [],
             matches: [],
-            loaded: false
+            loaded: false,
+            request: { character: '', note: '', display_name: '', show_name: false, website: '' },
+            requestState: 'idle'
         }
     },
     computed: {
@@ -178,6 +206,23 @@ export default {
             const second = (first + 1 + Math.floor(Math.random() * (this.fighters.length - 1))) % this.fighters.length
             this.picked = [this.fighters[first].name, this.fighters[second].name]
         },
+        async sendRequest() {
+            this.requestState = 'sending'
+            try {
+                const response = await fetch('/api/showdown/requests', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                    },
+                    body: JSON.stringify({ ...this.request, show_name: Boolean(this.request.display_name && this.request.show_name) })
+                })
+                this.requestState = response.ok ? 'done' : response.status === 429 ? 'limit' : 'error'
+            } catch (error) {
+                this.requestState = 'error'
+            }
+        },
         async copy() {
             await navigator.clipboard.writeText(this.sentence)
             this.copied = true
@@ -207,6 +252,17 @@ export default {
 .sd-card { display: flex; flex-direction: column; gap: .5rem; padding: 1rem; background: #121a23; border: 1px solid #2e3d4f; overflow-wrap: anywhere; }
 .sd-card:hover { border-color: #ff7a1a; }
 .sd-pair { display: flex; justify-content: center; gap: 1.5rem; }
+.sd-credit { color: #ffb066; font-size: .7rem; }
+.sd-form { display: grid; gap: 1rem; max-width: 36rem; }
+.sd-form label { display: grid; gap: .35rem; color: #a9b7c6; font-size: .95rem; }
+.sd-form input[type='text'], .sd-form textarea { padding: .65rem .8rem; background: #121a23; border: 2px solid #2e3d4f; color: #fff; font: inherit; }
+.sd-form input[type='text']:focus, .sd-form textarea:focus { outline: none; border-color: #ff7a1a; }
+.sd-form .sd-check { display: flex; align-items: center; gap: .6rem; }
+.sd-hidden { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sd-hint { font-size: .85rem; margin: 0; }
+.sd-error { color: #ff8a8a !important; margin: 0; }
+.sd-thanks { color: #8fe0a8 !important; }
+.sd-form .sd-action { justify-self: start; }
 .sd-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; }
 .sd-pick { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .4rem; padding: .75rem .25rem; background: #121a23; border: 2px solid #2e3d4f; color: #fff; font-size: .8rem; line-height: 1.25; cursor: pointer; }
 /* The layout restyles every button on hover; these cards keep their own colours */

@@ -172,6 +172,7 @@
                     <p class="hb-section-label text-sm tracking-widest uppercase">Showdown</p>
                     <h2 class="hb-section-title">{{ $t('showdown.teaser_title') }}</h2>
                     <p class="hb-section-subtitle">{{ $t('showdown.teaser_text') }}</p>
+                    <p class="hb-section-subtitle">{{ $t('showdown.teaser_request') }} <router-link to="/showdown#request">{{ $t('showdown.teaser_request_link') }}</router-link></p>
                     <router-link to="/showdown" class="hb-btn hb-btn-primary">{{ $t('showdown.teaser_button') }}</router-link>
                 </div>
                 <ShowdownArena demo />

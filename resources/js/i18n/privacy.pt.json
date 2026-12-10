@@ -14,6 +14,10 @@
             "body": "Não há conta nem início de sessão. De cada combate guardamos o que o seu assistente de IA nos envia: os nomes das personagens, o aspeto, se lutam ou discutem, o tema, a língua, o diálogo, o resultado e a hora. Não recebemos o resto da sua conversa. Não ponha dados pessoais num combate."
         },
         {
+            "heading": "Pedidos de personagens",
+            "body": "Se pedir uma personagem, guardamos a personagem, a sua nota e, se o indicar, o seu nome. Recebemo-los numa mensagem do Telegram e lemo-los antes de mostrar o que quer que seja. O seu nome só aparece com a personagem se assinalar a caixa e a acrescentarmos. Não inclua dados pessoais num pedido."
+        },
+        {
             "heading": "Quem pode ver um combate",
             "body": "Qualquer pessoa com a ligação da repetição pode vê-lo. Recebemos uma mensagem no Telegram com os nomes dos lutadores para verificar os combates novos; os que aprovamos são listados no site. Os combates entre personagens incluídas, e os aprovados, contam para a classificação."
         },

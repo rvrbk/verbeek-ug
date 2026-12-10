@@ -14,6 +14,10 @@
             "body": "Il n’y a ni compte ni connexion. Pour chaque combat, nous enregistrons ce que votre assistant IA nous envoie : le nom des personnages, leur apparence, s’ils se battent ou débattent, le sujet, la langue, les dialogues, le résultat et l’heure. Nous ne recevons pas le reste de votre conversation. Ne mettez pas de données personnelles dans un combat."
         },
         {
+            "heading": "Demandes de personnages",
+            "body": "Si vous demandez un personnage, nous conservons le personnage, votre note et, si vous en indiquez un, votre nom. Nous les recevons dans un message Telegram et les lisons avant que quoi que ce soit ne soit affiché. Votre nom n’apparaît avec le personnage que si vous cochez la case et que nous l’ajoutons. N’indiquez pas de données personnelles dans une demande."
+        },
+        {
             "heading": "Qui peut voir un combat",
             "body": "Toute personne disposant du lien du replay peut le regarder. Nous recevons un message Telegram avec le nom des combattants pour vérifier les nouveaux combats ; ceux que nous approuvons sont listés sur le site. Les combats entre personnages intégrés, et les combats approuvés, comptent au classement."
         },

@@ -22,6 +22,8 @@
     <p>{{ $text['play_text'] }} {{ \App\Support\Seo::SITE }}/mcp/showdown</p>
     <p>{{ $text['claude_web'] }}</p>
     <p>{{ $text['others_text'] }} {{ $text['apps_note'] }}</p>
+    <h2>{{ $text['req_title'] }}</h2>
+    <p>{{ $text['req_text'] }}</p>
     <h2>{{ $text['help'] }}</h2>
     @for ($n = 1; $n <= 6; $n++)
         <h3>{{ $text['q' . $n] }}</h3>

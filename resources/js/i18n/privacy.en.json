@@ -14,6 +14,10 @@
             "body": "There is no account or sign-in. For each match we store what your AI assistant sends us: the character names, how they look, whether they fight or argue, the topic, the language, the dialogue, the result and the time. We do not receive the rest of your conversation. Please keep personal details out of a match."
         },
         {
+            "heading": "Character requests",
+            "body": "If you request a character, we store the character, your note and, if you give one, your name. We receive them in a Telegram message and read them before anything is shown. Your name is only shown with the character if you tick the box and we add it. Please keep personal details out of a request."
+        },
+        {
             "heading": "Who can see a match",
             "body": "Anyone with the replay link can watch it. We receive a Telegram message with the names of the fighters so we can check new matches; the ones we approve are listed on the site. Matches between built-in characters, and approved matches, count on the scoreboard."
         },

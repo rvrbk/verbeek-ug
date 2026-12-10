@@ -140,6 +140,12 @@ class Roster
     ];
 
     /**
+     * Characters a visitor asked for, with the name they allowed us to show: character => name.
+     * Add a character here when adding it to the roster, only if the visitor ticked "show my name".
+     */
+    private const REQUESTED_BY = [];
+
+    /**
      * name => [might, wit, charm, trait]. Every character has 17 points to spend, so none is simply the best;
      * the trait is one of Referee::TRAITS.
      */
@@ -347,6 +353,7 @@ class Roster
             'category' => $row[0],
             'stats' => array_combine(Referee::STATS, array_slice(self::STATS[$name], 0, 3)),
             'trait' => self::STATS[$name][3],
+            'requested_by' => self::REQUESTED_BY[$name] ?? null,
             'look' => array_combine(array_keys(Look::OPTIONS), [...array_slice($row, 1), ...self::FEATURES[$name]]),
         ];
     }
