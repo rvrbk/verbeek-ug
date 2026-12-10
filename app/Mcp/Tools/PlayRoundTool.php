@@ -2,6 +2,7 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Resources\ArenaApp;
 use App\Models\ShowdownMatch;
 use App\Support\Showdown\Duel;
 use App\Support\Showdown\Referee;
@@ -13,13 +14,15 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Attributes\RendersApp;
 use Laravel\Mcp\Server\Attributes\Title;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 
 #[Name('play-round')]
 #[Title('Play a round')]
-#[Description('Play one round of an interactive match with the move the user chose for fighter a. Returns what happened and the moves left, or tells you to call play-match when the match is over.')]
+#[Description('Play one round of an interactive match with the move the user chose for fighter a. Shows the animated arena for that round and returns what happened and the moves left, or tells you to call play-match when the match is over.')]
+#[RendersApp(resource: ArenaApp::class)]
 #[IsDestructive]
 class PlayRoundTool extends Tool
 {
@@ -101,8 +104,13 @@ class PlayRoundTool extends Tool
             $text .= "\n\nTell the user in one or two lines what happened, then ask which move to play next: ".implode(', ', $next).'.';
         }
 
+        $text .= "\nIf the arena is shown above, it already animates this round: do not describe the blow in detail.";
+
+        /* The arena app plays only the newest round of a live match, without dialogue or a replay link. */
         return Response::make(Response::text($text))->withStructuredContent([
-            'match' => $match->code,
+            ...$match->replay(),
+            'live' => true,
+            'url' => null,
             'round' => $round,
             'hp' => $round['hp'],
             'finished' => $round['ko'],

@@ -15,6 +15,7 @@ use App\Support\Showdown\Referee;
 use App\Support\Showdown\Roster;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Laravel\Mcp\Server\Attributes\RendersApp;
 use Tests\TestCase;
 
 class ShowdownGameTest extends TestCase
@@ -139,6 +140,24 @@ class ShowdownGameTest extends TestCase
 
         ShowdownServer::tool(PlayRoundTool::class, ['match' => $match->code, 'move' => 'strike'])->assertHasErrors();
         ShowdownServer::tool(PlayMatchTool::class, $this->story($match))->assertOk()->assertSee('/showdown/match/'.$match->code);
+    }
+
+    public function test_each_round_gives_the_arena_the_match_so_far_to_animate(): void
+    {
+        ShowdownServer::tool(StartMatchTool::class, ['fighters' => [['name' => 'Batman'], ['name' => 'Gandalf']], 'interactive' => true]);
+        $match = ShowdownMatch::sole();
+
+        ShowdownServer::tool(PlayRoundTool::class, ['match' => $match->code, 'move' => 'guard'])
+            ->assertStructuredContent(fn ($json) => $json
+                ->where('live', true)
+                ->where('url', null)
+                ->where('code', $match->code)
+                ->has('rounds', 1)
+                ->has('rounds.0.moves.a')
+                ->has('fighters.0.stats')
+                ->etc());
+
+        $this->assertSame([PlayRoundTool::class], array_filter([PlayRoundTool::class], fn ($tool) => (new \ReflectionClass($tool))->getAttributes(RendersApp::class)));
     }
 
     public function test_a_special_move_can_be_played_once_and_a_quick_match_has_no_rounds_to_play(): void

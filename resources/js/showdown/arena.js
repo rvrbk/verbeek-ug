@@ -253,6 +253,12 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
     let timers = []
     const clear = () => { timers.forEach(clearTimeout); timers = [] }
 
+    /* A live match is still being played: animate only the newest round, from the health left by the one before. */
+    const live = Boolean(match.live)
+    const rounds = live ? match.rounds.slice(-1) : match.rounds
+    const offset = match.rounds.length - rounds.length
+    const start = live && match.rounds.length > 1 ? match.rounds[match.rounds.length - 2].hp : { a: 100, b: 100 }
+
     const arena = element('div', `sd sd-${match.mode}`)
     const header = element('div', 'sd-header')
     const roundLabel = element('span', 'sd-round')
@@ -308,7 +314,7 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
         moves.textContent = ''
         arena.classList.remove('sd-over')
         roundLabel.textContent = ''
-        sides.forEach((side) => { setState(side, 'calm'); setHp(side, 100); fighters[side].box.classList.remove('sd-hit', 'sd-lunge') })
+        sides.forEach((side) => { setState(side, 'calm'); setHp(side, start[side]); fighters[side].box.classList.remove('sd-hit', 'sd-lunge') })
     }
     const finish = () => {
         const winner = match.winner
@@ -323,12 +329,12 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
 
     /* Each step is [what happens, milliseconds before the next step]. */
     const reading = (text = '') => Math.min(7500, 1600 + text.length * 45)
-    const steps = () => match.rounds.flatMap((round, i) => {
+    const steps = () => rounds.flatMap((round, i) => {
         const attacker = round.attacker
         const defender = attacker === 'a' ? 'b' : 'a'
         return [
             [() => {
-                roundLabel.textContent = `${t.round} ${i + 1}`
+                roundLabel.textContent = `${t.round} ${offset + i + 1}`
                 banner.textContent = ''
                 moves.textContent = round.moves
                     ? sides.map((side) => `${fighters[side].name}: ${t.moves[round.moves[side]] ?? round.moves[side]}`).join(' · ') + (round.clash ? ` · ${t.clash}` : '')
@@ -336,8 +342,8 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
                 talk.replaceChildren()
                 sides.forEach((side) => { setState(side, 'calm'); fighters[side].box.classList.remove('sd-hit', 'sd-lunge') })
             }, 500],
-            [() => { setState(defender, 'talk'); say(defender, round[defender]) }, reading(round[defender])],
-            [() => { setState(defender, 'calm'); setState(attacker, 'talk'); say(attacker, round[attacker]) }, reading(round[attacker])],
+            ...(round[defender] ? [[() => { setState(defender, 'talk'); say(defender, round[defender]) }, reading(round[defender])]] : []),
+            ...(round[attacker] ? [[() => { setState(defender, 'calm'); setState(attacker, 'talk'); say(attacker, round[attacker]) }, reading(round[attacker])]] : []),
             [() => {
                 setState(attacker, 'win')
                 setState(defender, 'hurt')
@@ -345,7 +351,7 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
                 fighters[defender].box.classList.add('sd-hit')
                 fighters[defender].damage.textContent = `-${round.damage}`
                 setHp(defender, round.hp[defender])
-                banner.textContent = round.move
+                banner.textContent = round.move ?? (round.traits ?? []).map((key) => t.traits[key] ?? '').join(' · ')
             }, 2600],
         ]
     })
@@ -353,11 +359,11 @@ export function createArena(root, match, { onOpen, loop = false } = {}) {
         reset()
         let at = 0
         steps().forEach(([run, wait]) => { timers.push(setTimeout(run, at)); at += wait })
-        timers.push(setTimeout(finish, at))
+        if (match.winner) timers.push(setTimeout(finish, at))
         if (loop) timers.push(setTimeout(play, at + 6000))
     }
 
-    if (!loop) {
+    if (!loop && !live) {
         const button = (label, onClick) => {
             const node = element('button', '', label)
             node.type = 'button'
