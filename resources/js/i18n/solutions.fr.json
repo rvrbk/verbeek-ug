@@ -29,6 +29,7 @@
     },
     "order": [
         "mobile-money-integration",
+        "payments-integration",
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
@@ -123,9 +124,103 @@
                 }
             ],
             "related": [
+                "payments-integration",
                 "inventory-and-records-software",
                 "whatsapp-and-sms-automation",
                 "job-search-and-cv-assistant",
+                "business-process-monitoring"
+            ]
+        },
+        "payments-integration": {
+            "card_title": "Intégration des paiements",
+            "summary": "Acceptez virements, banque USSD, portefeuilles, cartes et mobile money dans un seul système, pour que chaque paiement corresponde automatiquement à une commande.",
+            "seo": {
+                "title": "Intégration des paiements en Afrique | verbeek.ug",
+                "description": "Connectez virements, banque USSD, portefeuilles, agents POS, cartes et mobile money à votre site ou système, avec reçus et rapprochement automatiques."
+            },
+            "h1": "Intégration des paiements pour les entreprises africaines",
+            "lead": "Recevez virements, paiements par USSD, portefeuille, carte et mobile money dans un seul site, une seule application ou un seul système, pour que chaque paiement soit rapproché automatiquement d'une commande au lieu qu'une personne vérifie un téléphone ou un relevé bancaire.",
+            "problem": {
+                "paragraphs": [
+                    "Les clients paient de nombreuses façons : un virement, un code USSD, une application de portefeuille, une carte, un paiement chez un agent avec un terminal POS ou le mobile money. Beaucoup d'entreprises confirment encore chacun à la main, depuis une application bancaire, un SMS ou une capture d'écran envoyée sur WhatsApp.",
+                    "Cela fonctionne avec cinq commandes par jour. À cinquante, cela ne tient plus : des paiements sont manqués ou confirmés deux fois, un mauvais montant est accepté, le personnel devient le goulot d'étranglement et, en fin de mois, personne ne sait quel paiement correspond à quelle commande."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Du temps de personnel passé à vérifier applications bancaires, relevés et captures d'écran",
+                    "Des commandes retardées ou perdues parce que le paiement n'est pas confirmé assez vite",
+                    "Des captures de virement fausses ou modifiées, et des paiements qui ne sont jamais arrivés",
+                    "De l'argent impossible à relier à une facture en fin de mois",
+                    "Des remboursements et des litiges clients réglés de mémoire"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Définir le parcours",
+                        "text": "Comment vos clients paient-ils réellement, payez-vous aussi des fournisseurs, du personnel ou des agents, et quel système doit savoir quand de l'argent circule ?"
+                    },
+                    {
+                        "title": "Choisir la voie",
+                        "text": "Se connecter à un prestataire de paiement ou un agrégateur qui couvre les moyens de paiement et les pays voulus, ou directement à une banque ou un portefeuille. Nous expliquons les compromis en frais, délai de mise en place et couverture avant que vous décidiez."
+                    },
+                    {
+                        "title": "Construire et tester en sandbox",
+                        "text": "Le client paie par le moyen qu'il préfère. Votre système reçoit le résultat par callback et vérifie aussi lui-même le statut au cas où un callback serait perdu."
+                    },
+                    {
+                        "title": "Sécuriser",
+                        "text": "Chaque demande de paiement n'est faite qu'une seule fois, même si le client appuie deux fois ou si un appel réseau est répété. Les montants sont comparés à la commande, les callbacks sont vérifiés et chaque événement est journalisé."
+                    },
+                    {
+                        "title": "Passer en production et rapprocher",
+                        "text": "Nous vous accompagnons dans les étapes de mise en production du prestataire, puis nous ajoutons un rapport de rapprochement quotidien qui compare les relevés du prestataire et de la banque à vos commandes et signale tout écart."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "Ce que cela implique généralement :",
+                "items": [
+                    "Les API de prestataires de paiement et d'agrégateurs, choisies par pays et par moyen de paiement",
+                    "Le rapprochement des virements avec des numéros de compte virtuels uniques ou des références de paiement",
+                    "Les paiements par banque USSD, portefeuille et carte via la page de paiement du prestataire",
+                    "Les API d'encaissement et de décaissement mobile money là où elles sont utilisées",
+                    "Des callbacks (webhooks) et des vérifications de statut en secours",
+                    "Des files d'attente Laravel pour les nouvelles tentatives, et un registre de chaque événement de paiement",
+                    "Des reçus par e-mail, SMS ou WhatsApp"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Quels moyens de paiement pouvez-vous intégrer ?",
+                    "a": "Virements, banque USSD, portefeuilles, cartes et mobile money, en général via un prestataire qui en couvre plusieurs dans une seule intégration. Les moyens disponibles dépendent du pays, nous commençons donc par le vérifier."
+                },
+                {
+                    "q": "Combien de temps prend une intégration des paiements ?",
+                    "a": "Construire et tester un parcours d'encaissement standard dans la sandbox du prestataire prend souvent quelques semaines. L'accord du prestataire pour la mise en production ne dépend pas de nous et peut prendre plus de temps, nous lançons donc ces démarches tôt."
+                },
+                {
+                    "q": "Ai-je besoin d'une entreprise enregistrée ?",
+                    "a": "Les prestataires exigent en général une entreprise enregistrée et un compte marchand ou professionnel avant d'accorder l'accès en production. Les exigences varient selon le prestataire et le pays et évoluent, nous vous disons donc ce qu'il vous faudra lors de la première consultation gratuite."
+                },
+                {
+                    "q": "Comment rapprochez-vous un virement d'une commande ?",
+                    "a": "Chaque commande reçoit sa propre référence de paiement ou son propre numéro de compte virtuel, ce qui permet de relier un virement entrant à la commande sans que personne lise un relevé. Tout ce qui ne correspond pas est signalé pour qu'une personne l'examine."
+                },
+                {
+                    "q": "Est-ce sécurisé ?",
+                    "a": "Les clients saisissent leurs données de carte, codes PIN et mots de passe chez le prestataire, jamais sur votre site. Votre système ne conserve que des références et des montants. Nous vérifions aussi les callbacks, gardons les identifiants d'API hors du code et journalisons chaque événement de paiement pour qu'il soit auditable."
+                },
+                {
+                    "q": "Pouvez-vous aussi payer, pas seulement encaisser ?",
+                    "a": "Oui. Les décaissements permettent de payer personnel, fournisseurs, agents ou remboursements directement sur un compte bancaire ou un portefeuille, avec des validations et des plafonds pour qu'une seule personne ne puisse pas envoyer d'argent seule."
+                }
+            ],
+            "related": [
+                "mobile-money-integration",
+                "inventory-and-records-software",
+                "whatsapp-and-sms-automation",
                 "business-process-monitoring"
             ]
         },

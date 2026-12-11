@@ -29,6 +29,7 @@
     },
     "order": [
         "mobile-money-integration",
+        "payments-integration",
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
@@ -123,9 +124,103 @@
                 }
             ],
             "related": [
+                "payments-integration",
                 "inventory-and-records-software",
                 "whatsapp-and-sms-automation",
                 "job-search-and-cv-assistant",
+                "business-process-monitoring"
+            ]
+        },
+        "payments-integration": {
+            "card_title": "Payments integration",
+            "summary": "Accept bank transfers, USSD banking, wallets, cards and mobile money in one system, so every payment matches an order automatically.",
+            "seo": {
+                "title": "Payments Integration for African Businesses | verbeek.ug",
+                "description": "Connect bank transfers, USSD banking, wallets, POS agents, cards and mobile money to your website or system, with automatic receipts and reconciliation."
+            },
+            "h1": "Payments integration for African businesses",
+            "lead": "Take bank transfers, USSD banking, wallet, card and mobile money payments into one website, app or system, so every payment is matched to an order automatically instead of someone checking a phone or a bank statement.",
+            "problem": {
+                "paragraphs": [
+                    "Customers pay in many ways: a bank transfer, a USSD code, a wallet app, a card, a payment at an agent's POS terminal or mobile money. Many businesses still confirm each one by hand, from a bank app, a text message or a screenshot sent on WhatsApp.",
+                    "That works at five orders a day. At fifty it breaks: payments are missed or confirmed twice, the wrong amount is accepted, staff become the bottleneck, and at month end nobody can say which payment belongs to which order."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Staff time spent checking bank apps, statements and screenshots",
+                    "Orders delayed or lost because payment is not confirmed quickly",
+                    "Fake or edited transfer screenshots, and payments that never arrived",
+                    "Money you cannot trace to an invoice at month end",
+                    "Refunds and customer disputes settled from memory"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Agree the flow",
+                        "text": "Which ways do your customers actually pay, do you also pay out to suppliers, staff or agents, and which system needs to know when money moves?"
+                    },
+                    {
+                        "title": "Choose the route",
+                        "text": "Connect to a payment provider or aggregator that covers the methods and countries you need, or to a bank or wallet directly. We explain the trade-offs in fees, setup time and coverage before you decide."
+                    },
+                    {
+                        "title": "Build and test in the sandbox",
+                        "text": "The customer pays by the method they prefer. Your system receives the result by callback and also checks the status itself in case a callback is lost."
+                    },
+                    {
+                        "title": "Make it safe",
+                        "text": "Every payment request is made only once, even if a customer taps twice or a network call is retried. Amounts are checked against the order, callbacks are verified and every event is logged."
+                    },
+                    {
+                        "title": "Go live and reconcile",
+                        "text": "We help you through the provider's go-live steps, then add a daily reconciliation report that matches provider and bank records to your orders and flags anything that does not line up."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "What this usually involves:",
+                "items": [
+                    "Payment provider and aggregator APIs, chosen per country and per method",
+                    "Bank transfer matching with unique virtual account numbers or payment references",
+                    "USSD banking, wallet and card payments through the provider's checkout",
+                    "Mobile money collection and disbursement APIs where they are used",
+                    "Callbacks (webhooks) plus status checks as a fallback",
+                    "Laravel queues for retries, and a ledger of every payment event",
+                    "Receipts by email, SMS or WhatsApp"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Which payment methods can you integrate?",
+                    "a": "Bank transfers, USSD banking, wallets, cards and mobile money, usually through a provider that covers several of them in one integration. Which ones are available depends on the country, so we check that first."
+                },
+                {
+                    "q": "How long does a payments integration take?",
+                    "a": "Building and testing a standard collection flow against the provider's sandbox is often a matter of a few weeks. The provider's approval to go live is outside our control and can take longer, so we start that paperwork early."
+                },
+                {
+                    "q": "Do I need a registered business?",
+                    "a": "Providers generally require a registered business and a merchant or business account before they approve live access. Requirements differ per provider and country and change over time, so we tell you what you will need in the free first consultation."
+                },
+                {
+                    "q": "How do you match a bank transfer to an order?",
+                    "a": "Each order gets its own payment reference or virtual account number, so an incoming transfer can be linked to it without anyone reading a statement. Anything that does not match is flagged for a person to look at."
+                },
+                {
+                    "q": "Is it secure?",
+                    "a": "Customers enter card details, PINs and passwords with the provider, never on your site. Your system only stores references and amounts. We also verify callbacks, keep API credentials out of the code and log every payment event so it can be audited."
+                },
+                {
+                    "q": "Can you pay out as well as collect?",
+                    "a": "Yes. Disbursements let you pay staff, suppliers, agents or refunds straight to a bank account or wallet, with approvals and limits so that no single person can send money alone."
+                }
+            ],
+            "related": [
+                "mobile-money-integration",
+                "inventory-and-records-software",
+                "whatsapp-and-sms-automation",
                 "business-process-monitoring"
             ]
         },

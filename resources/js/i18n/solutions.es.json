@@ -29,6 +29,7 @@
     },
     "order": [
         "mobile-money-integration",
+        "payments-integration",
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
@@ -123,9 +124,103 @@
                 }
             ],
             "related": [
+                "payments-integration",
                 "inventory-and-records-software",
                 "whatsapp-and-sms-automation",
                 "job-search-and-cv-assistant",
+                "business-process-monitoring"
+            ]
+        },
+        "payments-integration": {
+            "card_title": "Integración de pagos",
+            "summary": "Acepte transferencias, banca USSD, billeteras, tarjetas y dinero móvil en un solo sistema, para que cada pago coincida automáticamente con un pedido.",
+            "seo": {
+                "title": "Integración de pagos para empresas africanas | verbeek.ug",
+                "description": "Conecte transferencias, banca USSD, billeteras, agentes POS, tarjetas y dinero móvil a su web o sistema, con recibos y conciliación automáticos."
+            },
+            "h1": "Integración de pagos para empresas africanas",
+            "lead": "Reciba transferencias, pagos por USSD, billetera, tarjeta y dinero móvil en una sola web, app o sistema, para que cada pago se asocie automáticamente a un pedido en lugar de que alguien revise un teléfono o un extracto bancario.",
+            "problem": {
+                "paragraphs": [
+                    "Los clientes pagan de muchas maneras: una transferencia, un código USSD, una app de billetera, una tarjeta, un pago en el terminal POS de un agente o dinero móvil. Muchas empresas siguen confirmando cada uno a mano, desde una app bancaria, un mensaje de texto o una captura enviada por WhatsApp.",
+                    "Con cinco pedidos al día funciona. Con cincuenta se rompe: se pierden pagos o se confirman dos veces, se acepta un importe equivocado, el personal se convierte en el cuello de botella y a fin de mes nadie sabe qué pago corresponde a qué pedido."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Tiempo del personal dedicado a revisar apps bancarias, extractos y capturas",
+                    "Pedidos retrasados o perdidos porque el pago no se confirma con rapidez",
+                    "Capturas de transferencia falsas o editadas, y pagos que nunca llegaron",
+                    "Dinero que no se puede vincular a una factura a fin de mes",
+                    "Reembolsos y disputas con clientes resueltos de memoria"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Acordar el flujo",
+                        "text": "¿De qué formas pagan realmente sus clientes, también paga usted a proveedores, personal o agentes, y qué sistema necesita saber cuándo se mueve el dinero?"
+                    },
+                    {
+                        "title": "Elegir la vía",
+                        "text": "Conectarse a un proveedor de pagos o agregador que cubra los métodos y países que necesita, o directamente a un banco o billetera. Explicamos las ventajas e inconvenientes en comisiones, plazo de puesta en marcha y cobertura antes de que decida."
+                    },
+                    {
+                        "title": "Construir y probar en el sandbox",
+                        "text": "El cliente paga con el método que prefiere. Su sistema recibe el resultado por callback y también consulta el estado por su cuenta por si se pierde un callback."
+                    },
+                    {
+                        "title": "Hacerlo seguro",
+                        "text": "Cada solicitud de pago se hace una sola vez, aunque el cliente pulse dos veces o se repita una llamada de red. Los importes se comprueban contra el pedido, los callbacks se verifican y cada evento queda registrado."
+                    },
+                    {
+                        "title": "Salir a producción y conciliar",
+                        "text": "Le acompañamos en los pasos de salida a producción del proveedor y después añadimos un informe diario de conciliación que cruza los registros del proveedor y del banco con sus pedidos y señala lo que no cuadra."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "Qué suele implicar:",
+                "items": [
+                    "APIs de proveedores de pagos y agregadores, elegidas por país y por método",
+                    "Conciliación de transferencias con números de cuenta virtuales únicos o referencias de pago",
+                    "Pagos por banca USSD, billetera y tarjeta a través de la pantalla de pago del proveedor",
+                    "APIs de cobro y desembolso de dinero móvil donde se utilicen",
+                    "Callbacks (webhooks) y consultas de estado como respaldo",
+                    "Colas de Laravel para los reintentos y un registro de cada evento de pago",
+                    "Recibos por correo, SMS o WhatsApp"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "¿Qué métodos de pago pueden integrar?",
+                    "a": "Transferencias, banca USSD, billeteras, tarjetas y dinero móvil, normalmente a través de un proveedor que cubre varios en una sola integración. Los métodos disponibles dependen del país, así que lo comprobamos primero."
+                },
+                {
+                    "q": "¿Cuánto tarda una integración de pagos?",
+                    "a": "Construir y probar un flujo de cobro estándar en el sandbox del proveedor suele llevar unas pocas semanas. La aprobación del proveedor para salir a producción no depende de nosotros y puede tardar más, por eso iniciamos esos trámites pronto."
+                },
+                {
+                    "q": "¿Necesito una empresa registrada?",
+                    "a": "Los proveedores suelen exigir una empresa registrada y una cuenta de comercio o de empresa antes de aprobar el acceso en producción. Los requisitos varían según el proveedor y el país y cambian con el tiempo, así que en la primera consulta gratuita le decimos qué necesitará."
+                },
+                {
+                    "q": "¿Cómo asocian una transferencia a un pedido?",
+                    "a": "Cada pedido recibe su propia referencia de pago o número de cuenta virtual, de modo que una transferencia entrante se vincula a él sin que nadie lea un extracto. Lo que no coincide se señala para que una persona lo revise."
+                },
+                {
+                    "q": "¿Es seguro?",
+                    "a": "Los clientes introducen los datos de la tarjeta, los PIN y las contraseñas en el proveedor, nunca en su web. Su sistema solo guarda referencias e importes. También verificamos los callbacks, mantenemos las credenciales de la API fuera del código y registramos cada evento de pago para poder auditarlo."
+                },
+                {
+                    "q": "¿Pueden pagar además de cobrar?",
+                    "a": "Sí. Los desembolsos permiten pagar a personal, proveedores, agentes o devoluciones directamente a una cuenta bancaria o billetera, con aprobaciones y límites para que ninguna persona pueda enviar dinero sola."
+                }
+            ],
+            "related": [
+                "mobile-money-integration",
+                "inventory-and-records-software",
+                "whatsapp-and-sms-automation",
                 "business-process-monitoring"
             ]
         },

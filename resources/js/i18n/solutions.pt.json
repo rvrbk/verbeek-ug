@@ -29,6 +29,7 @@
     },
     "order": [
         "mobile-money-integration",
+        "payments-integration",
         "inventory-and-records-software",
         "whatsapp-and-sms-automation",
         "job-search-and-cv-assistant",
@@ -123,9 +124,103 @@
                 }
             ],
             "related": [
+                "payments-integration",
                 "inventory-and-records-software",
                 "whatsapp-and-sms-automation",
                 "job-search-and-cv-assistant",
+                "business-process-monitoring"
+            ]
+        },
+        "payments-integration": {
+            "card_title": "Integração de pagamentos",
+            "summary": "Aceite transferências, banca USSD, carteiras, cartões e dinheiro móvel num só sistema, para que cada pagamento corresponda automaticamente a uma encomenda.",
+            "seo": {
+                "title": "Integração de pagamentos para empresas africanas | verbeek.ug",
+                "description": "Ligue transferências, banca USSD, carteiras, agentes POS, cartões e dinheiro móvel ao seu site ou sistema, com recibos e reconciliação automáticos."
+            },
+            "h1": "Integração de pagamentos para empresas africanas",
+            "lead": "Receba transferências, pagamentos por USSD, carteira, cartão e dinheiro móvel num só site, aplicação ou sistema, para que cada pagamento seja associado automaticamente a uma encomenda em vez de alguém verificar um telemóvel ou um extrato bancário.",
+            "problem": {
+                "paragraphs": [
+                    "Os clientes pagam de muitas formas: uma transferência, um código USSD, uma aplicação de carteira, um cartão, um pagamento no terminal POS de um agente ou dinheiro móvel. Muitas empresas ainda confirmam cada um à mão, a partir de uma aplicação bancária, de uma mensagem de texto ou de uma captura de ecrã enviada por WhatsApp.",
+                    "Com cinco encomendas por dia funciona. Com cinquenta quebra: perdem-se pagamentos ou confirmam-se duas vezes, aceita-se um valor errado, a equipa torna-se o estrangulamento e, no fim do mês, ninguém sabe que pagamento pertence a que encomenda."
+                ]
+            },
+            "costs": {
+                "items": [
+                    "Tempo da equipa gasto a verificar aplicações bancárias, extratos e capturas de ecrã",
+                    "Encomendas atrasadas ou perdidas porque o pagamento não é confirmado depressa",
+                    "Capturas de transferência falsas ou editadas, e pagamentos que nunca chegaram",
+                    "Dinheiro que não consegue associar a uma fatura no fim do mês",
+                    "Reembolsos e disputas com clientes resolvidos de memória"
+                ]
+            },
+            "approach": {
+                "steps": [
+                    {
+                        "title": "Acordar o fluxo",
+                        "text": "De que formas pagam realmente os seus clientes, também paga a fornecedores, equipa ou agentes, e que sistema precisa de saber quando o dinheiro se move?"
+                    },
+                    {
+                        "title": "Escolher o caminho",
+                        "text": "Ligar a um prestador de pagamentos ou agregador que cubra os métodos e países de que precisa, ou diretamente a um banco ou carteira. Explicamos as vantagens e desvantagens em comissões, prazo de arranque e cobertura antes de decidir."
+                    },
+                    {
+                        "title": "Construir e testar no sandbox",
+                        "text": "O cliente paga pelo método que preferir. O seu sistema recebe o resultado por callback e também consulta o estado por si, caso um callback se perca."
+                    },
+                    {
+                        "title": "Torná-lo seguro",
+                        "text": "Cada pedido de pagamento é feito uma única vez, mesmo que o cliente toque duas vezes ou uma chamada de rede seja repetida. Os valores são confrontados com a encomenda, os callbacks são verificados e cada evento fica registado."
+                    },
+                    {
+                        "title": "Entrar em produção e reconciliar",
+                        "text": "Acompanhamos os passos de entrada em produção do prestador e depois acrescentamos um relatório diário de reconciliação que cruza os registos do prestador e do banco com as suas encomendas e assinala o que não bate certo."
+                    }
+                ]
+            },
+            "tech": {
+                "intro": "O que isto costuma envolver:",
+                "items": [
+                    "APIs de prestadores de pagamentos e agregadores, escolhidas por país e por método",
+                    "Reconciliação de transferências com números de conta virtuais únicos ou referências de pagamento",
+                    "Pagamentos por banca USSD, carteira e cartão através da página de pagamento do prestador",
+                    "APIs de cobrança e desembolso de dinheiro móvel onde forem usadas",
+                    "Callbacks (webhooks) e verificações de estado como alternativa",
+                    "Filas do Laravel para as repetições e um registo de cada evento de pagamento",
+                    "Recibos por e-mail, SMS ou WhatsApp"
+                ]
+            },
+            "faq": [
+                {
+                    "q": "Que métodos de pagamento podem integrar?",
+                    "a": "Transferências, banca USSD, carteiras, cartões e dinheiro móvel, normalmente através de um prestador que cobre vários numa só integração. Os métodos disponíveis dependem do país, por isso verificamos isso primeiro."
+                },
+                {
+                    "q": "Quanto tempo demora uma integração de pagamentos?",
+                    "a": "Construir e testar um fluxo de cobrança padrão no sandbox do prestador costuma levar algumas semanas. A aprovação do prestador para entrar em produção não depende de nós e pode demorar mais, por isso iniciamos esses trâmites cedo."
+                },
+                {
+                    "q": "Preciso de uma empresa registada?",
+                    "a": "Os prestadores geralmente exigem uma empresa registada e uma conta de comerciante ou empresarial antes de aprovarem o acesso em produção. Os requisitos variam consoante o prestador e o país e mudam com o tempo, por isso dizemos-lhe o que vai precisar na primeira consulta gratuita."
+                },
+                {
+                    "q": "Como associam uma transferência a uma encomenda?",
+                    "a": "Cada encomenda recebe a sua própria referência de pagamento ou número de conta virtual, para que uma transferência recebida seja ligada a ela sem ninguém ler um extrato. O que não corresponde é assinalado para uma pessoa analisar."
+                },
+                {
+                    "q": "É seguro?",
+                    "a": "Os clientes introduzem os dados do cartão, os PIN e as palavras-passe no prestador, nunca no seu site. O seu sistema guarda apenas referências e valores. Também verificamos os callbacks, mantemos as credenciais da API fora do código e registamos cada evento de pagamento para poder ser auditado."
+                },
+                {
+                    "q": "Podem pagar e não só cobrar?",
+                    "a": "Sim. Os desembolsos permitem pagar à equipa, a fornecedores, agentes ou reembolsos diretamente para uma conta bancária ou carteira, com aprovações e limites para que nenhuma pessoa possa enviar dinheiro sozinha."
+                }
+            ],
+            "related": [
+                "mobile-money-integration",
+                "inventory-and-records-software",
+                "whatsapp-and-sms-automation",
                 "business-process-monitoring"
             ]
         },

@@ -49,6 +49,7 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 ## Solutions
 
 - [Mobile money integration](https://verbeek.ug/solutions/mobile-money-integration): accept and send MTN MoMo and Airtel Money payments from a website or system, with automatic reconciliation
+- [Payments integration](https://verbeek.ug/solutions/payments-integration): take bank transfers, USSD banking, wallets, cards and mobile money into one system, with automatic receipts and reconciliation
 - [Replace paper books and Excel](https://verbeek.ug/solutions/inventory-and-records-software): software for stock, sales, fees, loans and member records, with reports and an audit trail
 - [WhatsApp and SMS automation](https://verbeek.ug/solutions/whatsapp-and-sms-automation): order updates, payment receipts, reminders and customer replies on WhatsApp, SMS and USSD
 - [Manage and monitor your business processes](https://verbeek.ug/solutions/business-process-monitoring): Lore is a tool to manage and view your company's own processes, tailored to each business: it keeps procedures, tasks and deadlines in one place, watches the processes you depend on (for example websites, servers, certificate expiry, payments or stock), sends incident alerts, publishes status pages and keeps tasks and a knowledge base in one place. It can also register hours, make invoices and do bookkeeping (our own setup: double-entry for a Dutch sole proprietorship), and it has an MCP server so claude.ai can work with it after signing in
