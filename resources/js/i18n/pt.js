@@ -24,7 +24,7 @@ export default {
         home: { title: 'verbeek.ug | Software à medida e automação para a sua empresa', description: 'Software à medida, automação, dinheiro móvel, menus SMS e IA ligada aos seus próprios sistemas. Para empresas de todo o mundo, com foco em África.' },
         services: { title: 'Serviços | verbeek.ug software solutions', description: 'Automação de processos, soluções de IA, plataformas comunitárias colaborativas e consultoria de software independente, adaptadas ao seu negócio.' },
         services_ai: { title: "Scan e implementação de IA | verbeek.ug software solutions", description: "Descubra onde a IA compensa no seu negócio com um scan, comprove-a num piloto e depois implemente-a e opere-a. Veja como trabalhamos, passo a passo." },
-        portfolio: { title: 'Portefólio | verbeek.ug software solutions', description: 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, em desenvolvimento.' },
+        portfolio: { title: 'Portefólio | verbeek.ug software solutions', description: 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, e do Flowline, fluxos de conversa por telemóvel, em desenvolvimento.' },
         about: { title: 'Sobre nós | verbeek.ug software solutions', description: 'Quem somos e como trabalhamos: software que resolve problemas reais de empresas de todo o mundo, com especial atenção a África.' },
         contact: { title: 'Contacto | verbeek.ug software solutions', description: 'Entre em contacto para uma primeira consulta gratuita sobre o seu projeto de software.' },
         card: { title: "Cartão de visita | verbeek.ug software solutions", description: "Guarde os contactos de Rik Verbeek, marque uma chamada de apresentação ou envie uma mensagem." },
@@ -210,7 +210,18 @@ export default {
                 'Filtros por localização, preço, quartos e tipo de imóvel',
                 'Anúncios de arrendamento e venda em inglês e luganda'
             ],
-            tags: ['Imóveis', 'Mapas', 'Uganda']
+            tags: ['Imóveis', 'Mapas', 'Uganda'],
+            flowline: {
+                title_item: 'Flowline',
+                tagline: 'Desenhe as conversas que as pessoas têm no telemóvel',
+                description: 'O Flowline permite a uma organização desenhar as conversas curtas que as pessoas têm num telemóvel básico: menus, perguntas e respostas, apresentados por USSD. Construa um fluxo passo a passo, experimente-o numa pré-visualização do telemóvel antes de o publicar e consulte depois as respostas no painel ou através de uma API. Cada organização tem a sua própria equipa e definições.',
+                features: [
+                    'Um construtor visual de menus, perguntas e respostas',
+                    'Uma pré-visualização do telemóvel para testar um fluxo antes de o publicar',
+                    'Resultados no painel e através de uma API'
+                ],
+                tags: ['USSD', 'Fluxos', 'África']
+            }
         },
 
         items: {

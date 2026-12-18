@@ -26,7 +26,7 @@ export default {
         home: { title: 'verbeek.ug | Custom Software and Automation for Your Business', description: 'Custom software, automation, mobile money, SMS menus and AI connected to your own systems. Built for businesses worldwide, with a focus on Africa.' },
         services: { title: 'Services | verbeek.ug software solutions', description: 'Business automation, AI solutions, community crowd sourced platforms and independent software consultancy, tailored to your business.' },
         services_ai: { title: "AI Scan & Implementation | verbeek.ug software solutions", description: "Find out where AI pays off in your business with an AI Scan, prove it in a pilot, then have it built and run. See how we work, step by step." },
-        portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, currently in development.' },
+        portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, and Flowline, phone conversation flows, currently in development.' },
         about: { title: 'About | verbeek.ug software solutions', description: 'Who we are and how we work: software that solves real business problems for companies around the world, with a focus on Africa.' },
         contact: { title: 'Contact | verbeek.ug software solutions', description: 'Get in touch for a free first consultation about your software project.' },
         card: { title: "Business card | verbeek.ug software solutions", description: "Save Rik Verbeek's contact details, book an introduction call or send a message." },
@@ -222,7 +222,18 @@ export default {
                 'Filters for location, price, bedrooms and property type',
                 'Rent and sale listings in English and Luganda'
             ],
-            tags: ['Property', 'Maps', 'Uganda']
+            tags: ['Property', 'Maps', 'Uganda'],
+            flowline: {
+                title_item: 'Flowline',
+                tagline: 'Build the conversations people have on their phones',
+                description: 'Flowline lets an organization design the short conversations people have on a basic phone: menus, questions and replies, shown over USSD. Build a flow step by step, try it in a phone preview before it goes live, and read the answers afterwards in the dashboard or through an API. Each organization has its own team and settings.',
+                features: [
+                    'A visual builder for menus, questions and replies',
+                    'A phone preview to test a flow before it goes live',
+                    'Results in the dashboard and through an API'
+                ],
+                tags: ['USSD', 'Flows', 'Africa']
+            }
         },
 
         // Portfolio items

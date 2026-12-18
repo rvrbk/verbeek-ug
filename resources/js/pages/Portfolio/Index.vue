@@ -140,6 +140,26 @@
                         </a>
                     </div>
                 </article>
+                <article class="hb-project hb-project-wip hb-project-stack">
+                    <a href="https://flowline.verbeek.ug" target="_blank" rel="noopener" class="hb-project-media" :aria-label="$t('portfolio.wip.flowline.title_item')">
+                        <FlowVisual />
+                    </a>
+                    <div class="hb-project-body">
+                        <span class="hb-status"><i></i>{{ $t('portfolio.wip.status') }}</span>
+                        <h3 class="hb-portfolio-title">{{ $t('portfolio.wip.flowline.title_item') }}</h3>
+                        <p class="hb-project-tagline">{{ $t('portfolio.wip.flowline.tagline') }}</p>
+                        <p class="hb-portfolio-description">{{ $t('portfolio.wip.flowline.description') }}</p>
+                        <ul class="hb-project-features">
+                            <li v-for="n in 3" :key="n">{{ $t('portfolio.wip.flowline.features.' + (n - 1)) }}</li>
+                        </ul>
+                        <div class="hb-portfolio-tags">
+                            <span v-for="n in 3" :key="n" class="hb-tag">{{ $t('portfolio.wip.flowline.tags.' + (n - 1)) }}</span>
+                        </div>
+                        <a href="https://flowline.verbeek.ug" target="_blank" rel="noopener" class="hb-btn hb-btn-primary hb-portfolio-btn">
+                            {{ $t('common.visit_site') }}
+                        </a>
+                    </div>
+                </article>
                 </div>
             </div>
         </section>
@@ -164,12 +184,13 @@
 import PromptVisual from '../../components/PromptVisual.vue'
 import AirportVisual from '../../components/AirportVisual.vue'
 import MapVisual from '../../components/MapVisual.vue'
+import FlowVisual from '../../components/FlowVisual.vue'
 import JobVisual from '../../components/JobVisual.vue'
 import LoreVisual from '../../components/LoreVisual.vue'
 
 export default {
     name: 'Portfolio',
-    components: { PromptVisual, AirportVisual, MapVisual, JobVisual, LoreVisual }
+    components: { PromptVisual, AirportVisual, MapVisual, FlowVisual, JobVisual, LoreVisual }
 }
 </script>
 
