@@ -598,7 +598,9 @@ html, body { background-color: var(--slate-900) !important; color: #fff; }
 /* Home hero: text and examples side by side. Top aligned, so opening an example never moves the text */
 .hb-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 4rem; align-items: start; }
 @media (max-width: 1000px) {
-    .hb-hero-split { grid-template-columns: minmax(0, 36rem); gap: 2.5rem; }
+    .hb-hero-split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    /* Only the intro text keeps a readable line length; the examples card runs the full width */
+    .hb-hero-split > :first-child { max-width: 36rem; }
     .hb-site-wrapper #hero.hb-hero-section { min-height: 0 !important; }
     /* Stacked, the examples are read while scrolling, so the hero must not fade out */
     .hb-site-wrapper #hero .hb-hero-content { animation: none; translate: none; }
