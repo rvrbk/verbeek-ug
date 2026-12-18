@@ -63,7 +63,7 @@ We build and run our own platforms: Prompt a Tool, Job Scout and Crowded Airport
 - Lore (internal tool, no public link): modular tool to manage and view a company's own processes (procedures, tasks, monitoring, hours, invoices, bookkeeping), connected to Claude through MCP, tailored per client, described at https://verbeek.ug/solutions/business-process-monitoring
 - [Crowded Airport](https://crowded-airport.com): find your way on any airport in the world
 - [MyCanopy](https://mycanopy.ug): property listings for Uganda, on a map (in development)
-- [Flowline](https://flowline.verbeek.ug): build the short menu and question conversations people have on their phones over USSD, test them in a phone preview and read the results in a dashboard or through an API (in development)
+- [Flowline](https://flowline.africa): build the short menu and question conversations people have on their phones over USSD, test them in a phone preview and read the results in a dashboard or through an API (in development)
 
 ## Showdown, an MCP game
 

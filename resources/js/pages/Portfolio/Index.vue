@@ -141,7 +141,7 @@
                     </div>
                 </article>
                 <article class="hb-project hb-project-wip hb-project-stack">
-                    <a href="https://flowline.verbeek.ug" target="_blank" rel="noopener" class="hb-project-media" :aria-label="$t('portfolio.wip.flowline.title_item')">
+                    <a href="https://flowline.africa" target="_blank" rel="noopener" class="hb-project-media" :aria-label="$t('portfolio.wip.flowline.title_item')">
                         <FlowVisual />
                     </a>
                     <div class="hb-project-body">
@@ -155,7 +155,7 @@
                         <div class="hb-portfolio-tags">
                             <span v-for="n in 3" :key="n" class="hb-tag">{{ $t('portfolio.wip.flowline.tags.' + (n - 1)) }}</span>
                         </div>
-                        <a href="https://flowline.verbeek.ug" target="_blank" rel="noopener" class="hb-btn hb-btn-primary hb-portfolio-btn">
+                        <a href="https://flowline.africa" target="_blank" rel="noopener" class="hb-btn hb-btn-primary hb-portfolio-btn">
                             {{ $t('common.visit_site') }}
                         </a>
                     </div>
