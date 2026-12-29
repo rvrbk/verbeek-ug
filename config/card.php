@@ -11,4 +11,6 @@ return [
     'linkedin' => 'https://www.linkedin.com/in/rik-verbeek-5b145b5/',
     // Optional, with the country code (+31…). Without it the page shows no phone number, call or WhatsApp button.
     'phone' => env('CARD_PHONE'),
+    // WhatsApp Business number: gets a WhatsApp button and goes into the contact file, but no call button.
+    'whatsapp' => env('CARD_WHATSAPP', '+256746742550'),
 ];

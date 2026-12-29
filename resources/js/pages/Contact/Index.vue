@@ -121,6 +121,12 @@
                                 </div>
                                 <div class="hb-contact-method">
                                     <svg class="hb-contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    <a href="https://wa.me/256746742550" target="_blank" rel="noopener" class="hb-contact-link">WhatsApp +256 746 742550</a>
+                                </div>
+                                <div class="hb-contact-method">
+                                    <svg class="hb-contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
                                     <a :href="bookingUrl" target="_blank" rel="noopener" class="hb-contact-link" @click.prevent="openBooking">{{ $t('common.book_a_call') }}</a>

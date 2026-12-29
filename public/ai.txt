@@ -22,6 +22,7 @@ Max-requests: 1 request per 2 seconds
 # Contact
 Owner: verbeek.ug software solutions
 Email: info@verbeek.ug
+WhatsApp: +256 746 742550 (https://wa.me/256746742550)
 Website: https://verbeek.ug
 
 # Site Description

@@ -73,6 +73,7 @@
         </div>
         <div class="hb-footer-right">
           <a href="mailto:info@verbeek.ug" class="hb-footer-link">info@verbeek.ug</a>
+          <a href="https://wa.me/256746742550" target="_blank" rel="noopener" class="hb-footer-link">WhatsApp +256 746 742550</a>
           <span class="hb-footer-copyright">&copy; {{ new Date().getFullYear() }}. {{ $t('footer.copyright') }}</span>
         </div>
       </div>

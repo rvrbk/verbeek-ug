@@ -35,7 +35,7 @@ class Seo
             'services/ai' => ['title' => 'Scan et mise en œuvre de l\'IA | verbeek.ug software solutions', 'description' => 'Découvrez où l\'IA est rentable dans votre entreprise grâce à un scan, validez-la en pilote, puis mettez-la en œuvre et exploitez-la. Notre méthode.'],
             'portfolio' => ['title' => 'Réalisations | verbeek.ug software solutions', 'description' => 'Les plateformes que nous avons créées et que nous exploitons : Prompt a Tool, Crowded Airport, Job Scout et Lore, ainsi que MyCanopy, des annonces immobilières pour l\'Ouganda, et Flowline, des parcours de conversation par téléphone, en cours de développement.'],
             'about' => ['title' => 'À propos | verbeek.ug software solutions', 'description' => 'Qui nous sommes et comment nous travaillons : des logiciels qui résolvent de vrais problèmes d\'entreprise dans le monde entier, surtout en Afrique.'],
-            'contact' => ['title' => 'Contact | verbeek.ug software solutions', 'description' => 'Contactez-nous pour une première consultation gratuite sur votre projet logiciel.'],
+            'contact' => ['title' => 'Contact | verbeek.ug software solutions', 'description' => 'Contactez-nous par formulaire, e-mail ou WhatsApp pour une première consultation gratuite sur votre projet logiciel.'],
             'card' => ['title' => 'Carte de visite | verbeek.ug software solutions', 'description' => 'Enregistrez les coordonnées de Rik Verbeek, réservez un appel de présentation ou envoyez un message.'],
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Articles et actualités de verbeek.ug software solutions.'],
         ],
@@ -45,7 +45,7 @@ class Seo
             'services/ai' => ['title' => 'Escaneo e implementación de IA | verbeek.ug software solutions', 'description' => 'Descubra dónde rinde la IA en su negocio con un escaneo, compruébelo en un piloto y luego impleméntelo y opérelo. Así trabajamos, paso a paso.'],
             'portfolio' => ['title' => 'Portafolio | verbeek.ug software solutions', 'description' => 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, y Flowline, flujos de conversación por teléfono, en desarrollo.'],
             'about' => ['title' => 'Nosotros | verbeek.ug software solutions', 'description' => 'Quiénes somos y cómo trabajamos: software que resuelve problemas reales de empresas de todo el mundo, con especial atención a África.'],
-            'contact' => ['title' => 'Contacto | verbeek.ug software solutions', 'description' => 'Póngase en contacto para una primera consulta gratuita sobre su proyecto de software.'],
+            'contact' => ['title' => 'Contacto | verbeek.ug software solutions', 'description' => 'Contáctenos por formulario, correo o WhatsApp para una primera consulta gratuita sobre su proyecto de software.'],
             'card' => ['title' => 'Tarjeta de visita | verbeek.ug software solutions', 'description' => 'Guarde los datos de contacto de Rik Verbeek, reserve una llamada de presentación o envíe un mensaje.'],
             'blog' => ['title' => 'Blog | verbeek.ug software solutions', 'description' => 'Artículos y novedades de verbeek.ug software solutions.'],
         ],
@@ -55,7 +55,7 @@ class Seo
             'services/ai' => ['title' => 'Scan e implementação de IA | verbeek.ug software solutions', 'description' => 'Descubra onde a IA compensa no seu negócio com um scan, comprove-a num piloto e depois implemente-a e opere-a. Veja como trabalhamos, passo a passo.'],
             'portfolio' => ['title' => 'Portefólio | verbeek.ug software solutions', 'description' => 'As plataformas que criámos e gerimos: Prompt a Tool, Crowded Airport, Job Scout e Lore, além do MyCanopy, anúncios imobiliários para o Uganda, e do Flowline, fluxos de conversa por telemóvel, em desenvolvimento.'],
             'about' => ['title' => 'Sobre nós | verbeek.ug software solutions', 'description' => 'Quem somos e como trabalhamos: software que resolve problemas reais de empresas de todo o mundo, com especial atenção a África.'],
-            'contact' => ['title' => 'Contacto | verbeek.ug software solutions', 'description' => 'Entre em contacto para uma primeira consulta gratuita sobre o seu projeto de software.'],
+            'contact' => ['title' => 'Contacto | verbeek.ug software solutions', 'description' => 'Contacte-nos por formulário, e-mail ou WhatsApp para uma primeira consulta gratuita sobre o seu projeto de software.'],
             'card' => ['title' => 'Cartão de visita | verbeek.ug software solutions', 'description' => 'Guarde os contactos de Rik Verbeek, marque uma chamada de apresentação ou envie uma mensagem.'],
             'blog' => ['title' => 'Blogue | verbeek.ug software solutions', 'description' => 'Artigos e novidades da verbeek.ug software solutions.'],
         ],
@@ -84,7 +84,7 @@ class Seo
         ],
         'contact' => [
             'title' => 'Contact | verbeek.ug software solutions',
-            'description' => 'Get in touch for a free first consultation about your software project.',
+            'description' => 'Get in touch by form, email or WhatsApp for a free first consultation about your software project.',
         ],
         'card' => [
             'title' => 'Business card | verbeek.ug software solutions',
@@ -355,6 +355,9 @@ class Seo
                 '@type' => 'ContactPoint',
                 'contactType' => 'customer support',
                 'email' => 'info@verbeek.ug',
+                // WhatsApp Business number
+                'telephone' => '+256746742550',
+                'url' => 'https://wa.me/256746742550',
                 'availableLanguage' => ['English', 'French', 'Spanish', 'Portuguese'],
             ],
         ];

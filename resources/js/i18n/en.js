@@ -28,7 +28,7 @@ export default {
         services_ai: { title: "AI Scan & Implementation | verbeek.ug software solutions", description: "Find out where AI pays off in your business with an AI Scan, prove it in a pilot, then have it built and run. See how we work, step by step." },
         portfolio: { title: 'Portfolio | verbeek.ug software solutions', description: 'Platforms we have built and run: Prompt a Tool, Crowded Airport, Job Scout and Lore, plus MyCanopy, property listings for Uganda, and Flowline, phone conversation flows, currently in development.' },
         about: { title: 'About | verbeek.ug software solutions', description: 'Who we are and how we work: software that solves real business problems for companies around the world, with a focus on Africa.' },
-        contact: { title: 'Contact | verbeek.ug software solutions', description: 'Get in touch for a free first consultation about your software project.' },
+        contact: { title: 'Contact | verbeek.ug software solutions', description: 'Get in touch by form, email or WhatsApp for a free first consultation about your software project.' },
         card: { title: "Business card | verbeek.ug software solutions", description: "Save Rik Verbeek's contact details, book an introduction call or send a message." },
         blog: { title: 'Blog | verbeek.ug software solutions', description: 'Articles and updates from verbeek.ug software solutions.' }
     },

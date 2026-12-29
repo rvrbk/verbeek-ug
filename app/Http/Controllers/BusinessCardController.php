@@ -8,14 +8,15 @@ use Illuminate\Http\Response;
 /** The data and contact file behind the business card page (the page itself is Vue, see resources/js/pages/Card). */
 class BusinessCardController extends Controller
 {
-    /** The details the card page cannot know at build time: the phone number is set per server, and is optional. */
+    /** The details the card page cannot know at build time: the phone and WhatsApp numbers come from the config. */
     public function details(): JsonResponse
     {
-        $phone = filled(config('card.phone')) ? preg_replace('/[^0-9+]/', '', config('card.phone')) : null;
+        $phone = $this->number(config('card.phone'));
+        $whatsapp = $this->number(config('card.whatsapp')) ?? $phone;
 
         return response()->json([
             'phone' => $phone,
-            'whatsapp' => $phone && str_starts_with($phone, '+') ? 'https://wa.me/'.ltrim($phone, '+') : null,
+            'whatsapp' => $whatsapp && str_starts_with($whatsapp, '+') ? 'https://wa.me/'.ltrim($whatsapp, '+') : null,
         ]);
     }
 
@@ -25,6 +26,11 @@ class BusinessCardController extends Controller
             'Content-Type' => 'text/vcard; charset=utf-8',
             'Content-Disposition' => 'inline; filename="rik-verbeek.vcf"',
         ]);
+    }
+
+    private function number(?string $number): ?string
+    {
+        return filled($number) ? preg_replace('/[^0-9+]/', '', $number) : null;
     }
 
     private function vcardText(): string
@@ -43,8 +49,8 @@ class BusinessCardController extends Controller
             'EMAIL;TYPE=INTERNET,WORK:'.$escape($card['email']),
         ];
 
-        if (filled($card['phone'])) {
-            $lines[] = 'TEL;TYPE=CELL,VOICE:'.preg_replace('/[^0-9+]/', '', $card['phone']);
+        foreach (array_unique(array_filter([$this->number($card['phone']), $this->number($card['whatsapp'])])) as $number) {
+            $lines[] = 'TEL;TYPE=CELL,VOICE:'.$number;
         }
 
         $lines[] = 'URL:'.$card['website'];

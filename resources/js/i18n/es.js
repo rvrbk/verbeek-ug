@@ -26,7 +26,7 @@ export default {
         services_ai: { title: "Escaneo e implementación de IA | verbeek.ug software solutions", description: "Descubra dónde rinde la IA en su negocio con un escaneo, compruébelo en un piloto y luego impleméntelo y opérelo. Así trabajamos, paso a paso." },
         portfolio: { title: 'Portafolio | verbeek.ug software solutions', description: 'Las plataformas que hemos creado y que gestionamos: Prompt a Tool, Crowded Airport, Job Scout y Lore, además de MyCanopy, anuncios inmobiliarios para Uganda, y Flowline, flujos de conversación por teléfono, en desarrollo.' },
         about: { title: 'Nosotros | verbeek.ug software solutions', description: 'Quiénes somos y cómo trabajamos: software que resuelve problemas reales de empresas de todo el mundo, con especial atención a África.' },
-        contact: { title: 'Contacto | verbeek.ug software solutions', description: 'Póngase en contacto para una primera consulta gratuita sobre su proyecto de software.' },
+        contact: { title: 'Contacto | verbeek.ug software solutions', description: 'Contáctenos por formulario, correo o WhatsApp para una primera consulta gratuita sobre su proyecto de software.' },
         card: { title: "Tarjeta de visita | verbeek.ug software solutions", description: "Guarde los datos de contacto de Rik Verbeek, reserve una llamada de presentación o envíe un mensaje." },
         blog: { title: 'Blog | verbeek.ug software solutions', description: 'Artículos y novedades de verbeek.ug software solutions.' }
     },

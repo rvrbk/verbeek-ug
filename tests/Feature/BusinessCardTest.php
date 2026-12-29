@@ -24,11 +24,19 @@ class BusinessCardTest extends TestCase
 
     public function test_the_phone_buttons_need_a_phone_number(): void
     {
-        config(['card.phone' => null]);
+        config(['card.phone' => null, 'card.whatsapp' => null]);
         $this->getJson('/api/card')->assertOk()->assertExactJson(['phone' => null, 'whatsapp' => null]);
 
         config(['card.phone' => '+31 6 12345678']);
         $this->getJson('/api/card')->assertExactJson(['phone' => '+31612345678', 'whatsapp' => 'https://wa.me/31612345678']);
+    }
+
+    public function test_a_whatsapp_number_gets_a_whatsapp_button_but_no_call_button(): void
+    {
+        config(['card.phone' => null, 'card.whatsapp' => '+256 746 742550']);
+
+        $this->getJson('/api/card')->assertExactJson(['phone' => null, 'whatsapp' => 'https://wa.me/256746742550']);
+        $this->assertStringContainsString("TEL;TYPE=CELL,VOICE:+256746742550\r\n", $this->get('/card/contact.vcf')->getContent());
     }
 
     public function test_the_contact_file_holds_name_email_website_and_phone(): void
