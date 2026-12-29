@@ -73,7 +73,7 @@
         </div>
         <div class="hb-footer-right">
           <a href="mailto:info@verbeek.ug" class="hb-footer-link">info@verbeek.ug</a>
-          <a href="https://wa.me/256746742550" target="_blank" rel="noopener" class="hb-footer-link">WhatsApp +256 746 742550</a>
+          <a href="https://wa.me/256746742550" target="_blank" rel="noopener" class="hb-footer-link hb-footer-whatsapp"><WhatsAppIcon class="hb-whatsapp-icon" />+256 746 742550<span class="sr-only"> (WhatsApp)</span></a>
           <span class="hb-footer-copyright">&copy; {{ new Date().getFullYear() }}. {{ $t('footer.copyright') }}</span>
         </div>
       </div>
@@ -85,12 +85,14 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import LanguageDropdown from '../components/LanguageDropdown.vue'
+import WhatsAppIcon from '../components/WhatsAppIcon.vue'
 import { initMotion } from '../motion'
 import { localePrefix } from '../i18n'
 
 export default {
   components: {
-    LanguageDropdown
+    LanguageDropdown,
+    WhatsAppIcon
   },
   setup() {
     const router = useRouter()
@@ -518,6 +520,18 @@ export default {
 
 .hb-footer-link:hover {
   color: var(--hb-accent);
+}
+
+.hb-footer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 1rem;
+}
+
+.hb-whatsapp-icon {
+  width: 1rem;
+  height: 1rem;
 }
 
 .hb-footer-divider {

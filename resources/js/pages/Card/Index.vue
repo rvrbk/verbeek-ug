@@ -29,7 +29,7 @@
                         <a href="/card/contact.vcf" class="hb-btn hb-btn-accent">{{ $t('card.add_contact') }}</a>
                         <a :href="bookingUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light">{{ $t('common.book_a_call') }}</a>
                         <a v-if="details.phone" :href="'tel:' + details.phone" class="hb-btn hb-btn-light">{{ $t('card.call') }}</a>
-                        <a v-if="details.whatsapp" :href="details.whatsapp" target="_blank" rel="noopener" class="hb-btn hb-btn-light">WhatsApp</a>
+                        <a v-if="details.whatsapp" :href="details.whatsapp" target="_blank" rel="noopener" class="hb-btn hb-btn-light card-whatsapp"><WhatsAppIcon class="card-whatsapp-icon" />WhatsApp</a>
                         <a href="mailto:info@verbeek.ug" class="hb-btn hb-btn-light">info@verbeek.ug</a>
                         <a :href="linkedinUrl" target="_blank" rel="noopener" class="hb-btn hb-btn-light">LinkedIn</a>
                         <router-link to="/portfolio" target="_blank" rel="noopener" class="hb-btn hb-btn-light">{{ $t('card.work') }}</router-link>
@@ -43,9 +43,11 @@
 
 <script>
 import { ref, onMounted } from 'vue'
+import WhatsAppIcon from '../../components/WhatsAppIcon.vue'
 
 export default {
     name: 'Card',
+    components: { WhatsAppIcon },
     setup() {
         // The booking page opens in its own window, so visitors keep this card open behind it
         const bookingUrl = 'https://lore.verbeek.ug/pointy/introduction?site=verbeek-ug'
@@ -69,6 +71,8 @@ export default {
 .card-intro { margin: 0 0 .75rem; font-size: .95rem; text-align: center; color: var(--text-lighter); }
 .card-actions { display: grid; gap: .5rem; }
 .card-actions .hb-btn { padding: .55rem 1rem !important; text-align: center; }
+.card-actions .card-whatsapp { display: flex; align-items: center; justify-content: center; gap: .5rem; }
+.card-whatsapp-icon { width: 1.1rem; height: 1.1rem; }
 /* A compact top, so the whole card fits on a phone screen without scrolling */
 .hb-site-wrapper .hb-hero-section.card-hero { min-height: 0 !important; padding: 5rem 0 1rem !important; }
 .card-hero .hb-hero-subtitle { margin-bottom: .25rem; }

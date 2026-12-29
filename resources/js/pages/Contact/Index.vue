@@ -120,9 +120,7 @@
                                     <a href="mailto:info@verbeek.ug" class="hb-contact-link">info@verbeek.ug</a>
                                 </div>
                                 <div class="hb-contact-method">
-                                    <svg class="hb-contact-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                                    </svg>
+                                    <WhatsAppIcon class="hb-contact-icon" />
                                     <a href="https://wa.me/256746742550" target="_blank" rel="noopener" class="hb-contact-link">WhatsApp +256 746 742550</a>
                                 </div>
                                 <div class="hb-contact-method">
@@ -153,9 +151,11 @@
 <script>
 import { ref, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import WhatsAppIcon from '../../components/WhatsAppIcon.vue'
 
 export default {
     name: 'Contact',
+    components: { WhatsAppIcon },
     setup() {
         const { t } = useI18n()
         const bookingUrl = 'https://lore.verbeek.ug/pointy/introduction?site=verbeek-ug'
